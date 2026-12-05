@@ -1,0 +1,33 @@
+{
+  "status": "breve",
+  "abre": "2026-12-06T18:00:00-03:00",
+  "fecha": "2026-12-16T23:59:00-03:00",
+  "data_camp": "2026-12-19T14:00:00-03:00",
+  "prazo_pagamento_horas": 6,
+  "edicao_numero": 2,
+  "pagamento": {
+    "pix": "07980e91-6e8e-456b-bc68-f87cb23a8cd3",
+    "nome": "CLUTCH CUP",
+    "cidade": "SAO PAULO",
+    "link": ""
+  },
+  "ao_vivo": false,
+  "live": "https://www.twitch.tv/billfumacatv",
+  "doacao": {
+    "link": "",
+    "valores": [
+      5,
+      10,
+      20
+    ]
+  },
+  "apoiadores": [],
+  "edicao2": {
+    "times": [],
+    "partidas": []
+  },
+  "supabase": {
+    "url": "https://ywjsbbznvlwaebqswexe.supabase.co",
+    "anon": "sb_publishable_t_tAwFwaQT-V_NacC6RbTA_2vkZOmB0"
+  }
+}
