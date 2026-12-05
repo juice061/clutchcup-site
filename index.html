@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-s5MJPnvYFEWf7HlygfnrB2SZl0a6C7/puEicReZ0LW4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-LLN3OOj9HjUoP6+PQefN7htEvCViYrsoI7+2uGnsids='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clutch Cup · Campeonato de CS2</title>
@@ -1195,7 +1195,7 @@ const tlv=(id,v)=>id+String(v.length).padStart(2,"0")+v;
 const crc16=s=>{let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=c&0x8000?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,"0")};
 const semAc=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9 ]/g,"").toUpperCase().trim();
 const pixCode=(valor,txid)=>{const P=D.pagamento||{};const k=String(P.pix||"").trim();if(!k)return null;
- const s=tlv("00","01")+tlv("26",tlv("00","br.gov.bcb.pix")+tlv("01",k))+tlv("52","0000")+tlv("53","986")+(valor>0?tlv("54",Number(valor).toFixed(2)):"")+tlv("58","BR")
+ const s=tlv("00","01")+tlv("26",tlv("00","br.gov.bcb.pix")+tlv("01",k))+tlv("52","0000")+tlv("53","986")+(valor>0&&valor<=1000000?tlv("54",Number(valor).toFixed(2)):"")+tlv("58","BR")
   +tlv("59",(semAc(P.nome||"CLUTCH CUP")||"CLUTCH CUP").slice(0,25))+tlv("60",(semAc(P.cidade||"SAO PAULO")||"SAO PAULO").slice(0,15))+tlv("62",tlv("05",(semAc(txid||"").replace(/ /g,"")||"***").slice(0,25)))+"6304";
  return s+crc16(s)};
 const qrSvg=txt=>{const q=qrcode(0,"M");q.addData(txt);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})};
@@ -1404,14 +1404,14 @@ dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 
 /* doação: valores sugeridos ou valor livre, direto no Pix */
 const DON=D.doacao||{};const vals=DON.valores||[5,10,20];let amt=vals[1]||vals[0];
-$("amts").innerHTML=vals.map(v=>`<button type="button" data-v="${v}">R$ ${v}</button>`).join("")+`<label class="free"><span>R$</span><input type="number" id="donfree" min="1" step="1" inputmode="numeric" placeholder="Outro valor" aria-label="Outro valor"></label>`;
+$("amts").innerHTML=vals.map(v=>`<button type="button" data-v="${v}">R$ ${v}</button>`).join("")+`<label class="free"><span>R$</span><input type="text" id="donfree" maxlength="7" inputmode="numeric" pattern="[0-9]*" placeholder="Outro valor" aria-label="Outro valor (até R$ 1.000.000)"></label>`;
 const upDon=()=>{$$("#amts button").forEach(b=>b.classList.toggle("on",+b.dataset.v===amt&&!$("donfree").value));
  const code=pixCode(amt,"APOIO");const box=$("donpix");
  if(code){box.innerHTML=pixBox(code,brl(amt));$("donbtn").hidden=true;$("donnote").textContent="Quer aparecer no mural? Manda o comprovante com teu nick num ticket no Discord."}
  else if(DON.link){box.innerHTML="";$("donbtn").hidden=false;$("donbtn").href=DON.link;$("donbtn").querySelector("span").textContent=`Apoiar com ${brl(amt)}`;$("donnote").textContent="Você escolhe o valor final na página de pagamento."}
  else{box.innerHTML="";$("donbtn").hidden=false;$("donbtn").removeAttribute("href");$("donbtn").setAttribute("aria-disabled","true");$("donbtn").style.opacity=".5";$("donbtn").style.pointerEvents="none";$("donbtn").querySelector("span").textContent="Pix de apoio em breve";$("donnote").textContent=""}};
 $("amts").onclick=e=>{const b=e.target.closest("button");if(b){amt=+b.dataset.v;$("donfree").value="";upDon()}};
-$("donfree").oninput=e=>{const v=Math.floor(+e.target.value);if(v>=1){amt=v;upDon()}};
+$("donfree").oninput=e=>{const el=e.target;let s=String(el.value).replace(/\D/g,"").slice(0,7);if(+s>1000000)s="1000000";if(el.value!==s)el.value=s;const v=+s;if(v>=1){amt=v;upDon()}};
 upDon();
 const AP=(D.apoiadores||[]).map(a=>typeof a==="string"?a:a.nome).filter(Boolean);
 $("wallc").textContent=AP.length?AP.length+(AP.length===1?" pessoa":" pessoas"):"";
