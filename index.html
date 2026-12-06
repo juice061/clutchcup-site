@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-SGC20E+nQ1bzK0dpNQF9YDKu6DNNefcUQTotBsH+3bc=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-b+nwvIQY3HkEXW7JNJz00trAXIIpqXmM44rbuRD9etI=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clutch Cup · Campeonato de CS2</title>
@@ -1489,13 +1489,13 @@ const validate=()=>{let ok=true;const v=nm=>fm.elements[nm].value.trim();
  const wa=fm.elements.whatsapp;if(v("whatsapp").replace(/\D/g,"").length<10){setErr(wa,"Coloque o WhatsApp com DDD.");ok=false}else setErr(wa,"");
  const ck=fm.elements.aceite_regulamento.checked&&fm.elements.aceite_reembolso.checked;$("ok-err").textContent=ck?"":"Marque as duas confirmações pra continuar.";if(!ck)ok=false;
  return ok};
-const ERRS={LIMITE:"Muitas inscrições seguidas desse aparelho. Espere um pouco ou chame a staff no Discord.",FECHADA:"As inscrições desta edição não estão abertas agora.",ESGOTADO:"As 16 vagas já foram preenchidas.",
+const ERRS={TEMPO:"A conexão demorou demais. Sua inscrição pode ter chegado mesmo assim: não envie de novo. Abra um ticket de Pagamento no Discord que a staff confere e te passa o Pix.",LIMITE:"Muitas inscrições seguidas desse aparelho. Espere um pouco ou chame a staff no Discord.",FECHADA:"As inscrições desta edição não estão abertas agora.",ESGOTADO:"As 16 vagas já foram preenchidas.",
  TIME_EXISTE:"Já existe um time com esse nome nesta edição.",NICK_EM_OUTRO_TIME:"Um dos jogadores já está em outro time desta edição.",NICK_REPETIDO:"Tem nick repetido na line.",
  NOME:"O nome do time precisa ter de 2 a 32 caracteres, sem < > \" `.",TAG:"A tag precisa ter de 2 a 5 letras ou números.",NICK:"Algum nick tem caractere que não pode.",LINE:"Preencha os 5 titulares.",
  DISCORD:"Confira o Discord do capitão.",WHATSAPP:"Confira o WhatsApp do capitão, com DDD.",ACEITE:"Marque as duas confirmações pra continuar.",CAPITAO:"Escolha quem é o capitão.",RESERVA:"No máximo 2 reservas.",
  LOGO_GRANDE:"A logo precisa ter no máximo 500 KB.",LOGO_TIPO:"A logo precisa ser PNG, JPG ou WEBP."};
 const subirLogo=async f=>{if(!f||!f.size)return null;const ext={"image/png":"png","image/jpeg":"jpg","image/webp":"webp"}[f.type];if(!ext)throw new Error("LOGO_TIPO");if(f.size>512000)throw new Error("LOGO_GRANDE");
- const nome=`pendentes/${crypto.randomUUID()}.${ext}`;try{const r=await fetch(`${SBU}/storage/v1/object/logos/${nome}`,{method:"POST",headers:{...sbH(),"Content-Type":f.type},body:f});return r.ok?nome:null}catch{return null}};
+ const uid=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,10));const nome=`pendentes/${uid}.${ext}`;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),20000);try{const r=await fetch(`${SBU}/storage/v1/object/logos/${nome}`,{method:"POST",headers:{...sbH(),"Content-Type":f.type},body:f,signal:ac.signal});return r.ok?nome:null}catch{return null}finally{clearTimeout(tm)}};
 const showDone=(info)=>{$("ins-wrap").hidden=true;$("ins-closed").hidden=true;const box=$("ins-done");box.hidden=false;const P=D.pagamento||{};
  const dl=new Date(info.ts+(D.prazo_pagamento_horas||6)*36e5);
  const amt=parseInt(String(info.valor).replace(/\D/g,""))||0,code=pixCode(amt,"CC2"+(info.tag||info.time||""));
@@ -1519,7 +1519,8 @@ fm.addEventListener("submit",async e=>{e.preventDefault();if(send.disabled)retur
   const v=nm=>fm.elements[nm].value.trim();
   const body={p:{edicao:D.edicao_numero||2,time:v("time"),tag:v("tag"),line:[1,2,3,4,5].map(i=>v("jogador"+i)),reservas:[1,2].map(i=>v("reserva"+i)).filter(Boolean),
    capitao:+(fm.elements.capitao&&fm.elements.capitao.value||1),discord:v("discord"),whatsapp:v("whatsapp"),aceite_regulamento:fm.elements.aceite_regulamento.checked,aceite_reembolso:fm.elements.aceite_reembolso.checked,logo}};
-  const r=await fetch(`${SBU}/rest/v1/rpc/inscrever_time`,{method:"POST",headers:{...sbH(),"Content-Type":"application/json"},body:JSON.stringify(body)});
+  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),25000);let r;
+  try{r=await fetch(`${SBU}/rest/v1/rpc/inscrever_time`,{method:"POST",headers:{...sbH(),"Content-Type":"application/json"},body:JSON.stringify(body),signal:ac.signal})}catch(e){throw new Error(e&&e.name==="AbortError"?"TEMPO":"REDE")}finally{clearTimeout(tm)}
   const js=await r.json().catch(()=>({}));
   if(!r.ok)throw new Error(String(js.message||"ERRO").trim());
   const info={time:v("time"),tag:v("tag"),ts:Date.now(),valor:"R$ "+(js.valor||pp*5),lote:(+js.valor===100?2:1)+"º lote",codigo:js.codigo||""};try{localStorage.setItem("cc_insc",JSON.stringify(info))}catch{}
