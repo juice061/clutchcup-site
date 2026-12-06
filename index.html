@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-LLN3OOj9HjUoP6+PQefN7htEvCViYrsoI7+2uGnsids='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-Ms7pFw5eLa2FKF2944ezttHhgR+gk2sqt9v5XyqjJ58='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clutch Cup · Campeonato de CS2</title>
@@ -736,6 +736,16 @@ html,body{overflow-x:clip}
 .rk-tabs button{border:0;background:none;color:var(--tx3);font:600 15px Barlow,sans-serif;padding:9px 18px;border-radius:9px;cursor:pointer;transition:background .2s,color .2s}
 .rk-tabs button[aria-selected=true]{background:var(--or);color:#fff}
 #trank tr{cursor:pointer}
+.pixkey{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pixkey code{font:500 12px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--tx2);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px;word-break:break-all}
+.pixqr2{display:grid;gap:12px;margin-top:12px}
+.pixqr2 .pk{display:grid;gap:8px;padding:16px;border:1px solid var(--or);border-radius:14px;background:rgba(255,90,31,.06)}
+.pixqr2 .pv{font-family:'Barlow Semi Condensed',sans-serif;font-size:24px;color:var(--tx);display:inline!important}
+.pixqr2 .pkl{font-weight:600;font-size:14px;color:var(--tx2)}
+.pixqr2 .pkc{font:600 15px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;word-break:break-all}
+.pixqr2 .btn{justify-self:start}
+.pq2 summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--tx2);padding:6px 0}
+.pq2 .pixqr{margin-top:6px}
 </style>
 </head>
 <body>
@@ -1196,11 +1206,11 @@ const crc16=s=>{let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;f
 const semAc=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9 ]/g,"").toUpperCase().trim();
 const pixCode=(valor,txid)=>{const P=D.pagamento||{};const k=String(P.pix||"").trim();if(!k)return null;
  const s=tlv("00","01")+tlv("26",tlv("00","br.gov.bcb.pix")+tlv("01",k))+tlv("52","0000")+tlv("53","986")+(valor>0&&valor<=1000000?tlv("54",Number(valor).toFixed(2)):"")+tlv("58","BR")
-  +tlv("59",(semAc(P.nome||"CLUTCH CUP")||"CLUTCH CUP").slice(0,25))+tlv("60",(semAc(P.cidade||"SAO PAULO")||"SAO PAULO").slice(0,15))+tlv("62",tlv("05",(semAc(txid||"").replace(/ /g,"")||"***").slice(0,25)))+"6304";
+  +tlv("59",(semAc(P.nome||"CLUTCH CUP")||"CLUTCH CUP").slice(0,25))+tlv("60",(semAc(P.cidade||"SAO PAULO")||"SAO PAULO").slice(0,15))+tlv("62",tlv("05","***"))+"6304";
  return s+crc16(s)};
 const qrSvg=txt=>{const q=qrcode(0,"M");q.addData(txt);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})};
 const pixBox=(code,valorTxt)=>`<div class="pixqr"><div class="qr">${qrSvg(code)}</div><div class="pc"><span class="t3">Pix copia e cola${valorTxt?` · valor de <b>${esc(valorTxt)}</b> já preenchido`:""}</span><textarea readonly rows="3" class="pixcode">${esc(code)}</textarea><button class="btn sm pixcopy" type="button"><svg><use href="#cp"/></svg>Copiar código Pix</button><span class="t3" style="font-size:13px">No app do banco: Pix › Ler QR code, ou Pix › Copia e cola.</span></div></div>`;
-document.addEventListener("click",async e=>{const b=e.target.closest(".pixcopy");if(!b)return;const c=b.parentElement.querySelector(".pixcode").value;try{await navigator.clipboard.writeText(c);toast("Código Pix copiado")}catch{const ta=b.parentElement.querySelector(".pixcode");ta.select();toast("Selecionado: é só copiar")}});
+document.addEventListener("click",async e=>{const k=e.target.closest(".pixkcopy");if(k){const v=(D.pagamento||{}).pix||"";try{await navigator.clipboard.writeText(v);toast("Chave copiada")}catch{toast(v)}return}const b=e.target.closest(".pixcopy");if(!b)return;const c=b.parentElement.querySelector(".pixcode").value;try{await navigator.clipboard.writeText(c);toast("Código Pix copiado")}catch{const ta=b.parentElement.querySelector(".pixcode");ta.select();toast("Selecionado: é só copiar")}});
 
 /* estatísticas por edição */
 /* pontos: vitória +5, derrota −1 (nunca abaixo de 0), empate 0, título +10, MVP do mapa +2 */
