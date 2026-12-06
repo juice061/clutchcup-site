@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-naeBqnfA6NPoDd9JnYh1CmF8ts96KX/+8IodzkZ/Cdk=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-SGC20E+nQ1bzK0dpNQF9YDKu6DNNefcUQTotBsH+3bc=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clutch Cup · Campeonato de CS2</title>
@@ -755,6 +755,15 @@ html,body{overflow-x:clip}
 .brc.b{color:var(--bronze);border-color:rgba(205,127,50,.45);background:rgba(205,127,50,.1)}
 .brc.m{color:#5fd38d;border-color:rgba(95,211,141,.45);background:rgba(95,211,141,.1)}
 .brc.m b{font-weight:800}
+
+.fcl{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:700;font-size:14px;color:#ff5500;background:rgba(255,85,0,.1);border:1px solid rgba(255,85,0,.4);border-radius:999px;padding:8px 14px;text-decoration:none}
+.fcl:hover,.fcl:focus-visible{background:rgba(255,85,0,.2)}
+.fcl svg{width:16px;height:16px}
+
+.shr{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--tx2);font:600 14px/1 inherit;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.shr:hover,.shr:focus-visible{color:var(--tx);border-color:var(--or);background:rgba(255,90,31,.08)}
+.shr svg{width:16px;height:16px}
+@media(max-width:940px){.shr{margin-left:auto;width:42px;height:42px;padding:0;justify-content:center;border-radius:10px}.shr span{display:none}.burger{margin-left:0}}
 </style>
 </head>
 <body>
@@ -772,6 +781,7 @@ html,body{overflow-x:clip}
  <nav class="menu" aria-label="Páginas">
   <a href="#inscricao" data-route>Inscrição</a><a href="#chave2">Chave</a><a href="#jogadores" data-route>Ranking</a><a href="#hall" data-route>Hall da fama</a><a href="#regulamento" data-route>Regulamento</a><a href="#sobre" data-route>Sobre</a>
  </nav>
+ <button class="shr" type="button" id="shr" aria-label="Compartilhar o site" title="Compartilhar o site"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Compartilhar</span></button>
  <a class="btn dc sm" href="https://discord.gg/ZVdRaVFzAh" target="_blank" rel="noopener"><svg><use href="#dc"/></svg>Entrar no Discord</a>
  <button class="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
 </div></header>
@@ -1150,7 +1160,7 @@ const logoURL=pth=>/^pendentes\/[0-9a-f-]{36}\.(png|jpg|webp)$/.test(String(pth|
 try{const S=D.supabase||{};if(SBU&&SBK){const ac=new AbortController();setTimeout(()=>ac.abort(),4000);
  const r=await fetch(`${SBU}/rest/v1/site_times_pagos?edicao=eq.${D.edicao_numero||2}&order=pago_em.asc`,{headers:sbH(),signal:ac.signal,cache:"no-store"});
  if(r.ok){const rows=await r.json();const E2=D.edicao2=D.edicao2||{};const man=E2.times||[];
-  const doBanco=rows.map(x=>{const tit=(x.line||[]).filter(j=>!j.reserva);return {nome:x.nome,tag:x.tag,logo:logoURL(x.logo),line:tit.map(j=>j.nick),reservas:(x.line||[]).filter(j=>j.reserva).map(j=>j.nick),capitao:Math.max(0,tit.findIndex(j=>j.capitao))}});
+  const doBanco=rows.map(x=>{const tit=(x.line||[]).filter(j=>!j.reserva);return {nome:x.nome,tag:x.tag,logo:logoURL(x.logo),line:tit.map(j=>j.nick),reservas:(x.line||[]).filter(j=>j.reserva).map(j=>j.nick),capitao:Math.max(0,tit.findIndex(j=>j.capitao)),niv:Object.fromEntries((x.line||[]).filter(j=>j.nivel).map(j=>[j.nick,j.nivel])),fc:Object.fromEntries((x.line||[]).filter(j=>j.faceit).map(j=>[j.nick,j.faceit]))}});
   const nomes=new Set(doBanco.map(x=>String(x.nome).toLowerCase()));E2.times=[...doBanco,...man.filter(x=>!nomes.has(String(x.nome).toLowerCase()))]}}}catch(e){}
 
 const DISCORD="https://discord.gg/ZVdRaVFzAh";
@@ -1190,7 +1200,7 @@ M:[
 ]};
 /* ===== EDIÇÃO 2 (vem do dados.json) ===== */
 const E2=D.edicao2||{};
-const ED2={num:2,data:"19/12/2026",mvp:E2.mvp||null,teams:(E2.times||[]).map(t=>({n:String(t.nome).toUpperCase(),tag:t.tag,logo:t.logo||LOGOS[String(t.nome).toUpperCase()],p:[...(t.line||[]).map((x,i)=>({nick:x,lv:null,cap:i===(t.capitao??0),res:false})),...(t.reservas||[]).filter(Boolean).map(x=>({nick:x,lv:null,cap:false,res:true}))]})),
+const ED2={num:2,data:"19/12/2026",mvp:E2.mvp||null,teams:(E2.times||[]).map(t=>({n:String(t.nome).toUpperCase(),tag:t.tag,logo:t.logo||LOGOS[String(t.nome).toUpperCase()],p:[...(t.line||[]).map((x,i)=>({nick:x,lv:(t.niv||{})[x]||null,fc:(t.fc||{})[x]||null,cap:i===(t.capitao??0),res:false})),...(t.reservas||[]).filter(Boolean).map(x=>({nick:x,lv:(t.niv||{})[x]||null,fc:(t.fc||{})[x]||null,cap:false,res:true}))]})),
  M:(E2.partidas||[]).map(m=>[m[0],String(m[1]||"").toUpperCase(),m[2],m[3],String(m[4]||"").toUpperCase(),m[5]||"",m[6]||null])};
 const EDS=[ED1,ED2];
 
@@ -1244,7 +1254,7 @@ const bdg=(src,n,c="")=>`<span class="bdg ${c}">${src?`<img src="${esc(src)}" al
 const PL={};
 const getP=(nick)=>{const k=String(nick).toLowerCase();return PL[k]||(PL[k]={nick,eds:[],pts:0,w:0,ls:0,tit:0,mvp:0,lv:null})};
 EDS.forEach(E=>{
- E.teams.forEach(t=>t.p.forEach(p=>{const P=getP(p.nick);P.eds.push({ed:E.num,team:t.n,logo:t.logo,cap:p.cap,res:p.res,w:p.res?0:t.w,ls:p.res?0:t.ls,camp:campLabel(t),st:t.st,mvp:0});if(p.lv)P.lv=p.lv}));
+ E.teams.forEach(t=>t.p.forEach(p=>{const P=getP(p.nick);P.eds.push({ed:E.num,team:t.n,logo:t.logo,cap:p.cap,res:p.res,w:p.res?0:t.w,ls:p.res?0:t.ls,camp:campLabel(t),st:t.st,mvp:0});if(p.lv)P.lv=p.lv;if(p.fc)P.fc=p.fc}));
  const tit=t=>t.p.filter(p=>!p.res).map(p=>getP(p.nick));
  E.M.forEach(m=>{const [f,a,sa,sb,b]=m;if(!played(sa,sb))return;const A=E.T(a),B=E.T(b);if(!A||!B)return;
   const W=sa>sb?A:sa<sb?B:null,L=sa>sb?B:sa<sb?A:null;
@@ -1340,7 +1350,7 @@ $("slots").innerHTML=Array.from({length:16},(_,i)=>{const t=conf[i],l2=i>=10;
  const tip=t?esc(t.n):`Vaga ${i+1} · ${l2?"2º lote, R$ 20":"1º lote, R$ 15"} por player`;
  return `<div class="slot${t?" on":""}${l2?" lot2":""}" tabindex="0" style="--i:${i}">${t?(t.logo?`<img src="${esc(t.logo)}" alt="${esc(t.n)}">`:esc(t.tag||ini(t.n))):i+1}<span class="tip">${tip}</span></div>`}).join("");
 $("pz-n").textContent=n===1?"1 time":n+" times";
-$("pz-hint").textContent=n>=16?"Vagas completas: esse é o prêmio máximo.":n<4?`Faltam ${4-n} ${4-n===1?"time":"times"} pro campeonato acontecer (mínimo de 4). Com 16 times: R$ 1.000, R$ 250 e R$ 100.`:`Com o próximo time, o prêmio total sobe pra ${brl(premios(n+1)[3])}. Com 16 times: R$ 1.000, R$ 250 e R$ 100.`;
+$("pz-hint").textContent=n>=16?"Vagas completas: esse é o prêmio máximo.":n<4?`${4-n===1?"Falta 1 time":`Faltam ${4-n} times`} pro campeonato acontecer (mínimo de 4). Com 16 times: R$ 1.000, R$ 250 e R$ 100.`:`Com o próximo time, o prêmio total sobe pra ${brl(premios(n+1)[3])}. Com 16 times: R$ 1.000, R$ 250 e R$ 100.`;
 const fillPrize=()=>{countTo($("pz-pool"),pool,brl);countTo($("v1"),p1,brl);countTo($("v2"),p2,brl);countTo($("v3"),p3,brl);
  $("b1").style.width=p1/1000*100+"%";$("b2").style.width=p2/1000*100+"%";$("b3").style.width=p3/1000*100+"%"};
 const sim=$("sim");
@@ -1440,6 +1450,9 @@ $("wallc").textContent=AP.length?AP.length+(AP.length===1?" pessoa":" pessoas"):
 $("wall").innerHTML=AP.length?AP.map((a,i)=>`<span style="animation-delay:${i*40}ms">${esc(a)}</span>`).join(""):`<span class="empty" style="all:unset;color:var(--tx3);font-size:15px">Seja o primeiro nome aqui.</span>`;
 
 /* copiar convite */
+$("shr").onclick=async()=>{const url="https://clutchcup.com.br",data={title:"Clutch Cup 2",text:"Campeonato de CS2 5v5 na FACEIT, sábado 19/12 às 14h. Até R$ 1.000 pro campeão.",url};
+ if(navigator.share){try{await navigator.share(data)}catch{}return}
+ try{await navigator.clipboard.writeText(url);toast("Link do site copiado")}catch{toast(url)}};
 $$(".copy").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(DISCORD);toast("Convite copiado")}catch{toast(DISCORD)}});
 
 /* ===== INSCRIÇÃO ===== */
@@ -1547,7 +1560,7 @@ pq.onkeydown=e=>{const items=[...sug.querySelectorAll("a[href]")];if(e.key==="Ar
 document.addEventListener("click",e=>{if(!e.target.closest(".search"))sug.hidden=true});
 const playerPage=k=>{const p=PL[k];if(!p)return `<a class="back" href="#jogadores">‹ Voltar pro ranking</a><div class="card" style="padding:30px;text-align:center"><h2>Jogador não encontrado</h2><p class="t2">Esse nick ainda não jogou nenhuma edição. <a href="#jogadores" style="color:var(--or2)">Voltar pro ranking</a>.</p></div>`;
  return `<a class="back" href="#jogadores">‹ Voltar pro ranking</a>
- <div class="card prof"><span class="av">${esc(ini(p.nick).toUpperCase())}</span><div><span class="t3" style="font-weight:600">${p.rank}º no ranking geral</span><h1>${esc(p.nick)}</h1><div class="kv"><span><b class="num">${p.pts}</b>pontos</span><span><b class="num">${p.w}–${p.ls}</b>vitórias e derrotas</span><span><b class="num">${p.tit}</b>${p.tit===1?"título":"títulos"}</span><span><b class="num">${p.mvp}</b>${p.mvp===1?"MVP":"MVPs"}</span><span><b class="num">${p.w+p.ls?Math.round(p.w/(p.w+p.ls)*100)+"%":"—"}</b>aproveitamento</span><span><b class="num">${p.eds.length}</b>${p.eds.length===1?"edição":"edições"}</span>${p.lv?`<span><b class="num">${p.lv}</b>nível FACEIT</span>`:""}</div></div></div>
+ <div class="card prof"><span class="av">${esc(ini(p.nick).toUpperCase())}</span><div><span class="t3" style="font-weight:600">${p.rank}º no ranking geral</span><h1>${esc(p.nick)}</h1><div class="kv"><span><b class="num">${p.pts}</b>pontos</span><span><b class="num">${p.w}–${p.ls}</b>vitórias e derrotas</span><span><b class="num">${p.tit}</b>${p.tit===1?"título":"títulos"}</span><span><b class="num">${p.mvp}</b>${p.mvp===1?"MVP":"MVPs"}</span><span><b class="num">${p.w+p.ls?Math.round(p.w/(p.w+p.ls)*100)+"%":"—"}</b>aproveitamento</span><span><b class="num">${p.eds.length}</b>${p.eds.length===1?"edição":"edições"}</span>${p.lv?`<span><b class="num">${p.lv}</b>nível FACEIT</span>`:""}</div>${p.fc?`<a class="fcl" href="https://www.faceit.com/pt/players/${encodeURIComponent(p.fc)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.5 3.2c0-.2-.3-.3-.4-.1L16 10.9H3.2c-.2 0-.3.3-.1.4l13.4 9.6c.2.1.4 0 .4-.2L21.5 3.2z"/></svg>Perfil na FACEIT ↗</a>`:""}</div></div>
  ${(()=>{const ts=[...new Set(p.eds.map(e=>e.team))];return ts.length>1?`<p class="t3" style="margin:-4px 0 18px">Já jogou por ${ts.length} times: ${ts.map(esc).join(", ")}.</p>`:""})()}
  <h3 style="font-size:20px;margin:0 0 12px">Histórico de times</h3>
  <div class="hist">${p.eds.slice().reverse().map(e=>`<button class="card hrow" type="button" data-e="${e.ed}" data-team="${esc(e.team)}" style="text-align:left;width:100%"><span class="ed">Edição ${e.ed}</span><span class="tm">${bdg(e.logo,e.team)}<span>${esc(e.team)}${e.cap?'<span class="tag">Capitão</span>':""}${e.res?'<span class="tag res">Reserva</span>':""}<br><span class="t3" style="font-weight:500;font-size:14px">${esc(e.camp)} · ${e.w}V ${e.ls}D${e.mvpEd?" · MVP da edição":e.mvp?` · ${e.mvp} MVP`:""}</span></span></span><span class="t3">ver time ›</span></button>`).join("")}</div>`};
