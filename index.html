@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-b+nwvIQY3HkEXW7JNJz00trAXIIpqXmM44rbuRD9etI=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-mYHnI1tTO9oAU02CrzAv0lcHJe3xUuaWkpL2+Hzh/fs=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clutch Cup · Campeonato de CS2</title>
@@ -562,6 +562,7 @@ nav.menu a.pg{color:var(--tx2)}
 .pay .stp{display:flex;gap:14px;padding:16px;border-radius:12px;border:1px solid var(--line);background:var(--bg2)}
 .pay .stp i{font-style:normal;flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--or);color:#fff;font-weight:700;font-size:14px}
 .pay .stp b{display:block}.pay .stp span{color:var(--tx2);font-size:15px}
+.warnbox{padding:14px 16px;border-radius:12px;border:1px solid rgba(255,90,31,.55);background:rgba(255,90,31,.10);font-size:15px;color:var(--tx2)}.warnbox b{color:var(--or)}
 .pixbox{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .pixbox code{flex:1;min-width:200px;padding:10px 12px;border-radius:9px;background:var(--card);border:1px solid var(--line2);font-size:14px;overflow-wrap:anywhere}
 .deadline{display:inline-flex;gap:8px;align-items:center;margin:4px 0 18px;padding:8px 14px;border-radius:999px;background:rgba(255,90,31,.1);border:1px solid rgba(255,90,31,.3);color:var(--or2);font-weight:700}
@@ -1160,7 +1161,7 @@ const logoURL=pth=>/^pendentes\/[0-9a-f-]{36}\.(png|jpg|webp)$/.test(String(pth|
 try{const S=D.supabase||{};if(SBU&&SBK){const ac=new AbortController();setTimeout(()=>ac.abort(),4000);
  const r=await fetch(`${SBU}/rest/v1/site_times_pagos?edicao=eq.${D.edicao_numero||2}&order=pago_em.asc`,{headers:sbH(),signal:ac.signal,cache:"no-store"});
  if(r.ok){const rows=await r.json();const E2=D.edicao2=D.edicao2||{};const man=E2.times||[];
-  const doBanco=rows.map(x=>{const tit=(x.line||[]).filter(j=>!j.reserva);return {nome:x.nome,tag:x.tag,logo:logoURL(x.logo),line:tit.map(j=>j.nick),reservas:(x.line||[]).filter(j=>j.reserva).map(j=>j.nick),capitao:Math.max(0,tit.findIndex(j=>j.capitao)),niv:Object.fromEntries((x.line||[]).filter(j=>j.nivel).map(j=>[j.nick,j.nivel])),fc:Object.fromEntries((x.line||[]).filter(j=>j.faceit).map(j=>[j.nick,j.faceit]))}});
+  const doBanco=rows.map(x=>{const tit=(x.line||[]).filter(j=>!j.reserva);return {nome:x.nome,tag:x.tag,logo:logoURL(x.logo),line:tit.map(j=>j.nick),reservas:(x.line||[]).filter(j=>j.reserva).map(j=>j.nick),capitao:Math.max(0,tit.findIndex(j=>j.capitao)),niv:Object.fromEntries((x.line||[]).filter(j=>j.nivel).map(j=>[j.nick,j.nivel])),fc:Object.fromEntries((x.line||[]).filter(j=>j.nick&&!/^[?.\s-]+$/.test(j.nick)).map(j=>[j.nick,j.faceit||j.nick]))}});
   const nomes=new Set(doBanco.map(x=>String(x.nome).toLowerCase()));E2.times=[...doBanco,...man.filter(x=>!nomes.has(String(x.nome).toLowerCase()))]}}}catch(e){}
 
 const DISCORD="https://discord.gg/ZVdRaVFzAh";
@@ -1504,6 +1505,7 @@ const showDone=(info)=>{$("ins-wrap").hidden=true;$("ins-closed").hidden=true;co
  <div class="deadline num">Pague até ${dl.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</div>
  <div class="pay"><div class="stp"><i>1</i><div><b>Pague ${esc(info.valor)}</b><span>${esc(info.lote)} · 5 players.</span>${payStep}</div></div>
  <div class="stp"><i>2</i><div><b>Mande o comprovante</b><span>Abra um ticket de <b style="display:inline">Pagamento</b> no Discord e envie o print do comprovante com o nome do time${info.codigo?` e o código <b style="display:inline">${esc(info.codigo)}</b>`:""}.</span><a class="btn dc sm" href="${DISCORD}" target="_blank" rel="noopener" style="margin-top:10px"><svg><use href="#dc"/></svg>Abrir o Discord</a></div></div>
+ <div class="warnbox"><b>Comprovante só vale no ticket.</b> Não mande no privado de ninguém da staff: quem confere os pagamentos é o ticket de Pagamento no Discord.</div>
  <div class="stp"><i>3</i><div><b>Pronto</b><span>Com o pagamento confirmado, o time aparece nas vagas do site. Se passar do prazo, a vaga é liberada.</span></div></div></div>
  <p style="margin-top:22px"><button class="btn sec sm" type="button" id="newins">Inscrever outro time</button></p>`;
  $("newins").onclick=()=>{try{localStorage.removeItem("cc_insc")}catch{}box.hidden=true;$("ins-wrap").hidden=false;$("ins-closed").hidden=false;fm.reset();$("lpv").innerHTML="+";$("lname").textContent="Enviar a logo"}};
