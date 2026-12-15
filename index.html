@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-P6wUc4mmOTOe6rDTLcBiv/C+4QKCRUnXTDEBz9TL7NQ=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-ZZuSkO3pT8ytyks/Ya4N6HqKRflMiBROleHzjZmEZos=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clutch Cup · Campeonato de CS2</title>
@@ -231,20 +231,20 @@ section.s{padding:clamp(60px,8vw,96px) 0;border-bottom:1px solid var(--line);pos
 .ec .em .bdg{width:22px;height:22px}
 .ec h3{font-size:21px;line-height:1.2}
 .ec .ea{margin-top:auto;font-size:13px;color:var(--tx3)}
-.art{max-width:760px;margin:0 auto}
+.art{max-width:1080px;margin:0 auto}
 .art .mast{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:3px solid var(--or);border-bottom:1px solid var(--line2);padding:10px 0;margin:6px 0 26px;font:700 14px "Barlow Semi Condensed",sans-serif;letter-spacing:.06em;color:var(--tx2)}
 .art .mast b{color:var(--tx);font-size:16px}
 .art .kick{display:inline-flex;align-items:center;gap:8px;font:700 15px "Barlow Semi Condensed",sans-serif;color:var(--or2);margin:0 0 10px}
 .art .kick .bdg{width:24px;height:24px}
-.art h1{font-family:Newsreader,Georgia,serif;font-weight:700;font-size:clamp(32px,5vw,52px);line-height:1.06;letter-spacing:-.015em;text-wrap:balance}
+.art h1{max-width:920px;font-family:Newsreader,Georgia,serif;font-weight:700;font-size:clamp(32px,4.4vw,50px);line-height:1.06;letter-spacing:-.015em;text-wrap:balance}
 .art .by{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:14px 0 0;margin:18px 0 24px;font-size:14px;color:var(--tx2)}
 .art .by b{color:var(--tx)}
-.art figure{margin:0 0 30px}.art figure img{display:block;width:100%;border-radius:14px;border:1px solid var(--line)}
+.art figure{margin:0 0 30px;max-width:1080px}.art figure img{display:block;width:100%;border-radius:14px;border:1px solid var(--line)}
 .art figcaption{font-size:13px;color:var(--tx3);margin-top:8px}
-.art .body{max-width:640px;margin:0 auto}
-.art .body p{font-family:Newsreader,Georgia,serif;font-size:20px;line-height:1.7;color:#dde2ee;margin:0 0 22px}
+.art .body{max-width:none;margin:0}@media(min-width:900px){.art .body .cols{column-count:2;column-gap:44px;column-rule:1px solid var(--line)}.art .body .cols>*{break-inside:avoid}}
+.art .body p{font-family:Newsreader,Georgia,serif;font-size:18.5px;line-height:1.62;color:#dde2ee;margin:0 0 18px}
 .art .body p:first-child::first-letter{float:left;font-family:"Barlow Semi Condensed",sans-serif;font-weight:800;font-size:76px;line-height:.82;padding:8px 12px 0 0;color:var(--or)}
-.art blockquote{margin:6px 0 30px;padding:4px 0 4px 22px;border-left:4px solid var(--or);font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(24px,3.4vw,30px);line-height:1.3;color:var(--tx)}
+.art blockquote{margin:4px 0 22px;padding:4px 0 4px 22px;border-left:4px solid var(--or);font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(22px,2.6vw,27px);line-height:1.3;color:var(--tx)}
 .art .end{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line2);padding-top:14px;margin-top:10px;font-size:14px;color:var(--tx3)}
 .art .more{margin-top:44px}.art .more h3{font-size:20px;margin:0 0 14px}
 @media(max-width:520px){.art .body p{font-size:18px}.art .mast span:last-child{display:none}}
@@ -1722,7 +1722,7 @@ const entPage=id=>{const e=ENT.find(x=>x.id===id);if(!e)return `<a class="back" 
  <h1>${esc(e.titulo)}</h1>
  <div class="by">${e.autor?`<span>Por <b>${esc(e.autor)}</b></span>`:""}${e.data?`<span>${esc(e.data)}</span>`:""}</div>
  ${e.imagem?`<figure><img src="${esc(e.imagem)}" alt=""><figcaption>${esc(e.time||"")} na coletiva da Clutch Cup.</figcaption></figure>`:""}
- <div class="body">${body.join("")}<div class="end"><span>Entrevista por ${esc(e.autor||"Clutch Cup")}</span>${t?`<a href="#time/${slug(t.n)}" style="color:var(--or2);font-weight:600">Ver página do ${esc(e.time)} ›</a>`:""}</div></div>
+ <div class="body"><div class="cols">${body.join("")}</div><div class="end"><span>Entrevista por ${esc(e.autor||"Clutch Cup")}</span>${t?`<a href="#time/${slug(t.n)}" style="color:var(--or2);font-weight:600">Ver página do ${esc(e.time)} ›</a>`:""}</div></div>
  ${outras.length?`<div class="more"><h3>Mais entrevistas</h3><div class="egrid">${outras.map(entCard).join("")}</div></div>`:""}</article>`};
 /* página do time (todas as edições) */
 let TP_ED=0;
