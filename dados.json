@@ -24,7 +24,7 @@
   "apoiadores": [],
   "edicao2": {
     "times": [],
-    "partidas": []
+    "partidas": [[1, "TERMITE", "", "", "AMIGOS DE ANDRA", ""], [1, "ERROIC", "", "", "PURITY", ""], [1, "LINYUS", "", "", "EQUIPE CAOS", ""], [1, "MAL PENETRAS", "", "", "GANSO FC", ""], [1, "HAKAI GAMING", "", "", "OLD LINE", ""], [1, "PANGARÉS", "", "", "NÃO BINÁRIO", ""], [1, "LILHEAD", "", "", "SUBMUNDO", ""], [1, "REVLOADING", "", "", "TD7", ""]]
   },
   "supabase": {
     "url": "https://ywjsbbznvlwaebqswexe.supabase.co",
