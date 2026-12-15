@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-xAfAq7GueyI7FGqpKkGoZThUs5Xp2s50eUE96xonvU4=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-3syW0kpst3rI4EYxbO3Zf3DJBpBQDSZQfgViP5Ahxcc=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clutch Cup · Campeonato de CS2</title>
@@ -1455,7 +1455,7 @@ const brc=n=>{const L=["","Campeão","Vice","3º lugar"],C=["","g","s","b"];let 
 function openTeam(E,name){const t=E.T(name);if(!t)return;const ms=E.M.filter(m=>m[1]===t.n||m[4]===t.n);
  drw.innerHTML=`<div class="mh">${bdg(t.logo,t.n,"lg")}<div><h3>${esc(t.n)}</h3><span class="role">Edição ${E.num} · ${E.done||t.st?`${t.rank}º lugar · `:""}${campLabel(t)}</span></div></div>
  ${brc(t.n)}
- <div class="mb"><dl><dt>Pontos</dt><dd class="num">${t.pts}</dd><dt>Vitórias e derrotas</dt><dd class="num">${t.w}–${t.ls}</dd></dl></div>
+ <div class="mb"><dl>${(t.w+t.ls)?`<dt>Pontos na edição ${E.num}</dt><dd class="num">${t.pts}</dd><dt>Vitórias e derrotas na edição ${E.num}</dt><dd class="num">${t.w}–${t.ls}</dd>`:`<dt>Edição ${E.num}</dt><dd>${E.num===2?"Estreia no sábado, 19/12":"Sem jogos"}</dd>`}</dl></div>
  <div class="dh">Line</div><div>${t.p.map((p,i)=>`<a class="pl" href="#jogador/${slug(p.nick)}" style="animation-delay:${i*50}ms"><span>${esc(p.nick)}${p.cap?'<span class="tag">Capitão</span>':""}${p.res?'<span class="tag res">Reserva</span>':""}</span><span class="t3">perfil ›</span></a>`).join("")}</div>
  ${ms.length?`<div class="dh">Partidas</div>${ms.slice().reverse().map(m=>mrow(E,m)).join("")}`:""}
  <button class="close" type="button" aria-label="Fechar">×</button>`;
