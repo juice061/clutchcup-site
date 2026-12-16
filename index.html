@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-ZZuSkO3pT8ytyks/Ya4N6HqKRflMiBROleHzjZmEZos=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-sGRONU50eqmT+mpO2mX9iwvwzkLmCBHxQezeIbDI93c=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clutch Cup · Campeonato de CS2</title>
@@ -1183,10 +1183,10 @@ html,body{overflow-x:clip}
 
 <main class="page" id="pg-jogadores" hidden><div class="wrap">
  <a class="back" href="#inicio">‹ Voltar pro início</a>
- <div class="sh"><span class="k">Ranking geral</span><h2>Ranking</h2><p id="rk-sub">Os pontos são de cada jogador: valem as partidas que ele jogou, em qualquer time. O ranking soma todas as edições.</p></div>
+ <div class="sh"><span class="k">Ranking geral</span><h2>Ranking</h2><p id="rk-sub">Cada jogador soma os pontos do time em cada edição que jogou (fase, presença e zebra), mais os MVPs. Os pontos ficam com ele mesmo se trocar de time.</p></div>
  <div class="rk-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-rk="j">Jogadores</button><button type="button" role="tab" aria-selected="false" data-rk="t">Times</button></div>
  <div class="pts-rules" id="pr-t" hidden><span><b>+2</b>oitavas</span><span><b>+5</b>quartas</span><span><b>+9</b>semifinal</span><span><b>+11</b>3º lugar</span><span><b>+14</b>vice</span><span><b>+20</b>campeão</span><span><b>+3</b>zebra<small>eliminar o atual campeão ou um top 3</small></span><span><b>+1</b>presença<small>por edição</small></span><span><b>=</b>desempate<small>saldo de rounds, depois confronto direto</small></span></div>
- <div class="pts-rules" id="pr-j"><span><b>+5</b>vitória</span><span><b>+10</b>título</span><span><b>+2</b>MVP</span><span><b>0</b>empate</span><span><b>−1</b>derrota<small>nunca fica negativo</small></span></div>
+ <div class="pts-rules" id="pr-j"><span><b>=</b>pontos do time<small>fase alcançada, presença e zebra</small></span><span><b>+2</b>MVP da partida</span><span><b>+5</b>MVP da edição</span><span><b>=</b>desempate<small>títulos, depois MVPs</small></span></div>
  <div id="rk-j">
  <div class="search" style="position:relative"><input type="search" id="pq" placeholder="Buscar jogador pelo nick" aria-label="Buscar jogador" autocomplete="off"><div class="sug" id="psug" hidden></div></div>
  <div class="pl-top" id="ptop"></div>
@@ -1362,20 +1362,18 @@ const logoOf=(E,n)=>{const t=E&&E.T(n);return (t&&t.logo)||LOGOS[n]};
 const bdg=(src,n,c="")=>`<span class="bdg ${c}">${src?`<img src="${esc(src)}" alt="">`:esc(ini(n))}</span>`;
 
 /* jogadores somando edições */
-const PL={};
+const PL={};const PTJ={mvpP:2,mvpE:5};
 const getP=(nick)=>{const k=String(nick).toLowerCase();return PL[k]||(PL[k]={nick,eds:[],pts:0,w:0,ls:0,tit:0,mvp:0,lv:null})};
 EDS.forEach(E=>{
  E.teams.forEach(t=>t.p.forEach(p=>{const P=getP(p.nick);P.eds.push({ed:E.num,team:t.n,logo:t.logo,cap:p.cap,res:p.res,w:p.res?0:t.w,ls:p.res?0:t.ls,camp:campLabel(t),st:t.st,mvp:0});if(p.lv)P.lv=p.lv;if(p.fc)P.fc=p.fc}));
  const tit=t=>t.p.filter(p=>!p.res).map(p=>getP(p.nick));
  E.M.forEach(m=>{const [f,a,sa,sb,b]=m;if(!played(sa,sb))return;const A=E.T(a),B=E.T(b);if(!A||!B)return;
   const W=sa>sb?A:sa<sb?B:null,L=sa>sb?B:sa<sb?A:null;
-  if(W)tit(W).forEach(P=>{P.w++;P.pts+=PT.vit});if(L)tit(L).forEach(P=>{P.ls++;P.pts=Math.max(0,P.pts+PT.der)});
-  (Array.isArray(m[6])?m[6]:m[6]?[m[6]]:[]).forEach(nk=>{const P=PL[String(nk).toLowerCase()];if(P){P.mvp++;P.pts+=PT.mvp;const e=P.eds.find(x=>x.ed===E.num);if(e)e.mvp++}})});
- if(E.done&&E.champ)tit(E.champ).forEach(P=>{P.pts+=PT.tit;P.tit++});
- if(E.mvp){const P=PL[String(E.mvp).toLowerCase()];if(P){P.mvp++;P.pts+=PT.mvp;const e=P.eds.find(x=>x.ed===E.num);if(e){e.mvp++;e.mvpEd=true}}}});
+  if(W)tit(W).forEach(P=>{P.w++});if(L)tit(L).forEach(P=>{P.ls++});
+  (Array.isArray(m[6])?m[6]:m[6]?[m[6]]:[]).forEach(nk=>{const P=PL[String(nk).toLowerCase()];if(P){P.mvp++;P.pts+=PTJ.mvpP;const e=P.eds.find(x=>x.ed===E.num);if(e)e.mvp++}})});
+ if(E.done&&E.champ)tit(E.champ).forEach(P=>{P.tit++});
+ if(E.mvp){const P=PL[String(E.mvp).toLowerCase()];if(P){P.mvp++;P.pts+=PTJ.mvpE;const e=P.eds.find(x=>x.ed===E.num);if(e){e.mvp++;e.mvpEd=true}}}});
 Object.values(PL).forEach(P=>{if(!P.fc&&P.nick&&!/^[?.\s-]+$/.test(P.nick))P.fc=P.nick});
-const PLR=Object.values(PL).sort((a,b)=>b.pts-a.pts||b.tit-a.tit||b.mvp-a.mvp||b.w-a.w||a.ls-b.ls||a.nick.localeCompare(b.nick));
-PLR.forEach((p,i)=>p.rank=i+1);
 /* pontos de TIME: fase alcançada + presença + zebra (somam todas as edições) */
 const PTT={fase:[0,2,5,9,14,20],terceiro:11,pres:1,zebra:3};
 const faseP=t=>t.st===3&&t.third?PTT.terceiro:PTT.fase[t.st]||0;
@@ -1390,6 +1388,11 @@ EDS.forEach(E=>{const get=t=>TM[t.n]||(TM[t.n]={n:t.n,logo:t.logo,pts:0,w:0,ls:0
   T.pts+=t.pts;T.w+=t.w;T.ls+=t.ls;T.rd+=t.rd;T.zeb+=t.zeb;if(E.done&&t.st===5)T.tit++});
  E.R=[...E.teams].sort((x,y)=>y.pts-x.pts||y.st-x.st||(y.third||0)-(x.third||0)||y.rd-x.rd||-h2h(E,x.n,y.n)||y.avg-x.avg);E.R.forEach((t,i)=>t.rank=i+1)});
 const TMR=Object.values(TM).sort(tmSort);
+/* pontos de JOGADOR: os pontos do time (fase + presença + zebra) pra cada titular, + MVPs */
+EDS.forEach(E=>E.teams.forEach(t=>t.p.filter(p=>!p.res).forEach(p=>{const P=PL[String(p.nick).toLowerCase()];if(P){P.pts+=t.pts;const e=P.eds.find(x=>x.ed===E.num);if(e)e.pts=t.pts}})));
+const PLR=Object.values(PL).sort((a,b)=>b.pts-a.pts||b.tit-a.tit||b.mvp-a.mvp||b.w-a.w||a.ls-b.ls||a.nick.localeCompare(b.nick));
+PLR.forEach((p,i)=>p.rank=i+1);
+
 TMR.forEach((t,i)=>t.rank=i+1);
 
 /* ===== menu ===== */
@@ -1672,7 +1675,7 @@ drawPR();
 const drawTR=()=>{$("trank").innerHTML=TMR.map((x,i)=>{const E=EDS[x.eds[x.eds.length-1]-1];return `<tr data-tm="${esc(x.n)}" data-ed="${E.num}" data-rk="${x.rank}" tabindex="0" style="animation-delay:${Math.min(i,20)*20}ms"><td class="pos num">${x.rank}</td><td><span class="tm">${bdg(x.logo,x.n)}${esc(x.n)}</span></td><td class="r hide-s num">${x.eds.length}</td><td class="r hide-s num">${x.tit||"—"}</td><td class="r num">${x.w}–${x.ls}</td><td class="r num"><b>${x.pts}</b></td></tr>`}).join("")};
 drawTR();
 $("trank").addEventListener("click",e=>{const r=e.target.closest("tr");if(r)openTeam(EDS[+r.dataset.ed-1],r.dataset.tm)});
-const rkSub={j:"Os pontos são de cada jogador: valem as partidas que ele jogou, em qualquer time. O ranking soma todas as edições.",t:"Os pontos são do time: valem a fase que ele alcançou em cada edição, mais presença e zebras. O ranking soma todo o histórico."};
+const rkSub={j:"Cada jogador soma os pontos do time em cada edição que jogou (fase, presença e zebra), mais os MVPs. Os pontos ficam com ele mesmo se trocar de time.",t:"Os pontos são do time: valem a fase que ele alcançou em cada edição, mais presença e zebras. O ranking soma todo o histórico."};
 $$(".rk-tabs button").forEach(b=>b.onclick=()=>{const k=b.dataset.rk;$$(".rk-tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));$("rk-j").hidden=k!=="j";$("rk-t").hidden=k!=="t";$("pr-j").hidden=k!=="j";$("pr-t").hidden=k!=="t";$("rk-sub").textContent=rkSub[k]});$("prank").addEventListener("click",e=>{const r=e.target.closest("tr[data-p]");if(r)location.hash="jogador/"+slug(r.dataset.p)});
 let si=-1;const pq=$("pq"),sug=$("psug");
 const drawSug=()=>{const q=pq.value.trim().toLowerCase();if(!q){sug.hidden=true;return}const l=PLR.filter(p=>p.nick.toLowerCase().includes(q)).slice(0,6);
