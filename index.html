@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-wReklowle8OGSVLU4l9x2yGysfZhng9i2GsSfl/EYVw=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-9tuPnxp+0pbuTPgIoiEfEHfOoyT6+l1dmarxSccH2Rs=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clutch Cup · Campeonato de CS2</title>
@@ -1417,7 +1417,7 @@ $$(".st").forEach(e=>e.textContent={breve:"Inscrições abrem em breve",abertas:
 
 /* contagem regressiva */
 let last=[];
-const tick=()=>{const ms=DATA_CAMP-new Date();if(ms<=0){$("cd").innerHTML="<div><b>Hoje</b><span>é dia</span></div>";return}
+const tick=()=>{const ms=DATA_CAMP-new Date();if(ms<-36e6){$("cd").hidden=true;return}if(ms<=0){$("cd").innerHTML="<div><b>Hoje</b><span>é dia</span></div>";return}
  const v=[ms/864e5,ms%864e5/36e5,ms%36e5/6e4,ms%6e4/1e3].map(Math.floor);
  if(!$("cd").children.length)$("cd").innerHTML=["dias","horas","minutos","segundos"].map(l=>`<div><b>00</b><span>${l}</span></div>`).join("");
  [...$("cd").querySelectorAll("b")].forEach((b,i)=>{const s=String(v[i]).padStart(2,"0");if(last[i]!==s){b.textContent=s;b.classList.remove("tick");void b.offsetWidth;b.classList.add("tick")}});last=v.map(x=>String(x).padStart(2,"0"))};
@@ -1427,7 +1427,7 @@ tick();setInterval(tick,1000);
 const hojeBR=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo"}).format(new Date());
 if(hojeBR===(D.dia_camp||"2026-12-19")){document.body.classList.add("campday");
  const hm=+new Intl.DateTimeFormat("en-GB",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date()).replace(":","");
- if(hm>=1345&&hm<=2030)D.ao_vivo=true;
+ if(hm>=1345&&hm<=2200)D.ao_vivo=true;
  const ag=[["12:55","Check-in"],["14:00","Oitavas"],["15:00","Quartas"],["16:00","Semis"],["17:00","3º lugar"],["18:00","Final"]];
  const nx=ag.findIndex(([t])=>+t.replace(":","")>hm);
  const S=document.querySelector(".slide.on .copy");if(S){
@@ -1435,7 +1435,7 @@ if(hojeBR===(D.dia_camp||"2026-12-19")){document.body.classList.add("campday");
   const p=S.querySelector("p");if(p)p.textContent="16 times, R$ 1.350 em prêmios e um troféu. Ao vivo às 14h com o Manoel Júnior.";
   const tl=document.createElement("ol");tl.className="cdtl";tl.innerHTML=ag.map(([t,n],x)=>`<li class="${nx<0||x<nx?"ok":x===nx?"now":""}"><b>${t}</b><span>${n}</span></li>`).join("");S.insertBefore(tl,S.querySelector(".ctas"));
   const c=S.querySelector(".ctas");if(c)c.innerHTML=`<a class="btn ring" href="https://twitch.tv/billfumacatv" target="_blank" rel="noopener">Assistir ao vivo</a><a class="btn dc" href="#chave2">Ver a chave</a>`}
- const rb=document.createElement("a");rb.className="cdrib";rb.href="https://twitch.tv/billfumacatv";rb.target="_blank";rb.rel="noopener";rb.innerHTML=`<i></i><b>HOJE É DIA DE CAMP</b><span>Clutch Cup 2 · ${nx<0?"encerrado, valeu por assistir":"próxima fase: "+ag[nx][1]+" às "+ag[nx][0]} · ao vivo na Twitch</span>`;document.body.insertBefore(rb,document.body.firstChild)}
+ const rb=document.createElement("a");rb.className="cdrib";rb.href="https://twitch.tv/billfumacatv";rb.target="_blank";rb.rel="noopener";rb.innerHTML=`<i></i><b>HOJE É DIA DE CAMP</b><span>Clutch Cup 2 · ${hm<1255?"começa às 14h · ao vivo na Twitch":hm>=2130?"fim de camp, valeu por acompanhar":"agora: "+ag[(nx<0?ag.length:nx)-1][1]+(nx>0?" · depois: "+ag[nx][1]+" às "+ag[nx][0]:"")+" · ao vivo na Twitch"}</span>`;document.body.insertBefore(rb,document.body.firstChild)}
 /* ===== modo ao vivo ===== */
 if(D.ao_vivo){const L=$("aovivo");L.hidden=false;const ch=(String(D.live||"").match(/twitch\.tv\/([^/?#]+)/)||[])[1]||"billfumacatv";
  const now=ED2.M.filter(m=>/ao vivo/i.test(m[5]||"")),next=ED2.M.filter(m=>!played(m[2],m[3])&&!/ao vivo/i.test(m[5]||"")&&m[1]&&m[4]).slice(0,3);
