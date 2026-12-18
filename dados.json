@@ -1,80 +1,188 @@
 {
-  "status": "breve",
-  "abre": "2026-12-06T18:00:00-03:00",
-  "fecha": "2026-12-16T23:59:00-03:00",
-  "data_camp": "2026-12-19T14:00:00-03:00",
-  "prazo_pagamento_horas": 6,
-  "edicao_numero": 2,
-  "pagamento": {
-    "pix": "07980e91-6e8e-456b-bc68-f87cb23a8cd3",
-    "nome": "CLUTCH CUP",
-    "cidade": "SAO PAULO",
-    "link": ""
+ "status": "breve",
+ "abre": "2026-12-06T18:00:00-03:00",
+ "fecha": "2026-12-16T23:59:00-03:00",
+ "data_camp": "2026-12-19T14:00:00-03:00",
+ "prazo_pagamento_horas": 6,
+ "edicao_numero": 2,
+ "pagamento": {
+  "pix": "07980e91-6e8e-456b-bc68-f87cb23a8cd3",
+  "nome": "CLUTCH CUP",
+  "cidade": "SAO PAULO",
+  "link": ""
+ },
+ "ao_vivo": false,
+ "live": "https://www.twitch.tv/billfumacatv",
+ "doacao": {
+  "link": "",
+  "valores": [
+   5,
+   10,
+   20
+  ]
+ },
+ "apoiadores": [],
+ "edicao2": {
+  "times": [],
+  "partidas": [
+   [
+    1,
+    "TERMITE",
+    "",
+    "",
+    "AMIGOS DE ANDRA",
+    ""
+   ],
+   [
+    1,
+    "ERROIC",
+    "",
+    "",
+    "PURITY",
+    ""
+   ],
+   [
+    1,
+    "LINYUS",
+    "",
+    "",
+    "EQUIPE CAOS",
+    ""
+   ],
+   [
+    1,
+    "MAL PENETRAS",
+    "",
+    "",
+    "GANSO FC",
+    ""
+   ],
+   [
+    1,
+    "HAKAI GAMING",
+    "",
+    "",
+    "OLD LINE",
+    ""
+   ],
+   [
+    1,
+    "PANGARÉS",
+    "",
+    "",
+    "NÃO BINÁRIO",
+    ""
+   ],
+   [
+    1,
+    "LILHEAD",
+    "",
+    "",
+    "SUBMUNDO",
+    ""
+   ],
+   [
+    1,
+    "REVLOADING",
+    "",
+    "",
+    "TD7",
+    ""
+   ]
+  ]
+ },
+ "supabase": {
+  "url": "https://ywjsbbznvlwaebqswexe.supabase.co",
+  "anon": "sb_publishable_t_tAwFwaQT-V_NacC6RbTA_2vkZOmB0"
+ },
+ "entrevistas": [
+  {
+   "time": "Revloading",
+   "data": "15/12/2026",
+   "autor": "mlkz",
+   "imagem": "entrevista-revloading.jpg",
+   "titulo": "RET, capitão da Revloading, aposta em line mais experiente e diz estar pronto para a revanche contra o Ganso FC",
+   "texto": [
+    "Ex-capitão da PP Gaming, RET está de volta à Clutch Cup, agora no comando da Revloading. Na primeira edição, a PP Gaming era um dos times mais fortes do campeonato, mas caiu logo na estreia, derrotada por 13x3 na Ancient pelo Ganso FC, que viria a ser o campeão. Para a edição 2, a line foi praticamente toda reformulada, e o único nome que seguiu com ele foi o kevinBEAST.",
+    "Relembrando aquela partida, RET não fugiu da responsabilidade. Segundo ele, “faltou muita organização, estávamos nervosos, um mapa complicado de jogar sem preparar nada, um complete no qual não tínhamos treinado juntos”. Mas o capitão fez questão de chamar a culpa para si: “o responsável por aquela derrota fui eu, não consegui passar as calls, não estava totalmente à vontade pra fazer o IGL”. E completou: “já pedi desculpas aos antigos companheiros, mas reforço aqui a culpa.”",
+    "Para a nova edição, a aposta é na experiência. “Hoje, com uma line mais experiente no jogo e em campeonatos, acredito que possamos virar essa chave”, afirmou.",
+    "A permanência do kevinBEAST também foi uma escolha pensada. RET não economizou nos elogios ao companheiro: “resolvi manter o Kevinbeast por acreditar muito nele. Lembrem desse nick, ele vai chegar no profissional com certeza, um garoto bom e dedicado.”",
+    "E o recado final já deixa o clima pronto para um possível reencontro com o atual campeão: “estou pronto para essa revanche com o Ganso FC.”"
+   ],
+   "id": "ret-revloading"
   },
-  "ao_vivo": false,
-  "live": "https://www.twitch.tv/billfumacatv",
-  "doacao": {
-    "link": "",
-    "valores": [
-      5,
-      10,
-      20
-    ]
+  {
+   "id": "vitorntc-ganso",
+   "time": "Ganso FC",
+   "data": "15/12/2026",
+   "autor": "mlkz",
+   "imagem": "entrevista-ganso.jpg",
+   "titulo": "vitorntc, capitão do Ganso FC, mantém a line campeã e avisa: “a nossa vontade é sim defender o título”",
+   "texto": [
+    "O Ganso FC chega à edição 2 da Clutch Cup como atual campeão. Na primeira edição, a equipe venceu os Pacifistas na final e ficou com o troféu e a premiação. Agora, o capitão vitorntc confirma que o elenco segue o mesmo para a nova disputa.",
+    "Mesmo sabendo que entram como o time a ser batido, o capitão não demonstra receio. “Como a gente ganhou a última edição, todo mundo nos conhece, e por isso vamos jogar nosso máximo todas as partidas”, afirmou.",
+    "Com as primeiras fases em MD1, onde um mapa ruim pode custar a classificação, vitorntc garante que o Ganso não vai mudar a postura: “vamos entrar em todos os mapas com a mesma mentalidade de ganhar e com a cabeça leve, sem pressão.”",
+    "E o objetivo está claro. “A nossa vontade é sim defender o título e vamos jogar pra isso”, completou o capitão."
+   ]
   },
-  "apoiadores": [],
-  "edicao2": {
-    "times": [],
-    "partidas": [[1, "TERMITE", "", "", "AMIGOS DE ANDRA", ""], [1, "ERROIC", "", "", "PURITY", ""], [1, "LINYUS", "", "", "EQUIPE CAOS", ""], [1, "MAL PENETRAS", "", "", "GANSO FC", ""], [1, "HAKAI GAMING", "", "", "OLD LINE", ""], [1, "PANGARÉS", "", "", "NÃO BINÁRIO", ""], [1, "LILHEAD", "", "", "SUBMUNDO", ""], [1, "REVLOADING", "", "", "TD7", ""]]
+  {
+   "id": "delfra-erroic",
+   "time": "Erroic",
+   "data": "15/12/2026",
+   "autor": "mlkz",
+   "imagem": "entrevista-erroic.jpg",
+   "titulo": "Delfra, capitão da Erroic, crava que o time vai brigar pelo título da Clutch Cup 2 e diz não temer nenhuma equipe",
+   "texto": [
+    "Atual top 3 do ranking da Clutch Cup, a Erroic chega à edição 2 com a mesma line e uma conta para acertar. Na primeira edição, o time venceu a Inferno Syndicate por 13x2 e o Team Skynet por 13x4, mas parou na semifinal diante dos Pacifistas, num jogo que começou da melhor forma possível.",
+    "“Acho que fizemos uma boa Clutch Cup 1, jogamos muito bem os 2 primeiros mapas e no terceiro, na semifinal, começamos inclusive 5x0”, relembrou o capitão. A vantagem, porém, escapou. “Acabamos tomando algumas decisões ruins e errando em algumas situações que não poderíamos ter errado, que custou a classificação.”",
+    "Desde então, a equipe diz ter feito o dever de casa. “Já revimos nossos erros, encaixamos vários detalhes pra ter mais entrosamento e chegar ainda mais forte pra 2ª edição”, afirmou. E o objetivo não deixa dúvida: “vamos continuar jogando com confiança e inteligência, e temos certeza que vamos brigar por este título!”",
+    "Pelo chaveamento, o caminho pode reservar um encontro com o atual campeão Ganso FC justamente na semifinal, a fase em que a Erroic caiu na última edição. O capitão admite que o time nunca enfrentou o Ganso e nem acompanhou o jogo deles, mas não demonstra preocupação. “Aqui a filosofia é que todo boneco tem 100 de vida, e que a gente fazendo o nosso jogo correto, não importa o adversário.”",
+    "Nem o nível alto dos adversários na Faceit assusta. “Os leveis deles na Faceit são altos, mas já estamos acostumados a jogar lobbys contra leveis 10 Faceit, então isso não é um problema.”",
+    "Para sábado, o recado é de confiança: “Estamos confiantes pra sábado e esperamos fazer um bom campeonato!”"
+   ]
   },
-  "supabase": {
-    "url": "https://ywjsbbznvlwaebqswexe.supabase.co",
-    "anon": "sb_publishable_t_tAwFwaQT-V_NacC6RbTA_2vkZOmB0"
+  {
+   "id": "quint1no-linyus",
+   "time": "Linyus",
+   "data": "17/12/2026",
+   "autor": "mlkz",
+   "imagem": "entrevista-linyus.jpg",
+   "legenda": "Linyus se prepara para a estreia na Clutch Cup.",
+   "titulo": "“Para conquistar algo grande, precisamos enfrentar os melhores”: estreante, Linyus quer provar seu valor contra o topo do ranking",
+   "texto": [
+    "Estreante na competição, a Linyus entra no campeonato com concentração máxima e um discurso afiado. Formada por quint1no, Lucobr4, VulgoCandido, Neit4nXD, victorzinn e S7NLegend, a equipe trata a primeira participação como a chance de mostrar ao cenário do que é capaz.",
+    "Quem falou em nome do time foi o player quint1no, que descreveu o clima no grupo: “O clima dentro do time é de muita concentração e expectativa. Sabemos que é nossa primeira participação na Clutch Cup, então estamos encarando essa oportunidade com muita seriedade e vontade de mostrar o nosso potencial.”",
+    "Segundo ele, a confiança está em alta, fruto de muito trabalho nas últimas semanas: “Temos trabalhado bastante, buscando entrosamento, consistência e evolução individual e coletiva.”",
+    "## O básico bem feito",
+    "Nada de grandes invenções. A Linyus aposta no que já domina, e quint1no explica o motivo com uma frase que resume bem o CS2: “No CS2, não adianta inventar demais se você não consegue executar o básico com perfeição.”",
+    "## Respeito ao topo, mas sem medo",
+    "Olhando o chaveamento, a equipe sabe que pode encontrar os nomes mais fortes do ranking pelo caminho. Respeito existe, mas receio não: “Respeitamos todas as equipes, inclusive TOP 1 e TOP 2, mas medo não temos de ninguém. Entramos para competir de igual para igual e sabemos que, para conquistar algo grande, precisamos enfrentar os melhores. Se cruzarmos com eles, será mais uma oportunidade de provar nosso valor.”",
+    "## O verdadeiro adversário: o MD1",
+    "Se tem algo que tira o sono do time, é o formato. Em tom descontraído, quint1no brincou: “Não temos medo de nenhum adversário, mas esse MD1 é de doer! Uma partida, um mapa, e qualquer detalhe pode decidir tudo. Por isso, precisamos entrar ligados desde o primeiro round, porque aqui não tem espaço para erro.”",
+    "A meta está traçada: “Nosso objetivo é fazer uma grande campanha e deixar nossa marca na competição!”",
+    "A estreia da Linyus acontece neste sábado. Será que a novata vai fazer barulho logo de cara na Clutch Cup?"
+   ]
   },
-    "entrevistas": [
-      {
-        "time": "Revloading",
-        "data": "15/12/2026",
-        "autor": "mlkz",
-        "imagem": "entrevista-revloading.jpg",
-        "titulo": "RET, capitão da Revloading, aposta em line mais experiente e diz estar pronto para a revanche contra o Ganso FC",
-        "texto": [
-          "Ex-capitão da PP Gaming, RET está de volta à Clutch Cup, agora no comando da Revloading. Na primeira edição, a PP Gaming era um dos times mais fortes do campeonato, mas caiu logo na estreia, derrotada por 13x3 na Ancient pelo Ganso FC, que viria a ser o campeão. Para a edição 2, a line foi praticamente toda reformulada, e o único nome que seguiu com ele foi o kevinBEAST.",
-          "Relembrando aquela partida, RET não fugiu da responsabilidade. Segundo ele, “faltou muita organização, estávamos nervosos, um mapa complicado de jogar sem preparar nada, um complete no qual não tínhamos treinado juntos”. Mas o capitão fez questão de chamar a culpa para si: “o responsável por aquela derrota fui eu, não consegui passar as calls, não estava totalmente à vontade pra fazer o IGL”. E completou: “já pedi desculpas aos antigos companheiros, mas reforço aqui a culpa.”",
-          "Para a nova edição, a aposta é na experiência. “Hoje, com uma line mais experiente no jogo e em campeonatos, acredito que possamos virar essa chave”, afirmou.",
-          "A permanência do kevinBEAST também foi uma escolha pensada. RET não economizou nos elogios ao companheiro: “resolvi manter o Kevinbeast por acreditar muito nele. Lembrem desse nick, ele vai chegar no profissional com certeza, um garoto bom e dedicado.”",
-          "E o recado final já deixa o clima pronto para um possível reencontro com o atual campeão: “estou pronto para essa revanche com o Ganso FC.”"
-        ],
-        "id": "ret-revloading"
-      },
-      {
-        "id": "vitorntc-ganso",
-        "time": "Ganso FC",
-        "data": "15/12/2026",
-        "autor": "mlkz",
-        "imagem": "entrevista-ganso.jpg",
-        "titulo": "vitorntc, capitão do Ganso FC, mantém a line campeã e avisa: “a nossa vontade é sim defender o título”",
-        "texto": [
-          "O Ganso FC chega à edição 2 da Clutch Cup como atual campeão. Na primeira edição, a equipe venceu os Pacifistas na final e ficou com o troféu e a premiação. Agora, o capitão vitorntc confirma que o elenco segue o mesmo para a nova disputa.",
-          "Mesmo sabendo que entram como o time a ser batido, o capitão não demonstra receio. “Como a gente ganhou a última edição, todo mundo nos conhece, e por isso vamos jogar nosso máximo todas as partidas”, afirmou.",
-          "Com as primeiras fases em MD1, onde um mapa ruim pode custar a classificação, vitorntc garante que o Ganso não vai mudar a postura: “vamos entrar em todos os mapas com a mesma mentalidade de ganhar e com a cabeça leve, sem pressão.”",
-          "E o objetivo está claro. “A nossa vontade é sim defender o título e vamos jogar pra isso”, completou o capitão."
-        ]
-      },
-      {
-        "id": "delfra-erroic",
-        "time": "Erroic",
-        "data": "15/12/2026",
-        "autor": "mlkz",
-        "imagem": "entrevista-erroic.jpg",
-        "titulo": "Delfra, capitão da Erroic, crava que o time vai brigar pelo título da Clutch Cup 2 e diz não temer nenhuma equipe",
-        "texto": [
-          "Atual top 3 do ranking da Clutch Cup, a Erroic chega à edição 2 com a mesma line e uma conta para acertar. Na primeira edição, o time venceu a Inferno Syndicate por 13x2 e o Team Skynet por 13x4, mas parou na semifinal diante dos Pacifistas, num jogo que começou da melhor forma possível.",
-          "“Acho que fizemos uma boa Clutch Cup 1, jogamos muito bem os 2 primeiros mapas e no terceiro, na semifinal, começamos inclusive 5x0”, relembrou o capitão. A vantagem, porém, escapou. “Acabamos tomando algumas decisões ruins e errando em algumas situações que não poderíamos ter errado, que custou a classificação.”",
-          "Desde então, a equipe diz ter feito o dever de casa. “Já revimos nossos erros, encaixamos vários detalhes pra ter mais entrosamento e chegar ainda mais forte pra 2ª edição”, afirmou. E o objetivo não deixa dúvida: “vamos continuar jogando com confiança e inteligência, e temos certeza que vamos brigar por este título!”",
-          "Pelo chaveamento, o caminho pode reservar um encontro com o atual campeão Ganso FC justamente na semifinal, a fase em que a Erroic caiu na última edição. O capitão admite que o time nunca enfrentou o Ganso e nem acompanhou o jogo deles, mas não demonstra preocupação. “Aqui a filosofia é que todo boneco tem 100 de vida, e que a gente fazendo o nosso jogo correto, não importa o adversário.”",
-          "Nem o nível alto dos adversários na Faceit assusta. “Os leveis deles na Faceit são altos, mas já estamos acostumados a jogar lobbys contra leveis 10 Faceit, então isso não é um problema.”",
-          "Para sábado, o recado é de confiança: “Estamos confiantes pra sábado e esperamos fazer um bom campeonato!”"
-        ]
-      }
-    ]
+  {
+   "id": "malpenetras-zebra",
+   "time": "Mal Penetras",
+   "data": "17/12/2026",
+   "autor": "mlkz",
+   "imagem": "entrevista-malpenetras.jpg",
+   "legenda": "A resenha da Mal Penetras antes da estreia.",
+   "titulo": "Era só resenha, até ver o adversário: Mal Penetras mira a zebra no MD1",
+   "texto": [
+    "A Mal Penetras chegou à Clutch Cup sem pretensão nenhuma, só pela resenha. Mas bastou ver o adversário da estreia pra o clima mudar: logo de cara, o time vai encarar o atual campeão e invicto da competição.",
+    "“Não estamos estudando a equipe, entramos mesmo pela resenha. Achávamos que teria um balanceamento mais leve no início, porém, ao saber do rival, começamos a encaixar alguns treinos na rotina”, contou a equipe.",
+    "Mesmo como zebra, o time não esconde a ousadia: “No CS2 tudo pode acontecer. A Mal Penetras pode atravessar essa barreira de invencibilidade.”",
+    "## O MD1 como aliado",
+    "Se para muitos times o formato de partida única é motivo de tensão, para a Mal Penetras ele pode ser a grande arma. “Por ser MD1, justamente pode ser bom pra gente, ainda mais se cair um mapa em que estamos organizados. Tudo pode acontecer.”",
+    "E o recado vai longe: “Se eliminarmos o atual campeão, obviamente nos tornaremos favoritos ao troféu. A ideia é encarar na resenha mesmo, fazer e ver acontecer.”",
+    "## Além do resultado",
+    "Para a equipe, a Clutch Cup também é um ponto de virada. “Esperamos que seja um campeonato onde as coisas comecem a ser feitas com mais seriedade em relação à nossa equipe, com o time se unindo mais e treinando mais.”",
+    "Resenha de um lado, invencibilidade do outro. No sábado, o servidor vai dizer se o campeão segue intocável ou se a Mal Penetras vai escrever a primeira zebra da edição."
+   ]
+  }
+ ],
+ "dia_camp": "2026-12-19"
 }

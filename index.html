@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-hd0JUEA7WwCliaecpWZwLH/IAGO9yUardeyy0hBEPNY=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-aMqAgbCOZhmXRsupk9msUJpneUA2DrMBCdy/T887tjo=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clutch Cup · Campeonato de CS2</title>
@@ -841,6 +841,15 @@ html,body{overflow-x:clip}
 @media(max-width:940px){.shr{margin-left:auto;width:42px;height:42px;padding:0;justify-content:center;border-radius:10px}.shr span{display:none}.burger{margin-left:0}}
 .sttab{width:100%;border-collapse:collapse}.sttab th,.sttab td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left}.sttab .r{text-align:right}.sttab .pos{width:44px;color:var(--tx3)}.sttab th button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}.sttab th button[aria-sort=descending]{color:var(--or)}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}.pcard{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.02)}.pcard img,.pcard .pini{width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none}.pcard .pini{display:grid;place-items:center;background:var(--or);color:#0b0a0a;font-weight:800}.pcard small{display:block;color:var(--tx3)}.pcup{margin-left:auto;font:inherit;font-size:14px;border:1px dashed var(--or);color:var(--tx);background:none;border-radius:10px;padding:8px 12px;cursor:pointer}.pcup b{color:var(--or)}
+.artj h3.sh{font:700 1.15rem/1.3 var(--fd,inherit);color:var(--or2,#ff7d47);margin:1.4em 0 .5em;break-after:avoid}
+.cday{margin-top:18px;grid-column:1/-1;width:100%;box-sizing:border-box}.cd-in{position:relative;overflow:hidden;display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:26px 30px;border-radius:20px;background:linear-gradient(120deg,rgba(255,90,31,.22),rgba(255,90,31,.05) 55%,rgba(40,80,200,.15));border:1.5px solid rgba(255,90,31,.55)}
+.cd-in::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(255,255,255,.025) 22px 44px);pointer-events:none}
+.cd-k{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.18em;font-size:.8rem;color:#ff7d47}.cd-k i{width:10px;height:10px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 12px #ff3b3b;animation:cdp 1.4s ease-in-out infinite}
+@keyframes cdp{50%{opacity:.3}}.cday h2{margin:.35em 0 .2em;font-size:clamp(1.6rem,3.4vw,2.4rem)}.cday p{opacity:.85;margin:0}.cd-b{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.cd-ag{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(120px,1fr));gap:8px}.cd-ag li{padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}.cd-ag b{display:block;color:#ffc24a}.cd-ag span{font-size:.85rem;opacity:.85}.cd-ag li.ok{opacity:.45}
+body.campday .hero .aurora i{filter:hue-rotate(-10deg) saturate(1.3)}
+@media(max-width:700px){.cd-ag{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){.cd-k i{animation:none}}
 </style>
 </head>
 <body>
@@ -1416,6 +1425,15 @@ const tick=()=>{const ms=DATA_CAMP-new Date();if(ms<=0){$("cd").innerHTML="<div>
  [...$("cd").querySelectorAll("b")].forEach((b,i)=>{const s=String(v[i]).padStart(2,"0");if(last[i]!==s){b.textContent=s;b.classList.remove("tick");void b.offsetWidth;b.classList.add("tick")}});last=v.map(x=>String(x).padStart(2,"0"))};
 tick();setInterval(tick,1000);
 
+/* ===== dia de camp ===== */
+const hojeBR=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo"}).format(new Date());
+if(hojeBR===(D.dia_camp||"2026-12-19")){document.body.classList.add("campday");
+ const hm=+new Intl.DateTimeFormat("en-GB",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date()).replace(":","");
+ if(hm>=1345&&hm<=2030)D.ao_vivo=true;
+ const B=document.createElement("section");B.className="cday wrap";
+ const ag=[["12:55","Check-in na FACEIT"],["14:00","Oitavas"],["15:00","Quartas"],["16:00","Semifinais"],["17:00","Disputa de 3º"],["18:00","Grande final"]];
+ B.innerHTML=`<div class="cd-in"><div class="cd-l"><span class="cd-k"><i></i>HOJE É DIA DE CAMP</span><h2>Clutch Cup · edição 2</h2><p>16 times, R$ 1.350 em prêmios e um troféu. Ao vivo com o Manoel Júnior.</p><div class="cd-b"><a class="btn" href="https://twitch.tv/billfumacatv" target="_blank" rel="noopener">Assistir na Twitch</a><a class="btn gh" href="#chave2">Ver a chave</a></div></div><ol class="cd-ag">${ag.map(([t,n])=>{const v=+t.replace(":","");return `<li class="${hm>=v?"ok":""}"><b>${t}</b><span>${n}</span></li>`}).join("")}</ol></div>`;
+ const hm0=$("home");hm0.insertBefore(B,hm0.firstChild)}
 /* ===== modo ao vivo ===== */
 if(D.ao_vivo){const L=$("aovivo");L.hidden=false;const ch=(String(D.live||"").match(/twitch\.tv\/([^/?#]+)/)||[])[1]||"billfumacatv";
  const now=ED2.M.filter(m=>/ao vivo/i.test(m[5]||"")),next=ED2.M.filter(m=>!played(m[2],m[3])&&!/ao vivo/i.test(m[5]||"")&&m[1]&&m[4]).slice(0,3);
@@ -1718,13 +1736,13 @@ const ENT_T=n=>{const k=String(n||"").toUpperCase();for(const E of EDS.slice().r
 {const el=$("entr");if(el)el.innerHTML=ENT.length?`<div class="egrid lead">${ENT.slice().reverse().map(entCard).join("")}</div>`:`<p class="t3">As entrevistas saem aqui antes do camp.</p>`}
 const entPage=id=>{const e=ENT.find(x=>x.id===id);if(!e)return `<a class="back" href="#entrevistas">‹ Voltar pras entrevistas</a><div class="card" style="padding:30px;text-align:center"><h2>Entrevista não encontrada</h2></div>`;
  const t=ENT_T(e.time);const outras=ENT.filter(x=>x!==e).slice(-3).reverse();
- const qs=[...(e.texto||[]).slice(2).join(" ").matchAll(/[“"]([^”"]{25,140})[”"]/g)];const q=qs[qs.length-1];const body=(e.texto||[]).map(p=>`<p>${esc(p)}</p>`);if(q&&body.length>2)body.splice(2,0,`<blockquote>“${esc(q[1].replace(/[.,]$/,""))}”</blockquote>`);
+ const qs=[...(e.texto||[]).filter(p=>!p.startsWith("## ")).slice(2).join(" ").matchAll(/[“"]([^”"]{25,140})[”"]/g)];const q=qs[qs.length-1];const body=(e.texto||[]).map(p=>p.startsWith("## ")?`<h3 class="sh">${esc(p.slice(3))}</h3>`:`<p>${esc(p)}</p>`);if(q&&body.length>2)body.splice(2,0,`<blockquote>“${esc(q[1].replace(/[.,]$/,""))}”</blockquote>`);
  return `<a class="back" href="#entrevistas">‹ Voltar pras entrevistas</a><article class="artj">
  <div class="mast"><b>CLUTCH CUP</b><span>ENTREVISTAS</span><span>${esc(e.data||"")}</span></div>
  <span class="kick">${t?bdg(t.logo,t.n):""}${esc(e.time||"Entrevista")}</span>
  <h1>${esc(e.titulo)}</h1>
  <div class="by">${e.autor?`<span>Por <b>${esc(e.autor)}</b></span>`:""}${e.data?`<span>${esc(e.data)}</span>`:""}</div>
- ${e.imagem?`<figure><img src="${esc(e.imagem)}" alt=""><figcaption>${esc(e.time||"")} na coletiva da Clutch Cup.</figcaption></figure>`:""}
+ ${e.imagem?`<figure><img src="${esc(e.imagem)}" alt=""><figcaption>${esc(e.legenda||((e.time||"")+" na coletiva da Clutch Cup."))}</figcaption></figure>`:""}
  <div class="body"><div class="cols">${body.join("")}</div><div class="end"><span>Entrevista por ${esc(e.autor||"Clutch Cup")}</span>${t?`<a href="#time/${slug(t.n)}" style="color:var(--or2);font-weight:600">Ver página do ${esc(e.time)} ›</a>`:""}</div></div>
  ${outras.length?`<div class="more"><h3>Mais entrevistas</h3><div class="egrid">${outras.map(entCard).join("")}</div></div>`:""}</article>`};
 /* página do time (todas as edições) */
