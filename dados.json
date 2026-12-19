@@ -92,33 +92,49 @@
    [
     2,
     "TERMITE",
-    "",
-    "",
+    13,
+    11,
     "ERROIC",
-    "ao vivo"
+    ""
    ],
    [
     2,
     "LINYUS",
-    "",
-    "",
+    5,
+    13,
     "GANSO FC",
-    "ao vivo"
+    ""
    ],
    [
     2,
     "OLD LINE",
-    "",
-    "",
+    19,
+    22,
     "PANGARÉS",
-    "ao vivo"
+    ""
    ],
    [
     2,
     "SUBMUNDO",
-    "",
-    "",
+    22,
+    18,
     "REVLOADING",
+    ""
+   ],
+   [
+    3,
+    "TERMITE",
+    6,
+    13,
+    "GANSO FC",
+    ""
+   ],
+   [
+    3,
+    "PANGARÉS",
+    "",
+    "",
+    "SUBMUNDO",
     "ao vivo"
    ]
   ],
@@ -126,47 +142,47 @@
    {
     "nick": "quint1no",
     "time": "Linyus",
-    "mapas": 1,
-    "k": 12,
-    "d": 8,
-    "adr": 80.2,
-    "hs": 33
+    "mapas": 2,
+    "k": 24,
+    "d": 21,
+    "adr": 75.5,
+    "hs": 46
    },
    {
     "nick": "victorzinn",
     "time": "Linyus",
-    "mapas": 1,
-    "k": 24,
-    "d": 6,
-    "adr": 151,
-    "hs": 29
+    "mapas": 2,
+    "k": 39,
+    "d": 20,
+    "adr": 128.9,
+    "hs": 38
    },
    {
     "nick": "VulgoCandido",
     "time": "Linyus",
-    "mapas": 1,
-    "k": 15,
-    "d": 7,
-    "adr": 101.1,
-    "hs": 33
+    "mapas": 2,
+    "k": 26,
+    "d": 21,
+    "adr": 88.1,
+    "hs": 27
    },
    {
     "nick": "Neit4nXD",
     "time": "Linyus",
-    "mapas": 1,
-    "k": 6,
-    "d": 5,
-    "adr": 47.1,
-    "hs": 33
+    "mapas": 2,
+    "k": 17,
+    "d": 18,
+    "adr": 52.2,
+    "hs": 35
    },
    {
     "nick": "Lucobr4",
     "time": "Linyus",
-    "mapas": 1,
-    "k": 12,
-    "d": 6,
-    "adr": 80,
-    "hs": 33
+    "mapas": 2,
+    "k": 16,
+    "d": 21,
+    "adr": 56.6,
+    "hs": 44
    },
    {
     "nick": "Dograu244",
@@ -216,47 +232,47 @@
    {
     "nick": "lucymbr",
     "time": "ERROIC",
-    "mapas": 1,
-    "k": 13,
-    "d": 5,
-    "adr": 87.6,
-    "hs": 46
+    "mapas": 2,
+    "k": 25,
+    "d": 22,
+    "adr": 64.4,
+    "hs": 32
    },
    {
     "nick": "MAINGINSKI7",
     "time": "ERROIC",
-    "mapas": 1,
-    "k": 13,
-    "d": 11,
-    "adr": 98,
-    "hs": 38
+    "mapas": 2,
+    "k": 33,
+    "d": 30,
+    "adr": 91.1,
+    "hs": 42
    },
    {
     "nick": "delfra",
     "time": "ERROIC",
-    "mapas": 1,
-    "k": 16,
-    "d": 4,
-    "adr": 127.6,
-    "hs": 63
+    "mapas": 2,
+    "k": 32,
+    "d": 23,
+    "adr": 99.1,
+    "hs": 66
    },
    {
     "nick": "andsomonster",
     "time": "ERROIC",
-    "mapas": 1,
-    "k": 5,
-    "d": 9,
-    "adr": 46.9,
-    "hs": 80
+    "mapas": 2,
+    "k": 20,
+    "d": 27,
+    "adr": 57.6,
+    "hs": 65
    },
    {
     "nick": "Vencx",
     "time": "ERROIC",
-    "mapas": 1,
-    "k": 20,
-    "d": 5,
-    "adr": 128.7,
-    "hs": 50
+    "mapas": 2,
+    "k": 39,
+    "d": 24,
+    "adr": 103.7,
+    "hs": 54
    },
    {
     "nick": "gvrn0",
@@ -306,47 +322,47 @@
    {
     "nick": "IDKKFPS",
     "time": "Revloading",
-    "mapas": 1,
-    "k": 11,
-    "d": 14,
-    "adr": 42.8,
-    "hs": 27
+    "mapas": 2,
+    "k": 38,
+    "d": 44,
+    "adr": 61.5,
+    "hs": 53
    },
    {
     "nick": "B43CK",
     "time": "Revloading",
-    "mapas": 1,
-    "k": 12,
-    "d": 15,
-    "adr": 72.5,
-    "hs": 58
+    "mapas": 2,
+    "k": 31,
+    "d": 45,
+    "adr": 62.8,
+    "hs": 39
    },
    {
     "nick": "kevinbEASTTT",
     "time": "Revloading",
-    "mapas": 1,
-    "k": 40,
-    "d": 16,
-    "adr": 132.5,
-    "hs": 40
+    "mapas": 2,
+    "k": 74,
+    "d": 46,
+    "adr": 111.1,
+    "hs": 49
    },
    {
     "nick": "retzera",
     "time": "Revloading",
-    "mapas": 1,
-    "k": 10,
-    "d": 20,
-    "adr": 61.5,
-    "hs": 20
+    "mapas": 2,
+    "k": 42,
+    "d": 46,
+    "adr": 78.8,
+    "hs": 43
    },
    {
     "nick": "--theo",
     "time": "Revloading",
-    "mapas": 1,
-    "k": 14,
-    "d": 16,
-    "adr": 75.3,
-    "hs": 79
+    "mapas": 2,
+    "k": 40,
+    "d": 45,
+    "adr": 76.1,
+    "hs": 75
    },
    {
     "nick": "TheBladexz",
@@ -441,47 +457,47 @@
    {
     "nick": "thanks",
     "time": "Submundo",
-    "mapas": 1,
-    "k": 25,
-    "d": 11,
-    "adr": 111.9,
-    "hs": 36
+    "mapas": 2,
+    "k": 71,
+    "d": 32,
+    "adr": 100.4,
+    "hs": 38
    },
    {
     "nick": "folkz",
     "time": "Submundo",
-    "mapas": 1,
-    "k": 12,
-    "d": 16,
-    "adr": 59.9,
-    "hs": 50
+    "mapas": 2,
+    "k": 38,
+    "d": 45,
+    "adr": 64.5,
+    "hs": 32
    },
    {
     "nick": "TheRealNigh",
     "time": "Submundo",
-    "mapas": 1,
-    "k": 18,
-    "d": 12,
-    "adr": 84.9,
-    "hs": 50
+    "mapas": 2,
+    "k": 46,
+    "d": 38,
+    "adr": 89,
+    "hs": 37
    },
    {
     "nick": "ettoremonte",
     "time": "Submundo",
-    "mapas": 1,
-    "k": 20,
-    "d": 13,
-    "adr": 106,
-    "hs": 55
+    "mapas": 2,
+    "k": 40,
+    "d": 44,
+    "adr": 74.9,
+    "hs": 45
    },
    {
     "nick": "LITTLE_NIK",
     "time": "Submundo",
-    "mapas": 1,
-    "k": 14,
-    "d": 14,
-    "adr": 76.1,
-    "hs": 43
+    "mapas": 2,
+    "k": 38,
+    "d": 46,
+    "adr": 82.2,
+    "hs": 45
    },
    {
     "nick": "xBXSx",
@@ -531,92 +547,92 @@
    {
     "nick": "GustRPM",
     "time": "Old Line",
-    "mapas": 1,
-    "k": 21,
-    "d": 15,
-    "adr": 107.2,
-    "hs": 14
+    "mapas": 2,
+    "k": 46,
+    "d": 48,
+    "adr": 81,
+    "hs": 24
    },
    {
     "nick": "Luissw",
     "time": "Old Line",
-    "mapas": 1,
-    "k": 10,
-    "d": 13,
-    "adr": 53.4,
-    "hs": 10
+    "mapas": 2,
+    "k": 45,
+    "d": 41,
+    "adr": 75.6,
+    "hs": 38
    },
    {
     "nick": "Previatti",
     "time": "Old Line",
-    "mapas": 1,
-    "k": 17,
-    "d": 13,
-    "adr": 78.9,
-    "hs": 35
+    "mapas": 2,
+    "k": 41,
+    "d": 43,
+    "adr": 71,
+    "hs": 27
    },
    {
     "nick": "GBR___",
     "time": "Old Line",
-    "mapas": 1,
-    "k": 17,
-    "d": 16,
-    "adr": 79.7,
-    "hs": 59
+    "mapas": 2,
+    "k": 41,
+    "d": 50,
+    "adr": 71.9,
+    "hs": 41
    },
    {
     "nick": "Pecach",
     "time": "Old Line",
-    "mapas": 1,
-    "k": 23,
-    "d": 12,
-    "adr": 93.3,
-    "hs": 35
+    "mapas": 2,
+    "k": 60,
+    "d": 40,
+    "adr": 89.6,
+    "hs": 23
    },
    {
     "nick": "FuryPiuito",
     "time": "Pangarés",
-    "mapas": 1,
-    "k": 7,
-    "d": 17,
-    "adr": 51,
-    "hs": 43
+    "mapas": 2,
+    "k": 28,
+    "d": 48,
+    "adr": 62.1,
+    "hs": 50
    },
    {
     "nick": "elnokz",
     "time": "Pangarés",
-    "mapas": 1,
-    "k": 24,
-    "d": 11,
-    "adr": 97.1,
+    "mapas": 2,
+    "k": 50,
+    "d": 39,
+    "adr": 83.5,
     "hs": 58
    },
    {
     "nick": "liraGOAT",
     "time": "Pangarés",
-    "mapas": 1,
-    "k": 24,
-    "d": 15,
-    "adr": 111.1,
-    "hs": 54
+    "mapas": 2,
+    "k": 58,
+    "d": 45,
+    "adr": 91.8,
+    "hs": 41
    },
    {
     "nick": "yuur1-",
     "time": "Pangarés",
-    "mapas": 1,
-    "k": 19,
-    "d": 13,
-    "adr": 89.7,
-    "hs": 37
+    "mapas": 2,
+    "k": 53,
+    "d": 37,
+    "adr": 86.5,
+    "hs": 40
    },
    {
     "nick": "Dannzera",
     "time": "Pangarés",
-    "mapas": 1,
-    "k": 12,
-    "d": 17,
-    "adr": 62.8,
-    "hs": 33
+    "mapas": 2,
+    "k": 48,
+    "d": 50,
+    "adr": 85.6,
+    "hs": 46
    },
    {
     "nick": "--LND--",
@@ -662,6 +678,96 @@
     "d": 17,
     "adr": 83.2,
     "hs": 56
+   },
+   {
+    "nick": "getN1",
+    "time": "Ganso FC",
+    "mapas": 2,
+    "k": 29,
+    "d": 24,
+    "adr": 78.7,
+    "hs": 48
+   },
+   {
+    "nick": "hoppcsgo",
+    "time": "Ganso FC",
+    "mapas": 2,
+    "k": 43,
+    "d": 22,
+    "adr": 99.3,
+    "hs": 67
+   },
+   {
+    "nick": "VictorNTC",
+    "time": "Ganso FC",
+    "mapas": 2,
+    "k": 25,
+    "d": 19,
+    "adr": 79.5,
+    "hs": 56
+   },
+   {
+    "nick": "gupinha",
+    "time": "Ganso FC",
+    "mapas": 2,
+    "k": 25,
+    "d": 23,
+    "adr": 70.2,
+    "hs": 60
+   },
+   {
+    "nick": "p3raaN",
+    "time": "Ganso FC",
+    "mapas": 2,
+    "k": 26,
+    "d": 23,
+    "adr": 85.6,
+    "hs": 65
+   },
+   {
+    "nick": "AuraVortexx",
+    "time": "Termite",
+    "mapas": 2,
+    "k": 22,
+    "d": 31,
+    "adr": 56.8,
+    "hs": 55
+   },
+   {
+    "nick": "crushzin10",
+    "time": "Termite",
+    "mapas": 2,
+    "k": 33,
+    "d": 33,
+    "adr": 97.3,
+    "hs": 33
+   },
+   {
+    "nick": "PDRLEGACY",
+    "time": "Termite",
+    "mapas": 2,
+    "k": 27,
+    "d": 33,
+    "adr": 67.6,
+    "hs": 37
+   },
+   {
+    "nick": "Klaus666",
+    "time": "Termite",
+    "mapas": 2,
+    "k": 41,
+    "d": 33,
+    "adr": 90.8,
+    "hs": 41
+   },
+   {
+    "nick": "Titonowns",
+    "time": "Termite",
+    "mapas": 2,
+    "k": 22,
+    "d": 34,
+    "adr": 58.8,
+    "hs": 55
    }
   ]
  },
