@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-ZUZe+zkm8SskDS769L0WfBPKLBR1BCNkU+1fmDUzxfw=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-fdDtDSjKntDplTkoNjEPwgNxi7Wq4N03PbDQDLxq9xI=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clutch Cup · Campeonato de CS2</title>
@@ -1391,7 +1391,7 @@ EDS.forEach(E=>{const get=t=>TM[t.n]||(TM[t.n]={n:t.n,logo:t.logo,pts:0,w:0,ls:0
  E.teams.forEach(t=>{t.zeb=0;t.zebOf=[]});
  E.M.forEach(([f,a,sa,sb,b])=>{if(!played(sa,sb))return;const A=E.T(a),B=E.T(b);if(!A||!B)return;const W=sa>sb?A:sa<sb?B:null,L=sa>sb?B:sa<sb?A:null;
   if(W&&top.has(L.n)&&!top.has(W.n)){W.zeb++;W.zebOf.push(L.n)}});
- E.teams.forEach(t=>{t.pts=faseP(t)+PTT.pres+t.zeb*PTT.zebra;const T=get(t);T.eds.push(E.num);if(t.logo)T.logo=t.logo;T.best=Math.max(T.best,t.st+(t.third?.5:0));
+ E.teams.forEach(t=>{const wo=E.M.some(([f,x,sa,sb,y,o])=>/W\.?\s*O/i.test(o||"")&&((x===t.n&&+sa<+sb)||(y===t.n&&+sb<+sa)));t.pts=wo?0:faseP(t)+PTT.pres+t.zeb*PTT.zebra;const T=get(t);T.eds.push(E.num);if(t.logo)T.logo=t.logo;T.best=Math.max(T.best,t.st+(t.third?.5:0));
   T.pts+=t.pts;T.w+=t.w;T.ls+=t.ls;T.rd+=t.rd;T.zeb+=t.zeb;if(E.done&&t.st===5)T.tit++});
  E.R=[...E.teams].sort((x,y)=>y.pts-x.pts||y.st-x.st||(y.third||0)-(x.third||0)||y.rd-x.rd||-h2h(E,x.n,y.n)||y.avg-x.avg);E.R.forEach((t,i)=>t.rank=i+1)});
 const TMR=Object.values(TM).sort(tmSort);
