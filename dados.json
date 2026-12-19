@@ -28,66 +28,98 @@
    [
     1,
     "TERMITE",
-    "",
-    "",
+    1,
+    0,
     "AMIGOS DE ANDRA",
-    ""
+    "W.O."
    ],
    [
     1,
     "ERROIC",
-    "",
-    "",
+    13,
+    1,
     "PURITY",
     ""
    ],
    [
     1,
     "LINYUS",
-    "",
-    "",
+    13,
+    3,
     "EQUIPE CAOS",
     ""
    ],
    [
     1,
     "MAL PENETRAS",
-    "",
-    "",
+    0,
+    1,
     "GANSO FC",
-    ""
+    "W.O."
    ],
    [
     1,
     "HAKAI GAMING",
-    "",
-    "",
+    10,
+    13,
     "OLD LINE",
     ""
    ],
    [
     1,
     "PANGARÉS",
-    "",
-    "",
+    13,
+    9,
     "NÃO BINÁRIO",
     ""
    ],
    [
     1,
     "LILHEAD",
-    "",
-    "",
+    9,
+    13,
     "SUBMUNDO",
     ""
    ],
    [
     1,
     "REVLOADING",
-    "",
-    "",
+    13,
+    11,
     "TD7",
     ""
+   ],
+   [
+    2,
+    "TERMITE",
+    "",
+    "",
+    "ERROIC",
+    "ao vivo"
+   ],
+   [
+    2,
+    "LINYUS",
+    "",
+    "",
+    "GANSO FC",
+    "ao vivo"
+   ],
+   [
+    2,
+    "OLD LINE",
+    "",
+    "",
+    "PANGARÉS",
+    "ao vivo"
+   ],
+   [
+    2,
+    "SUBMUNDO",
+    "",
+    "",
+    "REVLOADING",
+    "ao vivo"
    ]
   ]
  },
