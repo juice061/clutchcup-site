@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-fdDtDSjKntDplTkoNjEPwgNxi7Wq4N03PbDQDLxq9xI=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-0SRIwgNBbMCrtvL7DYF23EP3bKZUf+JiDxjs2kXYrRU=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clutch Cup · Campeonato de CS2</title>
@@ -1308,6 +1308,8 @@ const E2=D.edicao2||{};
 const ED2={num:2,data:"19/12/2026",mvp:E2.mvp||null,teams:(E2.times||[]).map(t=>({n:String(t.nome).toUpperCase(),tag:t.tag,logo:t.logo||LOGOS[String(t.nome).toUpperCase()],p:[...(t.line||[]).map((x,i)=>({nick:x,lv:(t.niv||{})[x]||null,fc:(t.fc||{})[x]||null,cap:i===(t.capitao??0),res:false})),...(t.reservas||[]).filter(Boolean).map(x=>({nick:x,lv:(t.niv||{})[x]||null,fc:(t.fc||{})[x]||null,cap:false,res:true}))]})),
  M:(E2.partidas||[]).map(m=>[m[0],String(m[1]||"").toUpperCase(),m[2],m[3],String(m[4]||"").toUpperCase(),m[5]||"",m[6]||null])};
 const EDS=[ED1,ED2];
+/* pontos vão pra quem jogou de fato (estatísticas da FACEIT) */
+{const S=E2.stats||[];if(S.length){const lc=x=>String(x||"").toLowerCase();ED2.teams.forEach(t=>{const pl=S.filter(s=>String(s.time).toUpperCase()===t.n);if(!pl.length)return;const set=new Set(pl.map(s=>lc(s.nick)));const has=p=>set.has(lc(p.nick))||set.has(lc(p.fc));t.p.forEach(p=>{p.res=!has(p)});pl.forEach(s=>{if(!t.p.some(p=>lc(p.nick)===lc(s.nick)||lc(p.fc)===lc(s.nick)))t.p.push({nick:s.nick,lv:null,fc:s.nick,cap:false,res:false})})})}}
 
 /* ===== utilidades ===== */
 const $=id=>document.getElementById(id);
