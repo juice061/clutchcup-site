@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-0SRIwgNBbMCrtvL7DYF23EP3bKZUf+JiDxjs2kXYrRU=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-aLK7PYuzfivqv6YhFwDuTQnzl1pgNNVMYE834BUWQUE=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clutch Cup · Campeonato de CS2</title>
@@ -1430,7 +1430,7 @@ const hojeBR=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo"}).for
 if(hojeBR===(D.dia_camp||"2026-12-19")){document.body.classList.add("campday");
  const hm=+new Intl.DateTimeFormat("en-GB",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date()).replace(":","");
  if(hm>=1345&&hm<=2200)D.ao_vivo=true;
- const ag=[["12:55","Check-in"],["14:00","Oitavas"],["15:00","Quartas"],["16:00","Semis"],["17:00","3º lugar"],["18:00","Final"]];
+ const ag=[["12:55","Check-in"],["14:00","Oitavas"],["15:00","Quartas"],["16:00","Semis"],["17:00","3º lugar"],["18:35","Final"]];
  const nx=ag.findIndex(([t])=>+t.replace(":","")>hm);
  const S=document.querySelector(".slide.on .copy");if(S){
   const k=S.querySelector(".kick .st");if(k)k.textContent="Hoje é dia de camp";S.querySelector(".kick").classList.add("cdk");
