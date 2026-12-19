@@ -140,10 +140,10 @@
    [
     5,
     "TERMITE",
-    "",
-    "",
+    5,
+    13,
     "SUBMUNDO",
-    "ao vivo"
+    ""
    ],
    [
     4,
@@ -473,47 +473,47 @@
    {
     "nick": "thanks",
     "time": "Submundo",
-    "mapas": 2,
-    "k": 71,
-    "d": 32,
-    "adr": 100.4,
-    "hs": 38
+    "mapas": 4,
+    "k": 113,
+    "d": 60,
+    "adr": 102.8,
+    "hs": 40
    },
    {
     "nick": "folkz",
     "time": "Submundo",
-    "mapas": 2,
-    "k": 38,
-    "d": 45,
-    "adr": 64.5,
-    "hs": 32
+    "mapas": 4,
+    "k": 55,
+    "d": 71,
+    "adr": 61.3,
+    "hs": 38
    },
    {
     "nick": "TheRealNigh",
     "time": "Submundo",
-    "mapas": 2,
-    "k": 46,
-    "d": 38,
-    "adr": 89,
-    "hs": 37
+    "mapas": 4,
+    "k": 78,
+    "d": 68,
+    "adr": 87.9,
+    "hs": 41
    },
    {
     "nick": "ettoremonte",
     "time": "Submundo",
-    "mapas": 2,
-    "k": 40,
-    "d": 44,
-    "adr": 74.9,
-    "hs": 45
+    "mapas": 4,
+    "k": 57,
+    "d": 75,
+    "adr": 69.9,
+    "hs": 53
    },
    {
     "nick": "LITTLE_NIK",
     "time": "Submundo",
-    "mapas": 2,
-    "k": 38,
-    "d": 46,
-    "adr": 82.2,
-    "hs": 45
+    "mapas": 4,
+    "k": 64,
+    "d": 73,
+    "adr": 77.6,
+    "hs": 41
    },
    {
     "nick": "xBXSx",
@@ -608,38 +608,38 @@
    {
     "nick": "FuryPiuito",
     "time": "Pangarés",
-    "mapas": 2,
-    "k": 28,
-    "d": 48,
-    "adr": 62.1,
-    "hs": 50
+    "mapas": 3,
+    "k": 45,
+    "d": 60,
+    "adr": 66.2,
+    "hs": 49
    },
    {
     "nick": "elnokz",
     "time": "Pangarés",
-    "mapas": 2,
-    "k": 50,
-    "d": 39,
-    "adr": 83.5,
-    "hs": 58
+    "mapas": 3,
+    "k": 59,
+    "d": 52,
+    "adr": 78,
+    "hs": 61
    },
    {
     "nick": "liraGOAT",
     "time": "Pangarés",
-    "mapas": 2,
-    "k": 58,
-    "d": 45,
-    "adr": 91.8,
-    "hs": 41
+    "mapas": 3,
+    "k": 73,
+    "d": 57,
+    "adr": 90.7,
+    "hs": 44
    },
    {
     "nick": "yuur1-",
     "time": "Pangarés",
-    "mapas": 2,
-    "k": 53,
-    "d": 37,
-    "adr": 86.5,
-    "hs": 40
+    "mapas": 3,
+    "k": 80,
+    "d": 46,
+    "adr": 96,
+    "hs": 46
    },
    {
     "nick": "Dannzera",
@@ -743,38 +743,38 @@
    {
     "nick": "AuraVortexx",
     "time": "Termite",
-    "mapas": 2,
-    "k": 22,
-    "d": 31,
-    "adr": 56.8,
+    "mapas": 3,
+    "k": 29,
+    "d": 47,
+    "adr": 52.7,
     "hs": 55
    },
    {
     "nick": "crushzin10",
     "time": "Termite",
-    "mapas": 2,
-    "k": 33,
-    "d": 33,
-    "adr": 97.3,
-    "hs": 33
+    "mapas": 3,
+    "k": 55,
+    "d": 46,
+    "adr": 103.9,
+    "hs": 42
    },
    {
     "nick": "PDRLEGACY",
     "time": "Termite",
-    "mapas": 2,
-    "k": 27,
-    "d": 33,
-    "adr": 67.6,
-    "hs": 37
+    "mapas": 3,
+    "k": 41,
+    "d": 48,
+    "adr": 71.1,
+    "hs": 39
    },
    {
     "nick": "Klaus666",
     "time": "Termite",
-    "mapas": 2,
-    "k": 41,
-    "d": 33,
-    "adr": 90.8,
-    "hs": 41
+    "mapas": 3,
+    "k": 52,
+    "d": 50,
+    "adr": 92,
+    "hs": 42
    },
    {
     "nick": "Titonowns",
@@ -784,6 +784,24 @@
     "d": 34,
     "adr": 58.8,
     "hs": 55
+   },
+   {
+    "nick": "_rr",
+    "time": "Pangarés",
+    "mapas": 1,
+    "k": 14,
+    "d": 13,
+    "adr": 90,
+    "hs": 57
+   },
+   {
+    "nick": "bilu666",
+    "time": "Termite",
+    "mapas": 1,
+    "k": 6,
+    "d": 16,
+    "adr": 47.8,
+    "hs": 33
    }
   ]
  },
