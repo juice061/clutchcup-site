@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-H0Z2L458k9jeTBoayB696L8a+F0aBhiMDZxBJKfDWS8=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-UWrTotbe0WyOsKaZo6DnT/TCtS8wQPY8v9Kb6eiknFo=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clutch Cup · Campeonato de CS2</title>
@@ -1010,12 +1010,7 @@ html,body{overflow-x:clip}
  </div>
 </div></section>
 
-<section class="s" id="stats2"><div class="wrap">
- <div class="sh" data-r><span class="k">Edição 2 · estatísticas</span><h2>Quem jogou mais</h2><p id="st2-sub">K/D, ADR e HS% de cada jogador, somando todos os mapas da edição. Os números aparecem aqui depois dos jogos de 19/12.</p></div>
- <div class="card" data-r style="padding:0;overflow:auto" id="st2w" hidden>
-  <table class="sttab"><thead><tr><th class="pos">#</th><th>Jogador</th><th class="r hide-s">Mapas</th><th class="r">K–D</th><th class="r"><button type="button" data-st="kd" data-dir="desc">K/D</button></th><th class="r"><button type="button" data-st="adr">ADR</button></th><th class="r hide-s"><button type="button" data-st="hs">HS%</button></th></tr></thead><tbody id="st2"></tbody></table>
- </div>
-</div></section>
+
 
 <section class="s" id="edicao1"><div class="wrap">
  <div class="sh" data-r><span class="k">Edição 1 · 28 de novembro</span><h2>Resultados da primeira edição</h2><p>15 times, mata-mata em MD1 e final em MD3. Clique em qualquer time pra ver a line e os jogos.</p></div>
@@ -1195,14 +1190,14 @@ html,body{overflow-x:clip}
 
 <main class="page" id="pg-jogadores" hidden><div class="wrap">
  <a class="back" href="#inicio">‹ Voltar pro início</a>
- <div class="sh"><span class="k">Ranking geral</span><h2>Ranking</h2><p id="rk-sub">Cada jogador soma os pontos do time em cada edição que jogou (fase, presença e zebra), mais os MVPs. Os pontos ficam com ele mesmo se trocar de time.</p></div>
+ <div class="sh"><span class="k">Ranking geral</span><h2>Ranking</h2><p id="rk-sub">Cada jogador soma os pontos do time em cada edição que jogou (fase, presença e zebra), os MVPs e os pontos de desempenho pelas estatísticas da FACEIT (a partir da edição 2). Os pontos ficam com ele mesmo se trocar de time.</p></div>
  <div class="rk-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-rk="j">Jogadores</button><button type="button" role="tab" aria-selected="false" data-rk="t">Times</button></div>
  <div class="pts-rules" id="pr-t" hidden><span><b>+2</b>oitavas</span><span><b>+5</b>quartas</span><span><b>+9</b>semifinal</span><span><b>+11</b>3º lugar</span><span><b>+14</b>vice</span><span><b>+20</b>campeão</span><span><b>+3</b>zebra<small>eliminar o atual campeão ou um top 3</small></span><span><b>+1</b>presença<small>por edição</small></span><span><b>=</b>desempate<small>saldo de rounds, depois confronto direto</small></span></div>
- <div class="pts-rules" id="pr-j"><span><b>=</b>pontos do time<small>fase alcançada, presença e zebra</small></span><span><b>+2</b>MVP da partida</span><span><b>+5</b>MVP da edição</span><span><b>=</b>desempate<small>títulos, depois MVPs</small></span></div>
+ <div class="pts-rules" id="pr-j"><span><b>=</b>pontos do time<small>fase alcançada, presença e zebra</small></span><span><b>+2</b>MVP da partida</span><span><b>+5</b>MVP da edição</span><span><b>+1 a +4</b>K/D<small>0,80 · 1,00 · 1,20 · 1,50</small></span><span><b>+1 a +4</b>ADR<small>55 · 70 · 85 · 100</small></span><span><b>+1</b>a cada 25 kills</span><span><b>=</b>desempate<small>títulos, depois MVPs</small></span></div>
  <div id="rk-j">
  <div class="search" style="position:relative"><input type="search" id="pq" placeholder="Buscar jogador pelo nick" aria-label="Buscar jogador" autocomplete="off"><div class="sug" id="psug" hidden></div></div>
  <div class="pl-top" id="ptop"></div>
- <div class="card" style="overflow:hidden"><table><thead><tr><th class="pos">#</th><th>Jogador</th><th class="hide-s">Time</th><th class="r hide-s">Títulos</th><th class="r">V–D</th><th class="r">Pontos</th></tr></thead><tbody id="prank"></tbody></table></div>
+ <div class="card" style="overflow:hidden"><table><thead><tr><th class="pos">#</th><th>Jogador</th><th class="hide-s">Time</th><th class="r hide-s">K/D</th><th class="r hide-s">ADR</th><th class="r hide-s">Desemp.</th><th class="r">V–D</th><th class="r">Pontos</th></tr></thead><tbody id="prank"></tbody></table></div>
  </div>
  <div id="rk-t" hidden>
   <div class="card" style="overflow:hidden"><table><thead><tr><th class="pos">#</th><th>Time</th><th class="r hide-s">Edições</th><th class="r hide-s">Títulos</th><th class="r">V–D</th><th class="r">Pontos</th></tr></thead><tbody id="trank"></tbody></table></div>
@@ -1331,14 +1326,7 @@ const toast=msg=>{const t=$("toast");t.textContent=msg;t.classList.add("on");cle
 const countTo=(el,to,fmt,d=1100)=>{if(reduce){el.textContent=fmt(to);el._v=to;return}const from=el._v||0,t0=performance.now();el._v=to;
  const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 const slug=s=>encodeURIComponent(String(s).toLowerCase());
-/* ===== Estatísticas da edição 2 e parceiros (vêm do dados.json) ===== */
-(()=>{const S=(E2.stats||[]).filter(x=>x&&x.nick);if(!S.length)return;
- const rows=S.map(x=>{const k=+x.k||0,d=+x.d||0;return{nick:x.nick,time:x.time||"",mapas:+x.mapas||0,k,d,kd:d?k/d:k,adr:+x.adr||0,hs:+x.hs||0}});
- let key="kd";const draw=()=>{rows.sort((a,b)=>b[key]-a[key]||b.kd-a.kd);
-  $("st2").innerHTML=rows.map((r,i)=>`<tr><td class="pos">${i+1}</td><td><b>${esc(r.nick)}</b><small style="display:block;color:var(--tx3)">${esc(r.time)}</small></td><td class="r hide-s">${r.mapas}</td><td class="r">${r.k}–${r.d}</td><td class="r"><b>${r.kd.toFixed(2)}</b></td><td class="r">${r.adr.toFixed(1)}</td><td class="r hide-s">${Math.round(r.hs)}%</td></tr>`).join("");
-  $$("#st2w [data-st]").forEach(b=>b.setAttribute("aria-sort",b.dataset.st===key?"descending":"none"))};
- $$("#st2w [data-st]").forEach(b=>b.addEventListener("click",()=>{key=b.dataset.st;draw()}));
- $("st2w").hidden=false;$("st2-sub").textContent="K/D, ADR e HS% de cada jogador, somando todos os mapas da edição. Clique nas colunas pra ordenar.";draw()})();
+/* ===== Parceiros (vêm do dados.json) ===== */
 (()=>{const P=(D.parceiros||[]).filter(x=>x&&x.nome);if(!P.length)return;
  const img=u=>/^(parceiros\/[a-z0-9_-]+\.(png|jpg|webp)|data:image\/)/i.test(String(u||""))?u:"";
  $("pgrid").innerHTML=P.map(x=>{const l=img(x.logo),h=/^https:\/\//.test(String(x.link||""))?x.link:"";
@@ -1404,6 +1392,12 @@ EDS.forEach(E=>{const get=t=>TM[t.n]||(TM[t.n]={n:t.n,logo:t.logo,pts:0,w:0,ls:0
 const TMR=Object.values(TM).sort(tmSort);
 /* pontos de JOGADOR: os pontos do time (fase + presença + zebra) pra cada titular, + MVPs */
 EDS.forEach(E=>E.teams.forEach(t=>t.p.filter(p=>!p.res).forEach(p=>{const P=PL[String(p.nick).toLowerCase()];if(P){P.pts+=t.pts;const e=P.eds.find(x=>x.ed===E.num);if(e)e.pts=t.pts}})));
+/* pontos de DESEMPENHO (estatísticas da FACEIT de cada edição): K/D, ADR e kills */
+const PTD={kd:[[1.5,4],[1.2,3],[1,2],[.8,1]],adr:[[100,4],[85,3],[70,2],[55,1]],kills:25};
+const faixa=(v,t)=>{for(const [m,p] of t)if(v>=m)return p;return 0};
+[[ED2,E2.stats||[]]].forEach(([E,S])=>{const lc=x=>String(x||"").toLowerCase();S.forEach(x=>{let key=null;E.teams.forEach(t=>t.p.forEach(p=>{if(lc(p.nick)===lc(x.nick)||lc(p.fc)===lc(x.nick))key=lc(p.nick)}));const P=PL[key||lc(x.nick)];if(!P)return;
+ const k=+x.k||0,d=+x.d||0,kd=d?k/d:k,adr=+x.adr||0,pk=faixa(kd,PTD.kd),pa=faixa(adr,PTD.adr),pt=Math.floor(k/PTD.kills),tot=pk+pa+pt;
+ P.pts+=tot;P.dsp=(P.dsp||0)+tot;P.kd=kd;P.adr=adr;P.kills=k;const e=P.eds.find(y=>y.ed===E.num);if(e){e.dsp=tot;e.kd=kd;e.adr=adr;e.k=k;e.d=d;e.mapas=+x.mapas||0}})});
 const PLR=Object.values(PL).sort((a,b)=>b.pts-a.pts||b.tit-a.tit||b.mvp-a.mvp||b.w-a.w||a.ls-b.ls||a.nick.localeCompare(b.nick));
 PLR.forEach((p,i)=>p.rank=i+1);
 
@@ -1706,13 +1700,13 @@ $("hall").innerHTML=EDS.filter(E=>E.done).reverse().map(E=>{const c=E.champ,f=E.
 const medal=["linear-gradient(140deg,#ffd36b,#c98a12)","linear-gradient(140deg,#eef3fb,#8e9ab3)","linear-gradient(140deg,#f0b07a,#9a5a2a)"];
 $("ptop").innerHTML=PLR.slice(0,3).map((p,i)=>`<a class="ptop" href="#jogador/${slug(p.nick)}"><span class="md" style="background:${medal[i]}">${i+1}</span><span><b>${esc(p.nick)}</b><span>${p.pts} pontos · ${p.tit?p.tit+(p.tit>1?" títulos":" título"):p.eds[p.eds.length-1].team}</span></span></a>`).join("");
 let pshow=30;
-const drawPR=()=>{const l=PLR.slice(0,pshow);$("prank").innerHTML=l.map((p,i)=>{const e=p.eds[p.eds.length-1];return `<tr data-p="${esc(p.nick)}" data-rk="${p.rank}" style="animation-delay:${Math.min(i,20)*20}ms"><td class="pos num">${p.rank}</td><td><span class="tm">${bdg(e.logo,e.team)}${esc(p.nick)}${p.tit?' <span class="tag" style="background:rgba(240,183,62,.15);color:var(--gold)">Campeão</span>':""}</span></td><td class="hide-s t2">${esc(e.team)}</td><td class="r num hide-s">${p.tit}</td><td class="r num">${p.w}–${p.ls}</td><td class="r num"><b>${p.pts}</b></td></tr>`}).join("")+(PLR.length>pshow?`<tr><td colspan="6" style="text-align:center"><button class="more" type="button" id="pmore" style="border:0">Ver mais ${PLR.length-pshow} jogadores</button></td></tr>`:"");
+const drawPR=()=>{const l=PLR.slice(0,pshow);$("prank").innerHTML=l.map((p,i)=>{const e=p.eds[p.eds.length-1];return `<tr data-p="${esc(p.nick)}" data-rk="${p.rank}" style="animation-delay:${Math.min(i,20)*20}ms"><td class="pos num">${p.rank}</td><td><span class="tm">${bdg(e.logo,e.team)}${esc(p.nick)}${p.tit?' <span class="tag" style="background:rgba(240,183,62,.15);color:var(--gold)">Campeão</span>':""}</span></td><td class="hide-s t2">${esc(e.team)}</td><td class="r num hide-s">${p.kd!=null?p.kd.toFixed(2):"—"}</td><td class="r num hide-s">${p.adr!=null?p.adr.toFixed(1):"—"}</td><td class="r num hide-s">${p.dsp?"+"+p.dsp:"—"}</td><td class="r num">${p.w}–${p.ls}</td><td class="r num"><b>${p.pts}</b></td></tr>`}).join("")+(PLR.length>pshow?`<tr><td colspan="8" style="text-align:center"><button class="more" type="button" id="pmore" style="border:0">Ver mais ${PLR.length-pshow} jogadores</button></td></tr>`:"");
  const m=$("pmore");if(m)m.onclick=e=>{e.stopPropagation();pshow=PLR.length;drawPR()}};
 drawPR();
 const drawTR=()=>{$("trank").innerHTML=TMR.map((x,i)=>{const E=EDS[x.eds[x.eds.length-1]-1];return `<tr data-tm="${esc(x.n)}" data-ed="${E.num}" data-rk="${x.rank}" tabindex="0" style="animation-delay:${Math.min(i,20)*20}ms"><td class="pos num">${x.rank}</td><td><span class="tm">${bdg(x.logo,x.n)}${esc(x.n)}</span></td><td class="r hide-s num">${x.eds.length}</td><td class="r hide-s num">${x.tit||"—"}</td><td class="r num">${x.w}–${x.ls}</td><td class="r num"><b>${x.pts}</b></td></tr>`}).join("")};
 drawTR();
 $("trank").addEventListener("click",e=>{const r=e.target.closest("tr");if(r)openTeam(EDS[+r.dataset.ed-1],r.dataset.tm)});
-const rkSub={j:"Cada jogador soma os pontos do time em cada edição que jogou (fase, presença e zebra), mais os MVPs. Os pontos ficam com ele mesmo se trocar de time.",t:"Os pontos são do time: valem a fase que ele alcançou em cada edição, mais presença e zebras. O ranking soma todo o histórico."};
+const rkSub={j:"Cada jogador soma os pontos do time em cada edição que jogou (fase, presença e zebra), os MVPs e os pontos de desempenho pelas estatísticas da FACEIT (a partir da edição 2). Os pontos ficam com ele mesmo se trocar de time.",t:"Os pontos são do time: valem a fase que ele alcançou em cada edição, mais presença e zebras. O ranking soma todo o histórico."};
 $$(".rk-tabs button").forEach(b=>b.onclick=()=>{const k=b.dataset.rk;$$(".rk-tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));$("rk-j").hidden=k!=="j";$("rk-t").hidden=k!=="t";$("pr-j").hidden=k!=="j";$("pr-t").hidden=k!=="t";$("rk-sub").textContent=rkSub[k]});$("prank").addEventListener("click",e=>{const r=e.target.closest("tr[data-p]");if(r)location.hash="jogador/"+slug(r.dataset.p)});
 let si=-1;const pq=$("pq"),sug=$("psug");
 const drawSug=()=>{const q=pq.value.trim().toLowerCase();if(!q){sug.hidden=true;return}const l=PLR.filter(p=>p.nick.toLowerCase().includes(q)).slice(0,6);
