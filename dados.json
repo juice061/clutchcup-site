@@ -39,7 +39,8 @@
     13,
     1,
     "PURITY",
-    ""
+    "",
+    "Vencx"
    ],
    [
     1,
@@ -47,7 +48,8 @@
     13,
     3,
     "EQUIPE CAOS",
-    ""
+    "",
+    "victorzinn"
    ],
    [
     1,
@@ -63,7 +65,8 @@
     10,
     13,
     "OLD LINE",
-    ""
+    "",
+    "Pecach"
    ],
    [
     1,
@@ -71,7 +74,8 @@
     13,
     9,
     "NÃO BINÁRIO",
-    ""
+    "",
+    "elnokz"
    ],
    [
     1,
@@ -79,7 +83,8 @@
     9,
     13,
     "SUBMUNDO",
-    ""
+    "",
+    "thanks"
    ],
    [
     1,
@@ -87,7 +92,8 @@
     13,
     11,
     "TD7",
-    ""
+    "",
+    "kevinbEASTTT"
    ],
    [
     2,
@@ -95,7 +101,8 @@
     13,
     11,
     "ERROIC",
-    ""
+    "",
+    "crushzin10"
    ],
    [
     2,
@@ -103,7 +110,8 @@
     5,
     13,
     "GANSO FC",
-    ""
+    "",
+    "hoppcsgo"
    ],
    [
     2,
@@ -111,7 +119,8 @@
     19,
     22,
     "PANGARÉS",
-    ""
+    "",
+    "yuur1-"
    ],
    [
     2,
@@ -119,7 +128,8 @@
     22,
     18,
     "REVLOADING",
-    ""
+    "",
+    "thanks"
    ],
    [
     3,
@@ -127,7 +137,8 @@
     6,
     13,
     "GANSO FC",
-    ""
+    "",
+    "hoppcsgo"
    ],
    [
     3,
@@ -135,7 +146,8 @@
     13,
     6,
     "SUBMUNDO",
-    ""
+    "",
+    "yuur1-"
    ],
    [
     5,
@@ -143,15 +155,17 @@
     5,
     13,
     "SUBMUNDO",
-    ""
+    "",
+    "thanks"
    ],
    [
     4,
     "GANSO FC",
-    "",
-    "",
+    2,
+    1,
     "PANGARÉS",
-    "18h35 · MD3"
+    "Mirage 11–13 · Ancient 13–7 · Dust2 13–5",
+    "p3raaN"
    ]
   ],
   "stats": [
@@ -608,38 +622,38 @@
    {
     "nick": "FuryPiuito",
     "time": "Pangarés",
-    "mapas": 3,
-    "k": 45,
-    "d": 60,
-    "adr": 66.2,
-    "hs": 49
+    "mapas": 6,
+    "k": 85,
+    "d": 109,
+    "adr": 69.4,
+    "hs": 48
    },
    {
     "nick": "elnokz",
     "time": "Pangarés",
-    "mapas": 3,
-    "k": 59,
-    "d": 52,
-    "adr": 78,
-    "hs": 61
+    "mapas": 6,
+    "k": 98,
+    "d": 102,
+    "adr": 72.4,
+    "hs": 57
    },
    {
     "nick": "liraGOAT",
     "time": "Pangarés",
-    "mapas": 3,
-    "k": 73,
-    "d": 57,
-    "adr": 90.7,
-    "hs": 44
+    "mapas": 6,
+    "k": 124,
+    "d": 106,
+    "adr": 88.7,
+    "hs": 48
    },
    {
     "nick": "yuur1-",
     "time": "Pangarés",
-    "mapas": 3,
-    "k": 80,
-    "d": 46,
-    "adr": 96,
-    "hs": 46
+    "mapas": 6,
+    "k": 121,
+    "d": 85,
+    "adr": 90.8,
+    "hs": 41
    },
    {
     "nick": "Dannzera",
@@ -698,47 +712,47 @@
    {
     "nick": "getN1",
     "time": "Ganso FC",
-    "mapas": 2,
-    "k": 29,
-    "d": 24,
-    "adr": 78.7,
-    "hs": 48
+    "mapas": 5,
+    "k": 78,
+    "d": 63,
+    "adr": 85.9,
+    "hs": 49
    },
    {
     "nick": "hoppcsgo",
     "time": "Ganso FC",
-    "mapas": 2,
-    "k": 43,
-    "d": 22,
-    "adr": 99.3,
+    "mapas": 5,
+    "k": 89,
+    "d": 64,
+    "adr": 84.9,
     "hs": 67
    },
    {
     "nick": "VictorNTC",
     "time": "Ganso FC",
-    "mapas": 2,
-    "k": 25,
-    "d": 19,
-    "adr": 79.5,
-    "hs": 56
+    "mapas": 5,
+    "k": 58,
+    "d": 65,
+    "adr": 72.5,
+    "hs": 52
    },
    {
     "nick": "gupinha",
     "time": "Ganso FC",
-    "mapas": 2,
-    "k": 25,
-    "d": 23,
-    "adr": 70.2,
-    "hs": 60
+    "mapas": 5,
+    "k": 76,
+    "d": 58,
+    "adr": 79.1,
+    "hs": 61
    },
    {
     "nick": "p3raaN",
     "time": "Ganso FC",
-    "mapas": 2,
-    "k": 26,
-    "d": 23,
-    "adr": 85.6,
-    "hs": 65
+    "mapas": 5,
+    "k": 82,
+    "d": 60,
+    "adr": 88.1,
+    "hs": 62
    },
    {
     "nick": "AuraVortexx",
@@ -788,11 +802,11 @@
    {
     "nick": "_rr",
     "time": "Pangarés",
-    "mapas": 1,
-    "k": 14,
-    "d": 13,
-    "adr": 90,
-    "hs": 57
+    "mapas": 4,
+    "k": 38,
+    "d": 61,
+    "adr": 61.6,
+    "hs": 50
    },
    {
     "nick": "bilu666",
@@ -803,7 +817,8 @@
     "adr": 47.8,
     "hs": 33
    }
-  ]
+  ],
+  "mvp": "thanks"
  },
  "supabase": {
   "url": "https://ywjsbbznvlwaebqswexe.supabase.co",
