@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-aLK7PYuzfivqv6YhFwDuTQnzl1pgNNVMYE834BUWQUE=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-erRNy1mI8XsLKaZvg/XoJdZHyWchGVy10TCRo8FSnok=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clutch Cup · Campeonato de CS2</title>
@@ -870,7 +870,7 @@ html,body{overflow-x:clip}
  <button class="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
 </div></header>
 <nav class="mnav" id="mnav" aria-label="Menu">
- <a href="#inscricao">Inscrição</a><a href="#chave2">Chave da edição 2</a><a href="#jogadores">Ranking</a><a href="#hall">Hall da fama</a><a href="#entrevistas">Entrevistas</a><a href="#regulamento">Regulamento</a><a href="#times">Times</a><a href="#patrocinio">Patrocínio</a><a href="#apoie">Apoie</a><a href="#sobre">Quem somos</a>
+ <a href="#inscricao">Inscrição</a><a href="#chave2">Edição 2</a><a href="#jogadores">Ranking</a><a href="#hall">Hall da fama</a><a href="#entrevistas">Entrevistas</a><a href="#regulamento">Regulamento</a><a href="#times">Times</a><a href="#patrocinio">Patrocínio</a><a href="#apoie">Apoie</a><a href="#sobre">Quem somos</a>
  <a class="btn dc" href="https://discord.gg/ZVdRaVFzAh" target="_blank" rel="noopener"><svg><use href="#dc"/></svg>Entrar no Discord</a>
 </nav>
 
@@ -999,16 +999,21 @@ html,body{overflow-x:clip}
 </div></section>
 
 <section class="s" id="chave2"><div class="wrap">
- <div class="sh" data-r><span class="k">Edição 2 · 19 de dezembro</span><h2>Chave da edição 2</h2><p id="c2-sub">A chave sai no sorteio público, feito pelo bot no Discord. Durante o campeonato, os resultados aparecem aqui.</p></div>
+ <div class="sh" data-r><span class="k">Edição 2 · 19 de dezembro</span><h2>Resultados da segunda edição</h2><p id="c2-sub">16 times, mata-mata em MD1 e final em MD3. Toque ou passe o mouse num time pra ver o caminho dele.</p></div>
+ <div class="card champ" data-r>
+  <div class="crest" id="crest2"></div>
+  <div><h3>Ganso FC, bicampeão</h3><p>Venceu o Pangarés na final por 2 a 1. Pódio: Pangarés em 2º e Submundo em 3º.</p></div>
+  <div class="maps"><span class="chip">Mirage <b>11–13</b></span><span class="chip">Ancient <b>13–7</b></span><span class="chip">Dust2 <b>13–5</b></span></div>
+ </div>
  <div class="card tabsw" data-r style="border:0;background:none">
   <div class="tabp show" style="border-top:1px solid var(--line);border-radius:16px"><div class="brh" id="brh2"><span class="dsk">Passe o mouse</span><span class="mob">Toque</span> em um time pra ver o caminho dele.</div><div class="brw"><div class="br" id="br2"></div></div><div id="third2"></div></div>
  </div>
 </div></section>
 
 <section class="s" id="stats2"><div class="wrap">
- <div class="sh" data-r><span class="k">Edição 2 · estatísticas</span><h2>Quem jogou mais</h2><p id="st2-sub">K/D, ADR e HS% de cada jogador, somando todos os mapas da edição. Os números aparecem aqui depois dos jogos de 19/12.</p></div>
+ <div class="sh" data-r><span class="k">Edição 2 · estatísticas</span><h2>Ranking de desempenho</h2><p id="st2-sub">K/D, ADR e HS% de cada jogador, somando todos os mapas da edição. Os números aparecem aqui depois dos jogos de 19/12.</p></div>
  <div class="card" data-r style="padding:0;overflow:auto" id="st2w" hidden>
-  <table class="sttab"><thead><tr><th class="pos">#</th><th>Jogador</th><th class="r hide-s">Mapas</th><th class="r">K–D</th><th class="r"><button type="button" data-st="kd" data-dir="desc">K/D</button></th><th class="r"><button type="button" data-st="adr">ADR</button></th><th class="r hide-s"><button type="button" data-st="hs">HS%</button></th></tr></thead><tbody id="st2"></tbody></table>
+  <table class="sttab"><thead><tr><th class="pos">#</th><th>Jogador</th><th class="r hide-s">Mapas</th><th class="r"><button type="button" data-st="nota">Nota</button></th><th class="r hide-s">K–D</th><th class="r"><button type="button" data-st="kd">K/D</button></th><th class="r"><button type="button" data-st="adr">ADR</button></th><th class="r hide-s"><button type="button" data-st="hs">HS%</button></th></tr></thead><tbody id="st2"></tbody></table>
  </div>
 </div></section>
 
@@ -1328,12 +1333,12 @@ const countTo=(el,to,fmt,d=1100)=>{if(reduce){el.textContent=fmt(to);el._v=to;re
 const slug=s=>encodeURIComponent(String(s).toLowerCase());
 /* ===== Estatísticas da edição 2 e parceiros (vêm do dados.json) ===== */
 (()=>{const S=(E2.stats||[]).filter(x=>x&&x.nick);if(!S.length)return;
- const rows=S.map(x=>{const k=+x.k||0,d=+x.d||0;return{nick:x.nick,time:x.time||"",mapas:+x.mapas||0,k,d,kd:d?k/d:k,adr:+x.adr||0,hs:+x.hs||0}});
- let key="kd";const draw=()=>{rows.sort((a,b)=>b[key]-a[key]||b.kd-a.kd);
-  $("st2").innerHTML=rows.map((r,i)=>`<tr><td class="pos">${i+1}</td><td><b>${esc(r.nick)}</b><small style="display:block;color:var(--tx3)">${esc(r.time)}</small></td><td class="r hide-s">${r.mapas}</td><td class="r">${r.k}–${r.d}</td><td class="r"><b>${r.kd.toFixed(2)}</b></td><td class="r">${r.adr.toFixed(1)}</td><td class="r hide-s">${Math.round(r.hs)}%</td></tr>`).join("");
+ const rows=S.map(x=>{const k=+x.k||0,d=+x.d||0;const kd=d?k/d:k,adr=+x.adr||0;return{nick:x.nick,time:x.time||"",mapas:+x.mapas||0,k,d,kd,adr,hs:+x.hs||0,nota:(kd+adr/80)/2}});
+ let key="nota";const draw=()=>{rows.sort((a,b)=>b[key]-a[key]||b.nota-a.nota);
+  $("st2").innerHTML=rows.map((r,i)=>`<tr><td class="pos">${i+1}</td><td><b>${esc(r.nick)}</b><small style="display:block;color:var(--tx3)">${esc(r.time)}</small></td><td class="r hide-s">${r.mapas}</td><td class="r"><b>${r.nota.toFixed(2)}</b></td><td class="r hide-s">${r.k}–${r.d}</td><td class="r">${r.kd.toFixed(2)}</td><td class="r">${r.adr.toFixed(1)}</td><td class="r hide-s">${Math.round(r.hs)}%</td></tr>`).join("");
   $$("#st2w [data-st]").forEach(b=>b.setAttribute("aria-sort",b.dataset.st===key?"descending":"none"))};
  $$("#st2w [data-st]").forEach(b=>b.addEventListener("click",()=>{key=b.dataset.st;draw()}));
- $("st2w").hidden=false;$("st2-sub").textContent="K/D, ADR e HS% de cada jogador, somando todos os mapas da edição. Clique nas colunas pra ordenar.";draw()})();
+ $("st2w").hidden=false;$("st2-sub").textContent="Todos os jogadores da edição 2, ordenados pela nota: a média entre o K/D e o ADR dividido por 80 (1,00 é a média de um jogador comum). Soma todos os mapas da FACEIT. Clique nas colunas pra ordenar.";draw()})();
 (()=>{const P=(D.parceiros||[]).filter(x=>x&&x.nome);if(!P.length)return;
  const img=u=>/^(parceiros\/[a-z0-9_-]+\.(png|jpg|webp)|data:image\/)/i.test(String(u||""))?u:"";
  $("pgrid").innerHTML=P.map(x=>{const l=img(x.logo),h=/^https:\/\//.test(String(x.link||""))?x.link:"";
@@ -1542,11 +1547,11 @@ function makeBracket(BR,E,hint){const need=[8,4,2,1];
 const B1=makeBracket($("br"),ED1,$("brh")),B2=makeBracket($("br2"),ED2,$("brh2"));
 const th=ED2.M.find(m=>m[0]===5);
 $("third2").innerHTML=`<div style="padding:0 20px 20px"><p class="t3" style="font-size:13px;font-weight:600;margin:0 0 6px">Disputa de 3º lugar (MD1, antes da final)</p><div class="card" style="max-width:520px">${mrow(ED2,th||[5,"","","",""])}</div></div>`;
-if(ED2.M.length)$("c2-sub").textContent="Resultados atualizados pela staff durante o campeonato. Toque ou passe o mouse num time pra ver o caminho dele.";
+
 $("third2").addEventListener("click",e=>{const a=e.target.closest("[data-t]");if(a)openTeam(ED2,a.dataset.t)});
 
 /* edição 1: abas, classificação, partidas */
-$("crest").innerHTML=LOGOS["GANSO FC"]?`<img src="${LOGOS["GANSO FC"]}" alt="">`:"";
+$("crest").innerHTML=$("crest2").innerHTML=LOGOS["GANSO FC"]?`<img src="${LOGOS["GANSO FC"]}" alt="">`:"";
 const ind=$("ind");const moveInd=b=>{if(b){ind.style.left=b.offsetLeft+12+"px";ind.style.width=b.offsetWidth-24+"px"}};
 $$('#tabs [role=tab]').forEach(tb=>tb.onclick=()=>{$$('#tabs [role=tab]').forEach(x=>{const on=x===tb;x.setAttribute("aria-selected",on);const p=$(x.getAttribute("aria-controls"));p.hidden=!on;if(on){p.classList.remove("show");void p.offsetWidth;p.classList.add("show")}});moveInd(tb);if(tb.id==="t-chave")B1.draw()});
 addEventListener("resize",()=>{moveInd(document.querySelector('#tabs [aria-selected=true]'));B1.draw();B2.draw()});
