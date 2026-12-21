@@ -848,6 +848,10 @@ html,body{overflow-x:clip}
 .cdtl b{display:block;font-variant-numeric:tabular-nums;color:#fff}.cdtl span{opacity:.7}.cdtl li.ok{opacity:.4}.cdtl li.ok::after{background:#ff5a1f;border-color:#ff5a1f}.cdtl li.ok::before{background:#ff5a1f}.cdtl li.now b{color:#ff7d47}.cdtl li.now::after{background:#ff5a1f;border-color:#ffc24a;box-shadow:0 0 0 5px rgba(255,90,31,.25)}
 @media(max-width:600px){.cdtl{flex-wrap:wrap;row-gap:12px}.cdtl li{flex:0 0 33%}}
 @media(prefers-reduced-motion:reduce){.cdrib i,.kick.cdk i{animation:none}}
+.hist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.hist .card{padding:24px 24px 22px;position:relative;overflow:hidden}
+.hist .tg{display:inline-block;font-size:13px;font-weight:700;color:var(--or2);margin-bottom:10px}.hist h3{margin:0 0 10px;font-size:22px;line-height:1.15}.hist p{margin:0;color:var(--tx2);font-size:15px;line-height:1.55}
+.hist .big{position:absolute;right:16px;top:12px;font-family:"Barlow Semi Condensed",sans-serif;font-weight:800;font-size:44px;color:rgba(255,255,255,.07);line-height:1}
+@media(max-width:860px){.hist{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -1024,6 +1028,15 @@ html,body{overflow-x:clip}
  <p style="margin:16px 0 0;display:flex;gap:10px;flex-wrap:wrap" data-r><a class="btn sec sm" href="#times">Ver todos os times</a><a class="btn sec sm" href="#jogadores">Ranking de jogadores e times</a></p>
 </div></section>
 
+
+<section class="s" id="historias"><div class="wrap">
+ <div class="sh" data-r><span class="k">Rumo à edição 3</span><h2>As histórias que a edição 3 vai responder</h2><p>Duas edições, um só campeão. Isso tudo fica em aberto pra próxima.</p></div>
+ <div class="hist" data-r>
+  <div class="card"><span class="big">2/2</span><span class="tg">O time a ser batido</span><h3>Quem para o Ganso?</h3><p>O Ganso FC jogou as duas edições e levou as duas. Na segunda, venceu os quatro confrontos até o título. Ninguém ainda achou o caminho pra derrubar o bicampeão.</p></div>
+  <div class="card"><span class="big">24×21</span><span class="tg">A rivalidade</span><h3>Ganso x Pangarés</h3><p>Na final, o Pangarés foi o único time a tirar um mapa do Ganso (Mirage, 13–11) e ainda venceu a disputa de torcida por 24 a 21. O Ganso respondeu com Ancient e Dust2. O terceiro capítulo pode ser na edição 3.</p></div>
+  <div class="card"><span class="big">1.88</span><span class="tg">O MVP</span><h3>thanks e o Submundo</h3><p>O thanks foi o MVP da edição 2, com K/D de 1.88 e ADR de 102.8, e levou o Submundo ao 3º lugar. Agora a pergunta é se ele consegue levar o time até a final.</p></div>
+ </div>
+</div></section>
 
 <section class="s" id="regras"><div class="wrap">
  <div class="sh" data-r><span class="k">Dúvidas</span><h2>Perguntas frequentes</h2><p>Resumo das regras. O texto completo fica na página do regulamento.</p></div>
