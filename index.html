@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-q+SFgwxW7fdiGjZ6+zQux3MpnDH168879X/xCAOyDOk=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-V6kiwWN6T2qx92xh5OZEekO/ztf9hK+m4CGh/wcerZk=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clutch Cup · Campeonato de CS2</title>
@@ -854,6 +854,7 @@ html,body{overflow-x:clip}
 @media(max-width:860px){.hist{grid-template-columns:minmax(0,1fr)}}
 .edsw{display:inline-flex;gap:6px;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--card);margin:0 0 18px}.edsw button{border:0;background:none;color:var(--tx3);font-weight:700;padding:10px 16px;border-radius:10px}.edsw button small{font-weight:500;opacity:.7;margin-left:4px}.edsw button[aria-selected=true]{background:var(--or);color:#0b0a0a}
 .edp>.card.champ{margin-bottom:16px}
+.br .bn{display:flex;align-items:center;gap:8px;min-width:0}.bdg.xs{width:22px;height:22px;min-width:22px;border-radius:6px;font-size:9px}
 </style>
 </head>
 <body>
@@ -1525,7 +1526,7 @@ function mrow(E,m,i=0,live=0){const[f,a,sa,sb,b,o]=m;const ta=E.T(a),tb=E.T(b),o
 function makeBracket(BR,E,hint){const need=[8,4,2,1];
  const R=[1,2,3,4].map((f,ri)=>{const l=E.M.filter(m=>m[0]===f);while(l.length<need[ri])l.push([f,"","" ,"",""]);return l});
  BR.innerHTML=`<svg class="lines"></svg>`+[1,2,3,4].map(f=>`<h4>${FASE[f]}${f===4?" (MD3)":""}</h4>`).join("")+R.map((list,ri)=>`<div class="col">${list.map(([f,a,sa,sb,b,o],mi)=>{const ok=played(sa,sb),lv=/ao vivo/i.test(o||"");const w=ok?(sa>sb?a:b):"";
-  const sl=(nm,s,win)=>nm?`<button type="button" data-t="${esc(nm)}" class="${win?"v":""}"><span>${esc(nm)}</span><span>${ok?s:(lv?'<span class="live-dot"></span>':"")}</span></button>`:`<button type="button" disabled><span>A definir</span><span></span></button>`;
+  const sl=(nm,s,win)=>nm?`<button type="button" data-t="${esc(nm)}" class="${win?"v":""}"><span class="bn">${bdg(logoOf(E,nm),nm,"xs")}${esc(nm)}</span><span>${ok?s:(lv?'<span class="live-dot"></span>':"")}</span></button>`:`<button type="button" disabled><span>A definir</span><span></span></button>`;
   return `<div class="bm${f===4?" f":""}" data-r="${ri}" data-m="${mi}" data-a="${esc(a)}" data-b="${esc(b)}" data-w="${esc(w)}">${sl(a,sa,ok&&sa>sb)}${sl(b,sb,ok&&sb>sa)}</div>`}).join("")}</div>`).join("");
  const draw=()=>{const svg=BR.querySelector("svg");if(BR.offsetParent===null)return;const o=BR.getBoundingClientRect();let h="";
   for(let r=0;r<3;r++)R[r+1].forEach((_,i)=>{const d=BR.querySelector(`.bm[data-r="${r+1}"][data-m="${i}"]`);[2*i,2*i+1].forEach(j=>{const s=BR.querySelector(`.bm[data-r="${r}"][data-m="${j}"]`);if(!s||!d)return;
