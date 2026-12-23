@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-Gci4Moc/crJ4nHIYXPoz/M0AF+bH5Uzc0XeqZkMMsZg=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-DJHJ1g4SK4By2LVAYVx8JShsNbrkKPN4S4zBQUMl6bs=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clutch Cup · Campeonato de CS2</title>
@@ -168,8 +168,10 @@ nav.menu a.on::after,nav.menu a:hover::after{transform:scaleX(1)}
 .crown{position:relative;width:min(330px,72%);aspect-ratio:1;display:grid;place-items:center}
 .crown .rays{position:absolute;inset:-12%;border-radius:50%;background:repeating-conic-gradient(rgba(240,183,62,.18) 0 6deg,transparent 6deg 18deg);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:rot 40s linear infinite}
 .crown .disc{position:relative;width:70%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 6px var(--gold),0 0 80px rgba(240,183,62,.45);animation:bob 6s ease-in-out infinite}
+.crown .trof{position:relative;width:88%;display:block;filter:drop-shadow(0 18px 40px rgba(240,183,62,.35))}.crown .trof img{display:block;width:100%;height:auto}
+.crown .disc{position:absolute;top:4%;right:2%;width:24%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 4px var(--gold),0 0 30px rgba(240,183,62,.45);animation:bob 6s ease-in-out infinite}
 .crown .disc img{width:100%;height:100%;object-fit:cover}
-.crown .score{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);display:flex;gap:6px}
+.crown .score{position:absolute;bottom:-9%;left:50%;transform:translateX(-50%);display:flex;gap:6px}
 .crown .score span{padding:6px 12px;border-radius:9px;background:rgba(11,16,32,.85);border:1px solid var(--line2);font-weight:600;font-size:14px;white-space:nowrap}
 .crown .score b{color:var(--gold)}
 .conf{position:absolute;inset:0;pointer-events:none}
@@ -691,6 +693,15 @@ nav.menu a.pg{color:var(--tx2)}
 .sug a span{color:var(--tx3);font-size:13px}
 .prof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding:24px;margin-bottom:16px}
 .prof .av{width:84px;height:84px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(140deg,var(--or),#b8360c);font-family:"Barlow Semi Condensed",sans-serif;font-weight:800;font-size:34px;color:#fff;animation:pop .5s var(--spring)}
+.pcard{width:190px;border-radius:18px;padding:12px 12px 14px;background:linear-gradient(160deg,#2a3247,#141a2b 60%);border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 40px rgba(0,0,0,.45);animation:pop .5s var(--spring);text-align:center}
+.pcard.gold{background:linear-gradient(160deg,#6b4d12,#2a1e08 62%);border-color:rgba(240,183,62,.6);box-shadow:0 14px 40px rgba(0,0,0,.45),0 0 30px rgba(240,183,62,.22)}
+.pc-top{display:flex;align-items:baseline;gap:6px}.pc-rk{font-size:26px;color:var(--tx)}.pcard.gold .pc-rk{color:var(--gold)}.pc-lb{font-size:12px;color:var(--tx3);font-weight:600}.pc-tm{margin-left:auto}
+.pc-ph{width:110px;height:110px;margin:6px auto 8px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(140deg,var(--or),#b8360c);font-family:"Barlow Semi Condensed",sans-serif;font-weight:800;font-size:40px;color:#fff}
+.pcard.gold .pc-ph{box-shadow:0 0 0 3px var(--gold)}.pc-ph img{width:100%;height:100%;object-fit:cover}
+.pc-nk{font-family:"Barlow Semi Condensed",sans-serif;font-weight:800;font-size:22px;line-height:1.1;margin-bottom:8px;overflow-wrap:anywhere}
+.pc-st{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 4px;border-top:1px solid rgba(255,255,255,.12);padding-top:8px}.pc-st span{display:flex;flex-direction:column;font-size:11px;color:var(--tx3);font-weight:600}.pc-st b{font-size:16px;color:var(--tx)}
+@media(max-width:560px){.prof{grid-template-columns:1fr;justify-items:center;text-align:center}.prof .kv{justify-content:center}}
+.hcard .paid{color:#4ade80;font-weight:700}
 .prof h1{font-size:clamp(34px,5vw,52px)}
 .prof .kv{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:6px;color:var(--tx2)}
 .prof .kv b{color:var(--tx);font-size:18px;margin-right:4px}
@@ -929,7 +940,7 @@ html,body{overflow-x:clip}
      <div class="stats3"><div><b class="num">16</b><span>times</span></div><div><b class="num">4–0</b><span>campanha do Ganso</span></div><div><b class="num">2</b><span>títulos seguidos</span></div></div>
      <div class="ctas"><a class="btn" href="#hall">Hall da fama</a></div>
     </div>
-    <div class="art"><div class="crown"><div class="rays"></div><div class="disc" id="hcrest"></div><div class="conf" id="conf"></div><div class="score"><span>Final <b>2–1</b></span><span>Ancient 13–7</span><span>Dust2 13–5</span></div></div></div>
+    <div class="art"><div class="crown"><div class="rays"></div><picture class="trof"><source media="(prefers-reduced-motion: reduce)" srcset="trofeu.png"><img src="trofeu.webp" alt="Troféu da Clutch Cup girando" width="480" height="560"></picture><div class="disc" id="hcrest"></div><div class="conf" id="conf"></div><div class="score"><span>Final <b>2–1</b></span><span>Ancient 13–7</span><span>Dust2 13–5</span></div></div></div>
    </div>
    <div class="slide" data-name="Jogadores">
     <div class="copy">
@@ -1292,7 +1303,7 @@ M:[
 /* ===== EDIÇÃO 2 (vem do dados.json) ===== */
 const E2=D.edicao2||{};
 const LT=Object.fromEntries("ADA CAOS ERRC GANSO KH LH LNS MPN NB OLD PNGRS PRT RL SUB TD7 TMT".split(" ").map(k=>[k,"logos/"+k+".png"]));
-const ED2={num:2,data:"19/12/2026",mvp:E2.mvp||null,teams:(E2.times||[]).map(t=>({n:String(t.nome).toUpperCase(),tag:t.tag,logo:LT[t.tag]||t.logo||LOGOS[String(t.nome).toUpperCase()],p:[...(t.line||[]).map((x,i)=>({nick:x,lv:(t.niv||{})[x]||null,fc:(t.fc||{})[x]||null,cap:i===(t.capitao??0),res:false})),...(t.reservas||[]).filter(Boolean).map(x=>({nick:x,lv:(t.niv||{})[x]||null,fc:(t.fc||{})[x]||null,cap:false,res:true}))]})),
+const ED2={num:2,data:"19/12/2026",premio:"R$ 1.350 em prêmios",mvp:E2.mvp||null,teams:(E2.times||[]).map(t=>({n:String(t.nome).toUpperCase(),tag:t.tag,logo:LT[t.tag]||t.logo||LOGOS[String(t.nome).toUpperCase()],p:[...(t.line||[]).map((x,i)=>({nick:x,lv:(t.niv||{})[x]||null,fc:(t.fc||{})[x]||null,cap:i===(t.capitao??0),res:false})),...(t.reservas||[]).filter(Boolean).map(x=>({nick:x,lv:(t.niv||{})[x]||null,fc:(t.fc||{})[x]||null,cap:false,res:true}))]})),
  M:(E2.partidas||[]).map(m=>[m[0],String(m[1]||"").toUpperCase(),m[2],m[3],String(m[4]||"").toUpperCase(),m[5]||"",m[6]||null])};
 const EDS=[ED1,ED2];
 /* pontos vão pra quem jogou de fato (estatísticas da FACEIT) */
@@ -1351,7 +1362,7 @@ const logoOf=(E,n)=>{const t=E&&E.T(n);return (t&&t.logo)||LOGOS[n]};
 const bdg=(src,n,c="")=>`<span class="bdg ${c}">${src?`<img src="${esc(src)}" alt="">`:esc(ini(n))}</span>`;
 
 /* jogadores somando edições */
-const PL={};const PTJ={mvpP:2,mvpE:5};
+const PL={};const FOTO={};const PTJ={mvpP:2,mvpE:5};
 const getP=(nick)=>{const k=String(nick).toLowerCase();return PL[k]||(PL[k]={nick,eds:[],pts:0,w:0,ls:0,tit:0,mvp:0,lv:null})};
 EDS.forEach(E=>{
  E.teams.forEach(t=>t.p.forEach(p=>{const P=getP(p.nick);P.eds.push({ed:E.num,team:t.n,logo:t.logo,cap:p.cap,res:p.res,w:p.res?0:t.w,ls:p.res?0:t.ls,camp:campLabel(t),st:t.st,mvp:0});if(p.lv)P.lv=p.lv;if(p.fc)P.fc=p.fc}));
@@ -1691,7 +1702,7 @@ $("regnav").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)ret
 
 /* ===== HALL DA FAMA ===== */
 $("hall").innerHTML=EDS.filter(E=>E.done).reverse().map(E=>{const c=E.champ,f=E.M.find(m=>m[0]===4);return `<div class="hcard"><div class="cup">${c.logo?`<img src="${esc(c.logo)}" alt="">`:""}</div><div><span class="ed">Clutch Cup ${E.num} · ${E.data}</span><h2>${esc(c.n)}</h2>
- <div class="meta"><span>Final: <b>${f[2]}–${f[3]}</b> contra ${esc(E.vice?E.vice.n:"")}</span>${f[5]?`<span>${esc(f[5])}</span>`:""}<span>Campanha: <b>${c.w}–${c.ls}</b></span>${E.mvp?`<span>MVP: <a href="#jogador/${slug(E.mvp)}"><b>${esc(E.mvp)}</b></a></span>`:""}${E.premio?`<span>${esc(E.premio)}</span>`:""}</div>
+ <div class="meta"><span>Final: <b>${f[2]}–${f[3]}</b> contra ${esc(E.vice?E.vice.n:"")}</span>${f[5]?`<span>${esc(f[5])}</span>`:""}<span>Campanha: <b>${c.w}–${c.ls}</b></span>${E.mvp?`<span>MVP: <a href="#jogador/${slug(E.mvp)}"><b>${esc(E.mvp)}</b></a></span>`:""}${E.premio?`<span>${esc(E.premio)}</span>`:""}<span class="paid">✓ Prêmio pago</span></div>
  <div class="line">${c.p.map(p=>`<a href="#jogador/${slug(p.nick)}">${esc(p.nick)}${p.cap?" (C)":""}</a>`).join("")}</div></div></div>`}).join("")+
  `<div class="hnext"><span class="hic"><svg><use href="#hz"/></svg></span><div><b>Clutch Cup 3 · em breve</b>Quem vai tirar o título do Ganso? <a href="#inscricao" style="color:var(--or2);font-weight:600">Inscreva seu time</a>.</div></div>`;
 
@@ -1713,9 +1724,14 @@ const drawSug=()=>{const q=pq.value.trim().toLowerCase();if(!q){sug.hidden=true;
 pq.oninput=()=>{si=-1;drawSug()};
 pq.onkeydown=e=>{const items=[...sug.querySelectorAll("a[href]")];if(e.key==="ArrowDown"){si=Math.min(items.length-1,si+1);drawSug();e.preventDefault()}if(e.key==="ArrowUp"){si=Math.max(0,si-1);drawSug();e.preventDefault()}if(e.key==="Enter"){const a=items[si<0?0:si];if(a)location.hash=a.getAttribute("href").slice(1)}if(e.key==="Escape")sug.hidden=true};
 document.addEventListener("click",e=>{if(!e.target.closest(".search"))sug.hidden=true});
+const pCard=p=>{const last=p.eds[p.eds.length-1]||{};const g=p.tit>0;const f=FOTO[String(p.nick).toLowerCase()];const n=v=>v==null?"—":v;
+ return `<div class="pcard${g?" gold":""}" aria-label="Cartão de ${esc(p.nick)}"><div class="pc-top"><b class="pc-rk num">${p.rank}º</b><span class="pc-lb">ranking</span>${last.logo||last.team?`<span class="pc-tm">${bdg(last.logo,last.team||"","xs")}</span>`:""}</div>
+ <div class="pc-ph">${f?`<img src="${esc(f)}" alt="Foto de ${esc(p.nick)}">`:`<span>${esc(ini(p.nick).toUpperCase())}</span>`}</div>
+ <div class="pc-nk">${esc(p.nick)}</div>
+ <div class="pc-st"><span><b class="num">${p.kd!=null?p.kd.toFixed(2).replace(".",","):"—"}</b>K/D</span><span><b class="num">${p.adr!=null?Math.round(p.adr):"—"}</b>ADR</span><span><b class="num">${n(p.kills)}</b>kills</span><span><b class="num">${p.mvp}</b>MVP</span><span><b class="num">${p.tit}</b>títulos</span><span><b class="num">${p.eds.length}</b>edições</span></div></div>`};
 const playerPage=k=>{const p=PL[k];if(!p)return `<a class="back" href="#jogadores">‹ Voltar pro ranking</a><div class="card" style="padding:30px;text-align:center"><h2>Jogador não encontrado</h2><p class="t2">Esse nick ainda não jogou nenhuma edição. <a href="#jogadores" style="color:var(--or2)">Voltar pro ranking</a>.</p></div>`;
  return `<a class="back" href="#jogadores">‹ Voltar pro ranking</a>
- <div class="card prof"><span class="av">${esc(ini(p.nick).toUpperCase())}</span><div><span class="t3" style="font-weight:600">${p.rank}º no ranking geral</span><h1>${esc(p.nick)}</h1><div class="kv"><span><b class="num">${p.pts}</b>pontos</span><span><b class="num">${p.w}–${p.ls}</b>vitórias e derrotas</span><span><b class="num">${p.tit}</b>${p.tit===1?"título":"títulos"}</span><span><b class="num">${p.mvp}</b>${p.mvp===1?"MVP":"MVPs"}</span><span><b class="num">${p.w+p.ls?Math.round(p.w/(p.w+p.ls)*100)+"%":"—"}</b>aproveitamento</span><span><b class="num">${p.eds.length}</b>${p.eds.length===1?"edição":"edições"}</span></div>${p.fc?`<a class="fcl" href="https://www.faceit.com/pt/players/${encodeURIComponent(p.fc)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.5 3.2c0-.2-.3-.3-.4-.1L16 10.9H3.2c-.2 0-.3.3-.1.4l13.4 9.6c.2.1.4 0 .4-.2L21.5 3.2z"/></svg>Perfil na FACEIT ↗</a>`:""}</div></div>
+ <div class="card prof">${pCard(p)}<div><span class="t3" style="font-weight:600">${p.rank}º no ranking geral</span><h1>${esc(p.nick)}</h1><div class="kv"><span><b class="num">${p.pts}</b>pontos</span><span><b class="num">${p.w}–${p.ls}</b>vitórias e derrotas</span><span><b class="num">${p.tit}</b>${p.tit===1?"título":"títulos"}</span><span><b class="num">${p.mvp}</b>${p.mvp===1?"MVP":"MVPs"}</span><span><b class="num">${p.w+p.ls?Math.round(p.w/(p.w+p.ls)*100)+"%":"—"}</b>aproveitamento</span><span><b class="num">${p.eds.length}</b>${p.eds.length===1?"edição":"edições"}</span></div>${p.fc?`<a class="fcl" href="https://www.faceit.com/pt/players/${encodeURIComponent(p.fc)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.5 3.2c0-.2-.3-.3-.4-.1L16 10.9H3.2c-.2 0-.3.3-.1.4l13.4 9.6c.2.1.4 0 .4-.2L21.5 3.2z"/></svg>Perfil na FACEIT ↗</a>`:""}</div></div>
  ${(()=>{const ts=[...new Set(p.eds.map(e=>e.team))];const at=p.eds[p.eds.length-1],ex=p.eds.filter(e=>e.team!==at.team);return ex.length?`<p class="t3" style="margin:-4px 0 18px">Time atual: <b>${esc(at.team)}</b> · Antes: ${[...new Set(ex.map(e=>e.team+' (edição '+e.ed+')'))].map(esc).join(", ")}</p>`:""})()}
  <h3 style="font-size:20px;margin:0 0 12px">Histórico de times</h3>
  <div class="hist">${p.eds.slice().reverse().map(e=>`<button class="card hrow" type="button" data-e="${e.ed}" data-team="${esc(e.team)}" style="text-align:left;width:100%"><span class="ed">Edição ${e.ed}</span><span class="tm">${bdg(e.logo,e.team)}<span>${esc(e.team)}${e.cap?'<span class="tag">Capitão</span>':""}${e.res?'<span class="tag res">Reserva</span>':""}<br><span class="t3" style="font-weight:500;font-size:14px">${esc(e.camp)} · ${e.w}V ${e.ls}D${e.mvpEd?" · MVP da edição":e.mvp?` · ${e.mvp} MVP`:""}</span></span></span><span class="t3">ver time ›</span></button>`).join("")}</div>`};
