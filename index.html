@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-HRwCdQQtspH7/HHaWj+s6H4EJaumbjAOcSdTPZUHyJk=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-roVFUlpgcF1GxyjYUpYi/1e10TvfPFYPw+1lUUelynw=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clutch Cup · Campeonato de CS2</title>
@@ -601,6 +601,8 @@ nav.menu a.pg{color:var(--tx2)}
 .fld .err{font-size:13px;color:#ff7b7f;min-height:0}
 .players-f{display:grid;gap:10px}
 .pf{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center}
+.pf .pin{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}@media(max-width:560px){.pf .pin{grid-template-columns:1fr}}
+#f-uf{height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:inherit;padding:0 12px;width:100%}
 .pf .k{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--bg2);border:1px solid var(--line);font-weight:700;color:var(--tx3);font-size:14px}
 .pf input{height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);padding:0 14px;outline:0;transition:border-color .2s,box-shadow .2s;width:100%}
 .pf input:focus{border-color:var(--or);box-shadow:0 0 0 4px rgba(255,90,31,.14)}
@@ -698,7 +700,7 @@ nav.menu a.pg{color:var(--tx2)}
 .pcard.gold{background:linear-gradient(160deg,#6b4d12,#2a1e08 62%);border-color:rgba(240,183,62,.6);box-shadow:0 14px 40px rgba(0,0,0,.45),0 0 30px rgba(240,183,62,.22)}
 .pc-top{display:flex;align-items:baseline;gap:6px}.pc-rk{font-size:26px;color:var(--tx)}.pcard.gold .pc-rk{color:var(--gold)}.pc-lb{font-size:12px;color:var(--tx3);font-weight:600}.pc-tm{margin-left:auto}
 .pc-ph{width:110px;height:110px;margin:6px auto 8px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(140deg,var(--or),#b8360c);font-family:"Barlow Semi Condensed",sans-serif;font-weight:800;font-size:40px;color:#fff}
-.pcard.gold .pc-ph{box-shadow:0 0 0 3px var(--gold)}.pc-ph img{width:100%;height:100%;object-fit:cover}
+.pcard.gold .pc-ph{box-shadow:0 0 0 3px var(--gold)}.pc-ph.cut{border-radius:14px 14px 0 0;width:150px;height:130px;align-items:end;background:radial-gradient(circle at 50% 70%,rgba(255,90,31,.55),transparent 70%)}.pc-ph img{width:100%;height:100%;object-fit:contain;object-position:bottom}
 .pc-nk{font-family:"Barlow Semi Condensed",sans-serif;font-weight:800;font-size:22px;line-height:1.1;margin-bottom:8px;overflow-wrap:anywhere}
 .pc-st{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 4px;border-top:1px solid rgba(255,255,255,.12);padding-top:8px}.pc-st span{display:flex;flex-direction:column;font-size:11px;color:var(--tx3);font-weight:600}.pc-st b{font-size:16px;color:var(--tx)}
 @media(max-width:560px){.prof{grid-template-columns:1fr;justify-items:center;text-align:center}.prof .kv{justify-content:center}}
@@ -1127,23 +1129,24 @@ html,body{overflow-x:clip}
     <div class="fld" style="margin-top:12px"><label>Logo do time <small>(opcional · PNG ou JPG até 5 MB)</small></label>
      <label class="drop" id="drop"><input type="file" name="logo" id="f-logo" accept="image/png,image/jpeg,image/webp"><span class="pv" id="lpv">+</span><span><b id="lname">Enviar a logo</b><span>Clique ou arraste a imagem aqui</span></span></label><span class="err" id="logo-err"></span></div>
    </div>
-   <div class="fs"><h3><i>2</i>Line</h3><p>Os nicks da FACEIT dos 5 titulares. Marque quem é o capitão.</p>
+   <div class="fs"><h3><i>2</i>Line</h3><p>O nick da FACEIT e o Discord de cada jogador. Marque quem é o capitão.</p>
     <div class="players-f">
-     <div class="pf"><span class="k">1</span><input type="text" name="jogador1" placeholder="Nick FACEIT do jogador 1" required autocomplete="off"><label class="capt"><input type="radio" name="capitao" value="1" checked>Capitão</label></div>
-     <div class="pf"><span class="k">2</span><input type="text" name="jogador2" placeholder="Nick FACEIT do jogador 2" required autocomplete="off"><label class="capt"><input type="radio" name="capitao" value="2">Capitão</label></div>
-     <div class="pf"><span class="k">3</span><input type="text" name="jogador3" placeholder="Nick FACEIT do jogador 3" required autocomplete="off"><label class="capt"><input type="radio" name="capitao" value="3">Capitão</label></div>
-     <div class="pf"><span class="k">4</span><input type="text" name="jogador4" placeholder="Nick FACEIT do jogador 4" required autocomplete="off"><label class="capt"><input type="radio" name="capitao" value="4">Capitão</label></div>
-     <div class="pf"><span class="k">5</span><input type="text" name="jogador5" placeholder="Nick FACEIT do jogador 5" required autocomplete="off"><label class="capt"><input type="radio" name="capitao" value="5">Capitão</label></div>
+     <div class="pf"><span class="k">1</span><span class="pin"><input type="text" name="jogador1" placeholder="Nick FACEIT do jogador 1" required autocomplete="off"><input type="text" name="dc1" placeholder="Discord do jogador 1" required autocomplete="off"></span><label class="capt"><input type="radio" name="capitao" value="1" checked>Capitão</label></div>
+     <div class="pf"><span class="k">2</span><span class="pin"><input type="text" name="jogador2" placeholder="Nick FACEIT do jogador 2" required autocomplete="off"><input type="text" name="dc2" placeholder="Discord do jogador 2" required autocomplete="off"></span><label class="capt"><input type="radio" name="capitao" value="2">Capitão</label></div>
+     <div class="pf"><span class="k">3</span><span class="pin"><input type="text" name="jogador3" placeholder="Nick FACEIT do jogador 3" required autocomplete="off"><input type="text" name="dc3" placeholder="Discord do jogador 3" required autocomplete="off"></span><label class="capt"><input type="radio" name="capitao" value="3">Capitão</label></div>
+     <div class="pf"><span class="k">4</span><span class="pin"><input type="text" name="jogador4" placeholder="Nick FACEIT do jogador 4" required autocomplete="off"><input type="text" name="dc4" placeholder="Discord do jogador 4" required autocomplete="off"></span><label class="capt"><input type="radio" name="capitao" value="4">Capitão</label></div>
+     <div class="pf"><span class="k">5</span><span class="pin"><input type="text" name="jogador5" placeholder="Nick FACEIT do jogador 5" required autocomplete="off"><input type="text" name="dc5" placeholder="Discord do jogador 5" required autocomplete="off"></span><label class="capt"><input type="radio" name="capitao" value="5">Capitão</label></div>
     </div>
     <p class="t3" style="font-size:14px;margin:16px 0 10px">Reservas <span style="opacity:.8">(opcional, até 2)</span></p>
     <div class="players-f">
-     <div class="pf" style="grid-template-columns:34px minmax(0,1fr)"><span class="k">R1</span><input type="text" name="reserva1" placeholder="Nick FACEIT do reserva 1" autocomplete="off"></div>
-     <div class="pf" style="grid-template-columns:34px minmax(0,1fr)"><span class="k">R2</span><input type="text" name="reserva2" placeholder="Nick FACEIT do reserva 2" autocomplete="off"></div>
+     <div class="pf" style="grid-template-columns:34px minmax(0,1fr)"><span class="k">R1</span><span class="pin"><input type="text" name="reserva1" placeholder="Nick FACEIT do reserva 1" autocomplete="off"><input type="text" name="dcr1" placeholder="Discord do reserva 1" autocomplete="off"></span></div>
+     <div class="pf" style="grid-template-columns:34px minmax(0,1fr)"><span class="k">R2</span><span class="pin"><input type="text" name="reserva2" placeholder="Nick FACEIT do reserva 2" autocomplete="off"><input type="text" name="dcr2" placeholder="Discord do reserva 2" autocomplete="off"></span></div>
     </div>
     <span class="err" id="line-err" style="display:block;margin-top:8px"></span>
    </div>
    <div class="fs"><h3><i>3</i>Contato do capitão</h3><p>Usado só pela staff, pra falar sobre pagamento e horários. Não aparece no site.</p>
     <div class="grid2">
+     <div class="fld"><label for="f-uf">Estado do time</label><select id="f-uf" name="estado" required><option value="">Escolha o estado</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select><span class="err"></span></div>
      <div class="fld"><label for="f-dc">Discord</label><input type="text" id="f-dc" name="discord" required autocomplete="off" placeholder="Ex.: juice"><span class="err"></span></div>
      <div class="fld"><label for="f-wa">WhatsApp</label><input type="tel" id="f-wa" name="whatsapp" required autocomplete="tel" placeholder="(00) 00000-0000" inputmode="tel"><span class="err"></span></div>
     </div>
@@ -1652,13 +1655,15 @@ const validate=()=>{let ok=true;const v=nm=>fm.elements[nm].value.trim();
  if(!le&&all.some(x=>/[<>"`\\]/.test(x)))le="Algum nick tem caractere que não pode (< > \" ` \\).";
  $("line-err").textContent=le;if(le)ok=false;
  const dc=fm.elements.discord;if(v("discord").length<2){setErr(dc,"Coloque o Discord do capitão.");ok=false}else setErr(dc,"");
+ [1,2,3,4,5].forEach(i=>{const e=fm.elements["dc"+i];if(!v("dc"+i)){e.classList.add("bad");ok=false;$("line-err").textContent=$("line-err").textContent||"Coloque o Discord de cada titular."}else e.classList.remove("bad")});
+ const uf=fm.elements.estado;if(!v("estado")){setErr(uf,"Escolha o estado do time.");ok=false}else setErr(uf,"");
  const wa=fm.elements.whatsapp;if(v("whatsapp").replace(/\D/g,"").length<10){setErr(wa,"Coloque o WhatsApp com DDD.");ok=false}else setErr(wa,"");
  const ck=fm.elements.aceite_regulamento.checked&&fm.elements.aceite_reembolso.checked;$("ok-err").textContent=ck?"":"Marque as duas confirmações pra continuar.";if(!ck)ok=false;
  return ok};
 const ERRS={TEMPO:"A conexão demorou demais. Sua inscrição pode ter chegado mesmo assim: não envie de novo. Abra um ticket de Pagamento no Discord que a staff confere e te passa o Pix.",LIMITE:"Muitas inscrições seguidas desse aparelho. Espere um pouco ou chame a staff no Discord.",FECHADA:"As inscrições desta edição não estão abertas agora.",ESGOTADO:"As 16 vagas já foram preenchidas.",
  TIME_EXISTE:"Já existe um time com esse nome nesta edição.",NICK_EM_OUTRO_TIME:"Um dos jogadores já está em outro time desta edição.",NICK_REPETIDO:"Tem nick repetido na line.",
  NOME:"O nome do time precisa ter de 2 a 32 caracteres, sem < > \" `.",TAG:"A tag precisa ter de 2 a 5 letras ou números.",NICK:"Algum nick tem caractere que não pode.",LINE:"Preencha os 5 titulares.",
- DISCORD:"Confira o Discord do capitão.",WHATSAPP:"Confira o WhatsApp do capitão, com DDD.",ACEITE:"Marque as duas confirmações pra continuar.",CAPITAO:"Escolha quem é o capitão.",RESERVA:"No máximo 2 reservas.",
+ DISCORD:"Confira o Discord do capitão.",DISCORD_JOGADOR:"Coloque o Discord de cada titular.",WHATSAPP:"Confira o WhatsApp do capitão, com DDD.",ACEITE:"Marque as duas confirmações pra continuar.",ESTADO:"Escolha o estado do time.",CAPITAO:"Escolha quem é o capitão.",RESERVA:"No máximo 2 reservas.",
  LOGO_GRANDE:"A logo precisa ter no máximo 500 KB.",LOGO_TIPO:"A logo precisa ser PNG, JPG ou WEBP."};
 const encolher=async f=>{if(f.size<=512000)return f;try{const bm=await createImageBitmap(f);let w=bm.width,h=bm.height;const k=Math.min(1,512/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(bm,0,0,w,h);for(const q of [0.9,0.75,0.6]){const bl=await new Promise(r=>c.toBlob(r,"image/webp",q));if(bl&&bl.type==="image/webp"&&bl.size<=512000)return bl;const bj=await new Promise(r=>c.toBlob(r,"image/png"));if(bj&&bj.size<=512000)return bj}}catch{}return f};
 const subirLogo=async f0=>{if(!f0||!f0.size)return null;if(!{"image/png":1,"image/jpeg":1,"image/webp":1}[f0.type])throw new Error("LOGO_TIPO");const f=await encolher(f0);const ext={"image/png":"png","image/jpeg":"jpg","image/webp":"webp"}[f.type];if(!ext)throw new Error("LOGO_TIPO");if(f.size>512000)throw new Error("LOGO_GRANDE");
@@ -1685,10 +1690,10 @@ fm.addEventListener("submit",async e=>{e.preventDefault();if(send.disabled)retur
   const f=fm.elements.logo&&fm.elements.logo.files&&fm.elements.logo.files[0];
   const logo=await subirLogo(f);
   const v=nm=>fm.elements[nm].value.trim();
-  const body={p:{edicao:D.edicao_numero||2,time:v("time"),tag:v("tag"),line:[1,2,3,4,5].map(i=>v("jogador"+i)),reservas:[1,2].map(i=>v("reserva"+i)).filter(Boolean),
+  const body={p:{edicao:D.edicao_numero||2,time:v("time"),tag:v("tag"),line:[1,2,3,4,5].map(i=>v("jogador"+i)),reservas:[1,2].map(i=>v("reserva"+i)).filter(Boolean),discords:[1,2,3,4,5].map(i=>v("dc"+i)).concat([1,2].filter(i=>v("reserva"+i)).map(i=>v("dcr"+i))),estado:v("estado"),
    capitao:+(fm.elements.capitao&&fm.elements.capitao.value||1),discord:v("discord"),whatsapp:v("whatsapp"),aceite_regulamento:fm.elements.aceite_regulamento.checked,aceite_reembolso:fm.elements.aceite_reembolso.checked,logo}};
   const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),25000);let r;
-  try{r=await fetch(`${SBU}/rest/v1/rpc/inscrever_time`,{method:"POST",headers:{...sbH(),"Content-Type":"application/json"},body:JSON.stringify(body),signal:ac.signal})}catch(e){throw new Error(e&&e.name==="AbortError"?"TEMPO":"REDE")}finally{clearTimeout(tm)}
+  try{r=await fetch(`${SBU}/rest/v1/rpc/inscrever_time_v2`,{method:"POST",headers:{...sbH(),"Content-Type":"application/json"},body:JSON.stringify(body),signal:ac.signal})}catch(e){throw new Error(e&&e.name==="AbortError"?"TEMPO":"REDE")}finally{clearTimeout(tm)}
   const js=await r.json().catch(()=>({}));
   if(!r.ok)throw new Error(String(js.message||"ERRO").trim());
   const info={time:v("time"),tag:v("tag"),ts:Date.now(),valor:"R$ "+(js.valor||pp*5),lote:(+js.valor===100?2:1)+"º lote",codigo:js.codigo||""};try{localStorage.setItem("cc_insc",JSON.stringify(info))}catch{}
@@ -1729,24 +1734,25 @@ pq.onkeydown=e=>{const items=[...sug.querySelectorAll("a[href]")];if(e.key==="Ar
 document.addEventListener("click",e=>{if(!e.target.closest(".search"))sug.hidden=true});
 const pCard=p=>{const last=p.eds[p.eds.length-1]||{};const g=p.tit>0;const f=FOTO[String(p.nick).toLowerCase()];const n=v=>v==null?"—":v;
  return `<div class="pcard${g?" gold":""}" aria-label="Cartão de ${esc(p.nick)}"><div class="pc-top"><b class="pc-rk num">${p.rank}º</b><span class="pc-lb">ranking</span>${last.logo||last.team?`<span class="pc-tm">${bdg(last.logo,last.team||"","xs")}</span>`:""}</div>
- <div class="pc-ph">${f?`<img src="${esc(f)}" alt="Foto de ${esc(p.nick)}">`:`<span>${esc(ini(p.nick).toUpperCase())}</span>`}</div>
+ <div class="pc-ph${f?" cut":""}">${f?`<img src="${esc(f)}" alt="Foto de ${esc(p.nick)}">`:`<span>${esc(ini(p.nick).toUpperCase())}</span>`}</div>
  <div class="pc-nk">${esc(p.nick)}</div>
  <div class="pc-st"><span><b class="num">${p.kd!=null?p.kd.toFixed(2).replace(".",","):"—"}</b>K/D</span><span><b class="num">${p.adr!=null?Math.round(p.adr):"—"}</b>ADR</span><span><b class="num">${n(p.kills)}</b>kills</span><span><b class="num">${p.mvp}</b>MVP</span><span><b class="num">${p.tit}</b>títulos</span><span><b class="num">${p.eds.length}</b>edições</span></div></div>`};
 const fotoForm=p=>`<details class="card fotof"><summary>${FOTO[String(p.nick).toLowerCase()]?"Trocar a foto do cartão":"Colocar minha foto no cartão"}</summary>
- <form data-nick="${esc(p.nick)}"><p class="t3">Só pro próprio ${esc(p.nick)}. Foto do rosto, de frente. Ela aparece no site e na transmissão depois que a organização aprovar.</p>
- <input type="file" name="f" accept="image/jpeg,image/png,image/webp" required aria-label="Escolher foto">
+ <form data-nick="${esc(p.nick)}"><p class="t3">Só pro próprio ${esc(p.nick)}. A foto tem que ser em <b>PNG com fundo transparente</b>, do peito pra cima, de frente, na pose de jogador (braços cruzados ou olhando pra câmera). Nada de selfie nem corpo inteiro. Pra tirar o fundo de graça, usa o <a href="https://www.remove.bg/pt-br" target="_blank" rel="noopener" style="color:var(--or2)">remove.bg</a>. A foto aparece no site e na transmissão depois que a organização aprovar.</p>
+ <input type="file" name="f" accept="image/png" required aria-label="Escolher foto em PNG">
  <label class="ck"><input type="checkbox" name="ok" required> Sou eu na foto e autorizo o uso no site e nas lives da Clutch Cup.</label>
  <button class="btn" type="submit">Enviar foto</button><p class="fmsg" role="status"></p></form></details>`;
-const reduzFoto=f=>new Promise((ok,er)=>{const im=new Image();im.onload=()=>{const S=400,c=document.createElement("canvas");c.width=c.height=S;const m=Math.min(im.width,im.height);c.getContext("2d").drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);c.toBlob(b=>b?ok(b):er(),"image/jpeg",0.88);URL.revokeObjectURL(im.src)};im.onerror=er;im.src=URL.createObjectURL(f)});
+const reduzFoto=f=>new Promise((ok,er)=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,800/im.height,800/im.width),w=Math.round(im.width*sc),h=Math.round(im.height*sc),c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");g.drawImage(im,0,0,w,h);URL.revokeObjectURL(im.src);
+ const px=(x,y)=>g.getImageData(x,y,1,1).data[3];const cant=[px(0,0),px(w-1,0),px(0,Math.floor(h/2)),px(w-1,Math.floor(h/2))];if(cant.every(a=>a>200)){er("FUNDO");return}c.toBlob(b=>b?ok(b):er(),"image/png")};im.onerror=()=>er();im.src=URL.createObjectURL(f)});
 document.addEventListener("submit",async ev=>{const fm=ev.target.closest(".fotof form");if(!fm)return;ev.preventDefault();const msg=fm.querySelector(".fmsg"),bt=fm.querySelector("button");const f=fm.f.files[0];
- if(!f){msg.textContent="Escolhe uma foto primeiro.";return}if(f.size>8e6){msg.textContent="Essa foto passa de 8 MB. Escolhe uma menor.";return}
+ if(!f){msg.textContent="Escolhe uma foto primeiro.";return}if(f.type!=="image/png"){msg.textContent="A foto precisa ser PNG com fundo transparente.";return}if(f.size>8e6){msg.textContent="Essa foto passa de 8 MB. Escolhe uma menor.";return}
  bt.disabled=true;msg.textContent="Enviando…";
- try{const b=await reduzFoto(f);const uid=crypto.randomUUID?crypto.randomUUID():([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));const nome=`pendentes/${uid}.jpg`;
-  const r=await fetch(`${SBU}/storage/v1/object/fotos/${nome}`,{method:"POST",headers:{...sbH(),"Content-Type":"image/jpeg"},body:b});if(!r.ok)throw 0;
+ try{const b=await reduzFoto(f);const uid=crypto.randomUUID?crypto.randomUUID():([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));const nome=`pendentes/${uid}.png`;
+  const r=await fetch(`${SBU}/storage/v1/object/fotos/${nome}`,{method:"POST",headers:{...sbH(),"Content-Type":"image/png"},body:b});if(!r.ok)throw 0;
   const r2=await fetch(`${SBU}/rest/v1/rpc/enviar_foto`,{method:"POST",headers:{...sbH(),"Content-Type":"application/json"},body:JSON.stringify({p:{nick:fm.dataset.nick,path:nome}})});
   if(!r2.ok){const t=await r2.text();msg.textContent=/LIMITE/.test(t)?"Muitos envios seguidos. Tenta de novo daqui a 1 hora.":"Não deu pra enviar agora. Tenta de novo.";bt.disabled=false;return}
   fm.innerHTML=`<p><b>Foto enviada.</b> Ela aparece no teu cartão assim que a organização aprovar.</p>`}
- catch(e){msg.textContent="Não deu pra enviar essa foto. Tenta outra em JPG ou PNG.";bt.disabled=false}});
+ catch(e){msg.textContent=e==="FUNDO"?"Essa foto ainda tem fundo. Tira o fundo (remove.bg) e manda o PNG transparente.":"Não deu pra enviar essa foto. Tenta outro PNG.";bt.disabled=false}});
 const playerPage=k=>{const p=PL[k];if(!p)return `<a class="back" href="#jogadores">‹ Voltar pro ranking</a><div class="card" style="padding:30px;text-align:center"><h2>Jogador não encontrado</h2><p class="t2">Esse nick ainda não jogou nenhuma edição. <a href="#jogadores" style="color:var(--or2)">Voltar pro ranking</a>.</p></div>`;
  return `<a class="back" href="#jogadores">‹ Voltar pro ranking</a>
  <div class="card prof">${pCard(p)}<div><span class="t3" style="font-weight:600">${p.rank}º no ranking geral</span><h1>${esc(p.nick)}</h1><div class="kv"><span><b class="num">${p.pts}</b>pontos</span><span><b class="num">${p.w}–${p.ls}</b>vitórias e derrotas</span><span><b class="num">${p.tit}</b>${p.tit===1?"título":"títulos"}</span><span><b class="num">${p.mvp}</b>${p.mvp===1?"MVP":"MVPs"}</span><span><b class="num">${p.w+p.ls?Math.round(p.w/(p.w+p.ls)*100)+"%":"—"}</b>aproveitamento</span><span><b class="num">${p.eds.length}</b>${p.eds.length===1?"edição":"edições"}</span></div>${p.fc?`<a class="fcl" href="https://www.faceit.com/pt/players/${encodeURIComponent(p.fc)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.5 3.2c0-.2-.3-.3-.4-.1L16 10.9H3.2c-.2 0-.3.3-.1.4l13.4 9.6c.2.1.4 0 .4-.2L21.5 3.2z"/></svg>Perfil na FACEIT ↗</a>`:""}</div></div>
