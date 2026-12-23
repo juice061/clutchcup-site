@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-mmVYCE/rsfkD2jNdgUu0ihq1VSSA2fpy2DiKj8AiIUY=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-1iPkvLheK3NKVQzvkx1JQ8YyXRkzsgejkd2g2Jh6F5I=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clutch Cup · Campeonato de CS2</title>
@@ -222,6 +222,7 @@ section.s{padding:clamp(60px,8vw,96px) 0;border-bottom:1px solid var(--line);pos
 .sh h2{font-size:clamp(32px,4.4vw,46px)}
 .sh p{margin:10px 0 0;color:var(--tx2)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.efil{display:flex;flex-direction:column;gap:12px;margin:0 0 22px}.echips{display:flex;flex-wrap:wrap;gap:8px}.echips button{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--tx2);font:inherit;font-size:14px;font-weight:600;cursor:pointer}.echips button.on{border-color:var(--or2);color:var(--tx1,#fff)}.echips button:focus-visible{outline:2px solid var(--or2);outline-offset:2px}
 .egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
 .ec{display:flex;flex-direction:column;text-align:left;width:100%;padding:0;overflow:hidden;color:inherit;text-decoration:none;transition:transform .2s,border-color .2s}
 .ec:hover,.ec:focus-visible{transform:translateY(-3px);border-color:var(--line2)}
@@ -1175,6 +1176,7 @@ html,body{overflow-x:clip}
 <main class="page" id="pg-entrevistas" hidden><div class="wrap">
  <a class="back" href="#inicio">‹ Voltar pro início</a>
  <div class="sh"><span class="k">Entrevistas</span><h2>Quem vai jogar a Clutch Cup</h2><p>Capitães e jogadores falando da preparação, das lines e das rivalidades antes do camp.</p></div>
+ <div class="efil"><div class="search"><input type="search" id="eq" placeholder="Buscar por time ou jogador" aria-label="Buscar entrevista por time ou jogador" autocomplete="off"></div><div class="echips" id="echips" role="group" aria-label="Filtrar por time"></div></div>
  <div id="entr"></div>
 </div></main>
 
@@ -1750,7 +1752,15 @@ addEventListener("scroll",()=>{const h=document.documentElement;$("progress").st
 const ENT=(D.entrevistas||[]).map((e,i)=>Object.assign({id:e.id||String(i+1)},e));
 const entCard=(e,i=0)=>{const t=ENT_T(e.time);return `<a class="card ec" href="#entrevista/${encodeURIComponent(e.id)}" style="animation-delay:${i*40}ms">${e.imagem?`<img src="${esc(e.imagem)}" alt="" loading="lazy">`:""}<div class="eb"><span class="em">${t?bdg(t.logo,t.n):""}${esc([e.time,e.data].filter(Boolean).join(" · "))}</span><h3>${esc(e.titulo)}</h3>${e.autor?`<span class="ea">Entrevista por ${esc(e.autor)}</span>`:""}</div></a>`};
 const ENT_T=n=>{const k=String(n||"").toUpperCase();for(const E of EDS.slice().reverse()){const t=E.T(k);if(t)return t}return null};
-{const el=$("entr");if(el)el.innerHTML=ENT.length?`<div class="egrid lead">${ENT.slice().reverse().map(entCard).join("")}</div>`:`<p class="t3">As entrevistas saem aqui antes do camp.</p>`}
+{const el=$("entr"),q=$("eq"),ch=$("echips");const norm=x=>String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();let fT="";
+ const times=[...new Set(ENT.map(e=>e.time).filter(Boolean))];
+ if(ch)ch.innerHTML=ENT.length?[`<button type="button" class="on" data-t="">Todos</button>`].concat(times.map(t=>{const x=ENT_T(t);return `<button type="button" data-t="${esc(t)}">${x?bdg(x.logo,x.n,"xs"):""}${esc(t)}</button>`})).join(""):"";
+ const draw=()=>{if(!el)return;if(!ENT.length){el.innerHTML=`<p class="t3">As entrevistas saem aqui antes do camp.</p>`;return}
+  const k=norm(q&&q.value).trim();const L=ENT.slice().reverse().filter(e=>(!fT||e.time===fT)&&(!k||norm([e.time,e.titulo,e.autor,(e.texto||[]).join(" ")].join(" ")).includes(k)));
+  el.innerHTML=L.length?`<div class="egrid lead">${L.map(entCard).join("")}</div>`:`<p class="t3">Nenhuma entrevista com “${esc(q.value)}”. Tenta outro nick ou time.</p>`};
+ if(q)q.addEventListener("input",draw);
+ if(ch)ch.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;fT=b.dataset.t;ch.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));draw()});
+ draw()}
 const entPage=id=>{const e=ENT.find(x=>x.id===id);if(!e)return `<a class="back" href="#entrevistas">‹ Voltar pras entrevistas</a><div class="card" style="padding:30px;text-align:center"><h2>Entrevista não encontrada</h2></div>`;
  const t=ENT_T(e.time);const outras=ENT.filter(x=>x!==e).slice(-3).reverse();
  const qs=[...(e.texto||[]).filter(p=>!p.startsWith("## ")).slice(2).join(" ").matchAll(/[“"]([^”"]{25,140})[”"]/g)];const q=qs[qs.length-1];const body=(e.texto||[]).map(p=>p.startsWith("## ")?`<h3 class="sh">${esc(p.slice(3))}</h3>`:`<p>${esc(p)}</p>`);if(q&&body.length>2)body.splice(2,0,`<blockquote>“${esc(q[1].replace(/[.,]$/,""))}”</blockquote>`);
