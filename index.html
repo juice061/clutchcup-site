@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-8B10p3eMBaoOeGwU+Cej6xogRjfgJ1oYa330vK912L4=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-elc6ynQ0wTBvyhR0/JoRDouxk7hZyTKXM0oT0XT8qto=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clutch Cup · Campeonato de CS2</title>
@@ -702,6 +702,15 @@ nav.menu a.pg{color:var(--tx2)}
 .maplg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--tx3);margin-top:8px}.maplg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}.maplg .l0{background:#1c2438}.maplg .l1{background:#ffc2a3}.maplg .l2{background:#ff9466}.maplg .l3{background:#ff5a1f}.maplg .l4{background:#d63a0a}.maplg .l5{background:#8f1800}
 .mapside{padding:18px}.mapside h3{font-size:20px;margin:0 0 10px}.mapul{list-style:none;margin:0;padding:0 4px 0 0;display:grid;gap:8px;max-height:520px;overflow:auto}.mapul li{display:flex;align-items:center;gap:8px;font-weight:600}.mapul small{margin-left:auto;color:var(--tx3);font-weight:500}
 form.previa{opacity:.6;pointer-events:none;user-select:none}
+/* Natal (sai sozinho no dia 27/12) */
+.xmas-lights{position:absolute;left:0;right:0;bottom:-14px;height:22px;pointer-events:none;display:flex;justify-content:space-around;overflow:hidden;z-index:1}
+.xmas-lights::before{content:"";position:absolute;left:0;right:0;top:2px;height:2px;background:#1d3b24}
+.xmas-lights i{position:relative;width:8px;height:12px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;margin-top:4px;animation:xl 1.6s ease-in-out infinite}
+.xmas-lights i:nth-child(5n+1){background:#ff5a1f;box-shadow:0 0 10px #ff5a1f}.xmas-lights i:nth-child(5n+2){background:#ffd36b;box-shadow:0 0 10px #ffd36b;animation-delay:.3s}.xmas-lights i:nth-child(5n+3){background:#4ade80;box-shadow:0 0 10px #4ade80;animation-delay:.6s}.xmas-lights i:nth-child(5n+4){background:#e5484d;box-shadow:0 0 10px #e5484d;animation-delay:.9s}.xmas-lights i:nth-child(5n){background:#7cc4ff;box-shadow:0 0 10px #7cc4ff;animation-delay:1.2s}
+@keyframes xl{50%{opacity:.35;box-shadow:none}}
+.xmas-snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}.xmas-snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:xs linear infinite}
+@keyframes xs{to{transform:translate3d(var(--dx),110vh,0)}}
+@media(prefers-reduced-motion:reduce){.xmas-lights i,.xmas-snow{animation:none!important}.xmas-snow{display:none}}
 .fbtn{display:inline-flex;align-items:center;gap:6px;height:46px;padding:0 12px;border-radius:10px;border:1px dashed var(--line2);background:var(--bg2);font-size:13px;font-weight:700;color:var(--tx2);cursor:pointer;white-space:nowrap}.fbtn:hover{border-color:var(--or)}.fbtn.ok{border-style:solid;border-color:#4ade80;color:#4ade80}.fbtn.no{border-style:solid;border-color:#e5484d;color:#e5484d}.fnote{font-size:13px;color:var(--tx3);margin:12px 0 0;line-height:1.5}.fnote.ck{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.fnote.ck input{margin-top:3px;flex:none;width:18px;height:18px;accent-color:var(--or)}.fnote a{color:var(--or2)}.drop.bad{border-color:#e5484d}@media(max-width:560px){.fbtn span{display:none}}
 .fotosi{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.fotosi .ck{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--tx2);cursor:pointer}.fotosi .t3{font-size:14px;margin:10px 0}.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.fpick{display:flex;flex-direction:column;gap:4px;padding:10px;border:1px dashed var(--line);border-radius:10px;font-size:13px;font-weight:600;cursor:pointer}.fpick.ok{border-style:solid;border-color:#4ade80}.fpick input{font-size:12px;max-width:100%}.fpick em{font-style:normal;font-size:12px;color:var(--tx3)}.fpick.ok em{color:#4ade80}
 .fotof{padding:0;margin:0 0 18px}.fotof summary{cursor:pointer;padding:14px 18px;font-weight:700;color:var(--or2)}.fotof form{display:grid;gap:10px;padding:0 18px 18px}.fotof .ck{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--tx2)}.fotof .fmsg{margin:0;font-size:14px;color:var(--tx2)}
@@ -1425,6 +1434,9 @@ PLR.forEach((p,i)=>p.rank=i+1);
 
 TMR.forEach((t,i)=>t.rank=i+1);
 
+/* ===== NATAL: some sozinho em 27/12 ===== */
+if(Date.now()<Date.parse("2026-12-27T00:00:00-03:00")){const hd=document.querySelector("header");if(hd){if(getComputedStyle(hd).position==="static")hd.style.position="relative";const l=document.createElement("div");l.className="xmas-lights";l.setAttribute("aria-hidden","true");l.innerHTML="<i></i>".repeat(40);hd.appendChild(l)}
+ const sn=document.createElement("div");sn.className="xmas-snow";sn.setAttribute("aria-hidden","true");for(let i=0;i<40;i++){const f=document.createElement("i"),z=2+Math.random()*4;f.style.cssText=`left:${Math.random()*100}vw;width:${z}px;height:${z}px;opacity:${.25+Math.random()*.45};animation-duration:${9+Math.random()*12}s;animation-delay:${-Math.random()*20}s;--dx:${(Math.random()*80-40)|0}px`;sn.appendChild(f)}document.body.appendChild(sn)}
 /* ===== MAPA ===== */
 let MAPA=null;
 const drawMapa=async()=>{const svg=$("brsvg");if(!svg)return;
