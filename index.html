@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-l5QpIfdVf3w/+vdvdfcqqbYERB2e3N6N6hPi29oHywQ=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-CJv92ZDXNAXmovXehF27PlJsnTHPakwITPEMjhGE4X8=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clutch Cup · Campeonato de CS2</title>
@@ -703,14 +703,14 @@ nav.menu a.pg{color:var(--tx2)}
 .mapside{padding:18px}.mapside h3{font-size:20px;margin:0 0 10px}.mapul{list-style:none;margin:0;padding:0 4px 0 0;display:grid;gap:8px;max-height:520px;overflow:auto}.mapul li{display:flex;align-items:center;gap:8px;font-weight:600}.mapul small{margin-left:auto;color:var(--tx3);font-weight:500}
 form.previa{opacity:.6;pointer-events:none;user-select:none}
 /* Natal: apagar quando acabar (junto com o bloco NATAL no JS) */
-.brand{position:relative}.xmas-hat{position:absolute;left:-7px;top:-13px;width:30px;transform:rotate(-18deg);cursor:pointer;z-index:2;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
-.xmas-sleigh{position:fixed;top:18vh;left:100vw;z-index:60;font-size:44px;white-space:nowrap;pointer-events:none;animation:sl 7s linear forwards;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
-.xmas-sleigh small{display:block;font:700 14px/1 Inter,sans-serif;color:#ffd36b;text-align:center;margin-top:4px}
+.brand{position:relative}.brand:focus:not(:focus-visible){outline:none}.xmas-hat{position:absolute;left:-3px;top:-15px;width:27px;transform:rotate(-8deg);cursor:pointer;z-index:2;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.xmas-sleigh{position:fixed;top:16vh;left:100vw;z-index:60;width:min(460px,80vw);pointer-events:none;animation:sl 8s linear forwards;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}.xmas-sleigh img{display:block;width:100%;height:auto}
+.xmas-sleigh small{display:block;font:700 15px/1 Inter,sans-serif;color:#ffd36b;text-align:center;margin-top:6px;text-shadow:0 2px 6px #000}
 @keyframes sl{0%{transform:translate(0,0)}25%{transform:translate(-32vw,-4vh)}50%{transform:translate(-64vw,3vh)}75%{transform:translate(-96vw,-3vh)}100%{transform:translate(calc(-100vw - 460px),0)}}
 .xmas-gift{background:none;border:0;font-size:20px;cursor:pointer;padding:0 4px;line-height:1}
 .xmas-pop{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:70;background:#141a2a;border:1px solid #ff5a1f;color:#f4efe8;border-radius:14px;padding:14px 18px;font-weight:600;box-shadow:0 14px 40px rgba(0,0,0,.5);max-width:92vw;text-align:center;animation:pop .4s var(--spring)}
 .xmas-pop b{color:#ffd36b}
-.xmas-burst{position:fixed;z-index:65;pointer-events:none;font-size:22px;animation:xb 1.4s ease-out forwards}@keyframes xb{to{transform:translate(var(--bx),var(--by)) rotate(var(--br));opacity:0}}
+.xmas-burst{position:fixed;z-index:65;pointer-events:none;width:22px;height:22px;animation:xb 1.4s ease-out forwards}@keyframes xb{to{transform:translate(var(--bx),var(--by)) rotate(var(--br));opacity:0}}
 @media(prefers-reduced-motion:reduce){.xmas-sleigh,.xmas-burst{display:none}}
 .xmas-lights{position:absolute;left:0;right:0;bottom:-14px;height:22px;pointer-events:none;display:flex;justify-content:space-around;overflow:hidden;z-index:1}
 .xmas-lights::before{content:"";position:absolute;left:0;right:0;top:2px;height:2px;background:#1d3b24}
@@ -1449,12 +1449,13 @@ if(true){/* NATAL: apagar este bloco e o CSS "Natal" quando acabar */const hd=do
  /* gorro no logo */
  const br=document.querySelector("header .brand");let hatN=0;
  if(br){const h=document.createElement("span");h.innerHTML='<svg class="xmas-hat" viewBox="0 0 40 34" aria-hidden="true"><path d="M4 26C8 12 18 2 32 6c-6 3-8 9-7 16z" fill="#e5484d"/><rect x="2" y="23" width="28" height="8" rx="4" fill="#fff"/><circle cx="33" cy="7" r="5" fill="#fff"/></svg>';br.appendChild(h.firstChild);
-  br.querySelector(".xmas-hat").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();if(++hatN>=3){hatN=0;treno()}})}
+  br.querySelector(".xmas-hat").addEventListener("mousedown",e=>e.preventDefault());br.querySelector(".xmas-hat").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();if(++hatN>=3){hatN=0;treno()}})}
  /* trenó puxado por gansos: digita "ganso" ou "natal", ou clica 3x no gorro */
- const treno=()=>{if(document.querySelector(".xmas-sleigh"))return;const t=document.createElement("div");t.className="xmas-sleigh";t.innerHTML='🦢🦢🦢🛷🎅<small>Ho ho ho! Quem para o Ganso?</small>';document.body.appendChild(t);setTimeout(()=>t.remove(),7200)};
+ const treno=()=>{if(document.querySelector(".xmas-sleigh"))return;const t=document.createElement("div");t.className="xmas-sleigh";t.innerHTML='<img src="treno.webp" alt="" width="1027" height="297"><small>Ho ho ho! Quem para o Ganso?</small>';document.body.appendChild(t);setTimeout(()=>t.remove(),7200)};
  let buf="";addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input,textarea,select"))return;buf=(buf+(e.key||"")).toLowerCase().slice(-5);if(buf==="ganso"||buf==="natal")treno()});
  /* clicar no troféu solta presentes */
- document.addEventListener("click",e=>{const tr=e.target.closest(".crown .trof");if(!tr)return;for(let i=0;i<14;i++){const g=document.createElement("span");g.className="xmas-burst";g.textContent=["🎁","❄️","⭐","🎄"][i%4];const a=Math.random()*Math.PI*2,d=90+Math.random()*120;g.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;--bx:${Math.cos(a)*d}px;--by:${Math.sin(a)*d}px;--br:${(Math.random()*360)|0}deg`;document.body.appendChild(g);setTimeout(()=>g.remove(),1500)}});
+ const XB=['<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2" fill="#e5484d"/><rect x="2" y="6" width="20" height="5" rx="1.5" fill="#ff5a1f"/><rect x="10.5" y="6" width="3" height="15" fill="#ffd36b"/><path d="M12 6c-2-4-6-4-6-1s4 1 6 1zm0 0c2-4 6-4 6-1s-4 1-6 1z" fill="#ffd36b"/></svg>','<svg viewBox="0 0 24 24" stroke="#dff1ff" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>','<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#ffd36b"/></svg>','<svg viewBox="0 0 24 24"><path d="M12 2l6 8h-3l5 6h-4l4 5H4l4-5H4l5-6H6z" fill="#2f9e57"/><rect x="10.5" y="20" width="3" height="3" fill="#7a4a22"/></svg>'];
+ document.addEventListener("click",e=>{const tr=e.target.closest(".crown .trof");if(!tr)return;for(let i=0;i<14;i++){const g=document.createElement("span");g.className="xmas-burst";g.innerHTML=XB[i%4];const a=Math.random()*Math.PI*2,d=90+Math.random()*120;g.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;--bx:${Math.cos(a)*d}px;--by:${Math.sin(a)*d}px;--br:${(Math.random()*360)|0}deg`;document.body.appendChild(g);setTimeout(()=>g.remove(),1500)}});
  /* presente escondido no rodapé */
  const ft=document.querySelector("footer .wrap span");if(ft){const b=document.createElement("button");b.className="xmas-gift";b.type="button";b.setAttribute("aria-label","Abrir presente");b.textContent="🎁";ft.appendChild(b);
   b.addEventListener("click",()=>{if(document.querySelector(".xmas-pop"))return;const p=document.createElement("div");p.className="xmas-pop";p.setAttribute("role","status");p.innerHTML='🎄 Achou o presente! Feliz Natal da Clutch. Usa o cupom <b>CLUTCHCUP</b> na DashSkins.';document.body.appendChild(p);setTimeout(()=>p.remove(),6000)})}
