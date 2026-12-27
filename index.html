@@ -66,7 +66,7 @@ header .wrap.hd{max-width:1440px}
 .brand{display:flex;align-items:center;gap:10px;white-space:nowrap;font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:21px}
 .brand img,.brand .logo{width:30px;height:30px;flex:none;object-fit:contain;transition:transform .6s var(--spring)}
 .brand:hover img,.brand:hover .logo{transform:rotate(-20deg) scale(1.1)}
-nav.menu{display:flex;gap:6px;margin-left:auto}@media(max-width:1340px){nav.menu a{font-size:14px;padding:8px 5px}}@media(max-width:1240px){nav.menu a{font-size:13px;padding:8px 4px}}.btn{white-space:nowrap}
+nav.menu{display:flex;gap:6px;margin-left:auto}@media(max-width:1440px){nav.menu{gap:2px}nav.menu a{font-size:14px;padding:8px 7px}}.btn{white-space:nowrap}
 nav.menu a{position:relative;padding:8px 9px;white-space:nowrap;border-radius:8px;font-weight:500;font-size:15px;color:var(--tx2);transition:color .2s}
 nav.menu a::after{content:"";position:absolute;left:9px;right:9px;bottom:-13px;height:2px;background:var(--or);border-radius:2px;transform:scaleX(0);transition:transform .35s var(--ease)}
 nav.menu a:hover{color:var(--tx)}
@@ -78,8 +78,8 @@ nav.menu a.on::after,nav.menu a:hover::after{transform:scaleX(1)}
 .burger[aria-expanded=true] span:nth-child(2){opacity:0}
 .burger[aria-expanded=true] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 .mnav{display:none}
-@media(max-width:940px){nav.menu,.hd>.btn{display:none}.burger{display:block}
- .mnav{display:grid;position:fixed;top:64px;left:0;right:0;z-index:39;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px 18px;gap:2px;transform:translateY(-10px);opacity:0;pointer-events:none;transition:opacity .25s,transform .35s var(--ease)}
+@media(max-width:1280px){nav.menu,.hd>.btn{display:none}.burger{display:block}
+ .mnav{display:grid;position:fixed;top:68px;left:0;right:0;z-index:39;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px 18px;gap:2px;transform:translateY(-10px);opacity:0;pointer-events:none;transition:opacity .25s,transform .35s var(--ease)}
  .mnav.open{opacity:1;transform:none;pointer-events:auto}
  .mnav a{padding:12px 10px;border-radius:8px;font-weight:600;opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .4s var(--ease),background .2s}
  .mnav.open a{opacity:1;transform:none}
