@@ -2,13 +2,13 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-/OM/CxYPVCioVRyZ7xFz7mNKQI4mlsYo/rC4RvZ/gHI=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-r8pn907qC0EwShrqYtwEOF8WQK2RaURZyxTpdY79kH4=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clutch Cup · Campeonato de CS2</title>
-<meta name="description" content="Clutch Cup: campeonato 5v5 de CS2 na FACEIT. Edição 2 encerrada com Ganso FC bicampeão e R$ 1.350 em prêmios pagos. Edição 3 em preparação.">
+<meta name="description" content="Clutch Cup: campeonato 5v5 de CS2 na FACEIT. Edição 3 nos dias 9 e 10 de janeiro: 32 times, fase suíça e playoffs, até R$ 2.000 pro campeão.">
 <meta property="og:title" content="Clutch Cup · Campeonato de CS2">
-<meta property="og:description" content="Edição 2: Ganso FC bicampeão e R$ 1.350 em prêmios pagos. Edição 3 em preparação.">
+<meta property="og:description" content="Edição 3 nos dias 9 e 10 de janeiro: 32 times e até R$ 2.000 pro campeão.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://clutchcup.com.br/">
 <meta property="og:image" content="https://clutchcup.com.br/og.png">
@@ -319,7 +319,7 @@ section.s{padding:clamp(60px,8vw,96px) 0;border-bottom:1px solid var(--line);pos
 @media(max-width:560px){.slots{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .slot{position:relative;aspect-ratio:1;border-radius:11px;border:1px solid var(--line);background:var(--bg2);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--tx3);transition:border-color .2s,background .2s,transform .3s var(--spring);opacity:0;transform:scale(.6)}
 .in .slot{opacity:1;transform:none;transition:opacity .4s calc(var(--i)*40ms),transform .5s var(--spring) calc(var(--i)*40ms),border-color .2s,background .2s}
-.slot.lot2{border-style:dashed}
+.slot.lot2{border-style:dashed}.slot.lot3{border-style:dotted}
 .slot:hover{border-color:var(--or);color:var(--tx);transform:translateY(-3px) scale(1.04)}
 .slot.on{border-color:rgba(255,90,31,.6);background:rgba(255,90,31,.08)}
 .slot.on img{width:64%;height:64%;object-fit:cover;border-radius:50%;background:#fff}
@@ -658,6 +658,7 @@ nav.menu a.pg{color:var(--tx2)}
 .art h2 span{color:var(--or2);margin-right:6px}
 .art p{margin:0 0 10px;color:var(--tx2)}
 .art p b{color:var(--tx)}
+.art .regl{margin:0 0 12px 20px;color:var(--tx2)}.art .regl li{margin:0 0 6px}.art .regl b{color:var(--tx)}
 .art .pq{display:block;margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--bg2);border-left:3px solid var(--gold);font-size:15px;color:var(--tx2)}
 .art .pq b{color:var(--gold)}
 .art table{margin-top:4px}
@@ -934,11 +935,11 @@ html,body{overflow-x:clip}
  <div class="wrap">
   <div class="arrows"><button type="button" id="prev" aria-label="Anterior">‹</button><button type="button" id="next" aria-label="Próximo">›</button></div>
   <div class="slides" id="slides">
-   <div class="slide on" data-name="Edição 2">
+   <div class="slide on" data-name="Edição 3">
     <div class="copy">
      <span class="kick"><i></i><span class="st">Inscrições abrem em breve</span></span>
-     <h1>Clutch Cup <span>2</span></h1>
-     <p>Sábado, 19 de dezembro, às 14h. 16 times, 5v5 na FACEIT, mata-mata em MD1 e final em MD3.</p>
+     <h1>Clutch Cup <span>3</span></h1>
+     <p>9 e 10 de janeiro. 32 times, fase suíça no sábado e playoffs no domingo, com até R$ 2.000 pro campeão.</p>
      <div class="cd num" id="cd" aria-label="Tempo até o início"></div>
      <div class="ctas"><a class="btn ring" href="#inscricao">Inscrever meu time</a><a class="btn dc" href="https://discord.gg/ZVdRaVFzAh" target="_blank" rel="noopener"><svg><use href="#dc"/></svg>Discord</a></div>
     </div>
@@ -946,7 +947,7 @@ html,body{overflow-x:clip}
      <div class="r r3"></div><div class="r"></div><div class="r r2"></div>
      <svg class="prog" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" stroke="rgba(255,255,255,.07)"/><circle id="ringp" cx="50" cy="50" r="46" stroke="#ff5a1f" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289" style="transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1) .4s"/></svg>
      <div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6l38 22v44L50 94 12 72V28z" fill="#0f1629" stroke="#ff5a1f" stroke-width="6" stroke-linejoin="round"/><g stroke="#ff7d47" stroke-width="6" stroke-linecap="round"><path d="M50 22v12M50 66v12M22 50h12M66 50h12"/></g><g fill="none" stroke="#eef1f7" stroke-width="5" stroke-linecap="round"><path d="M58 33a19 19 0 0 1 9 17"/><path d="M42 67a19 19 0 0 1-9-17"/></g><circle cx="50" cy="50" r="4.5" fill="#ff7d47"/></svg></div>
-     <span class="lab"><b class="num" id="ringn">0</b> de 16 vagas preenchidas</span>
+     <span class="lab"><b class="num" id="ringn">0</b> de 32 vagas preenchidas</span>
     </div></div>
    </div>
    <div class="slide" data-name="Prêmio">
@@ -999,23 +1000,23 @@ html,body{overflow-x:clip}
 <div class="ticker" aria-label="Resultados da edição 2"><div class="tr" id="ticker"></div></div>
 
 <section class="s" id="participar"><div class="wrap">
- <div class="sh" data-r><span class="k">Como participar</span><h2>Três passos pra jogar a edição 2</h2><p>A inscrição é feita aqui no site, pelo capitão do time.</p></div>
+ <div class="sh" data-r><span class="k">Como participar</span><h2>Três passos pra jogar a edição 3</h2><p>A inscrição é feita aqui no site, pelo capitão do time.</p></div>
  <div class="steps" data-r>
   <div class="step"><span class="n">1</span><h3>Monte a line</h3><p>5 titulares e até 2 reservas, todos com conta na FACEIT. Sem time? Use o canal procuro-time do Discord.</p></div>
-  <div class="step"><span class="n">2</span><h3>Inscreva no site</h3><p>O capitão preenche o nome do time, a line e os contatos na página de inscrição.</p></div>
+  <div class="step"><span class="n">2</span><h3>Inscreva no site</h3><p>O capitão preenche o time, a line, o link da página do time na FACEIT e os contatos.</p></div>
   <div class="step"><span class="n">3</span><h3>Pague em até 6 horas</h3><p>Pague e mande o comprovante num ticket no Discord. Com o pagamento confirmado, o time aparece aqui.</p></div>
  </div>
  <p data-r style="margin:22px 0 0"><a class="btn" href="#inscricao">Ir pra inscrição</a></p>
 </div></section>
 
 <section class="s" id="vagas"><div class="wrap">
- <div class="sh" data-r><span class="k">Vagas e prêmio</span><h2>Quanto mais times, maior o prêmio</h2><p>Todo o valor das inscrições vai pro prêmio e é dividido entre o 1º, o 2º e o 3º lugar. Os 10 primeiros times pagam o 1º lote e os 6 últimos, o 2º.</p></div>
+ <div class="sh" data-r><span class="k">Vagas e prêmio</span><h2>Quanto mais times, maior o prêmio</h2><p>77,22% do valor das inscrições vira prêmio, até R$ 2.900, dividido entre o 1º, o 2º e o 3º lugar. O resto cobre transmissão, servidor e artes. São 3 lotes: quem entra antes paga menos.</p></div>
  <div class="vp">
   <div class="card box" data-r="l" id="slotsbox">
-   <h3><span><span id="n" class="num">0</span> de 16 vagas preenchidas</span><small id="free">16 livres</small></h3>
+   <h3><span><span id="n" class="num">0</span> de 32 vagas preenchidas</span><small id="free">32 livres</small></h3>
    <div class="slots" id="slots"></div>
-   <div class="lg"><span><i style="background:rgba(255,90,31,.25);border-color:var(--or)"></i>Confirmado</span><span><i></i>1º lote</span><span><i style="border-style:dashed"></i>2º lote</span></div>
-   <div class="lotes"><div class="lote" id="lt1"><div><b>1º lote</b><span>10 primeiros times</span></div><div class="pv"><b class="num">R$ 15</b><span>por player · R$ 75 o time</span></div></div><div class="lote" id="lt2"><div><b>2º lote</b><span>últimos 6 times</span></div><div class="pv"><b class="num">R$ 20</b><span>por player · R$ 100 o time</span></div></div></div>
+   <div class="lg"><span><i style="background:rgba(255,90,31,.25);border-color:var(--or)"></i>Confirmado</span><span><i></i>1º lote</span><span><i style="border-style:dashed"></i>2º lote</span><span><i style="border-style:dotted"></i>3º lote</span></div>
+   <div class="lotes"><div class="lote" id="lt1"><div><b>1º lote</b><span>10 primeiros times</span></div><div class="pv"><b class="num">R$ 92,34</b><span>por time</span></div></div><div class="lote" id="lt2"><div><b>2º lote</b><span>próximos 12 times</span></div><div class="pv"><b class="num">R$ 119,47</b><span>por time</span></div></div><div class="lote" id="lt3"><div><b>3º lote</b><span>últimos 10 times</span></div><div class="pv"><b class="num">R$ 139,86</b><span>por time</span></div></div></div>
   </div>
   <div class="card box" data-r="r" id="prizebox">
    <h3><span>Prêmio agora</span><small id="pz-n">0 times</small></h3>
@@ -1029,12 +1030,12 @@ html,body{overflow-x:clip}
   </div>
  </div>
  <div class="card sim" data-r>
-  <div class="top"><h3>Simulador: e se entrarem <span id="sk" class="num" style="color:var(--or2)">16</span> times?</h3>
+  <div class="top"><h3>Simulador: e se entrarem <span id="sk" class="num" style="color:var(--or2)">32</span> times?</h3>
    <div class="out"><span class="g">1º<b class="num" id="s1">R$ 1.000</b></span><span>2º<b class="num" id="s2">R$ 250</b></span><span class="b">3º<b class="num" id="s3">R$ 100</b></span></div></div>
-  <input type="range" id="sim" min="4" max="16" step="1" value="16" aria-label="Número de times">
+  <input type="range" id="sim" min="4" max="32" step="1" value="32" aria-label="Número de times">
   <div class="ticks" id="ticks"></div>
-  <div class="flow"><div><span>Entram em inscrições</span><b class="num" id="s-in">R$ 1.350</b><small id="s-calc"></small></div><div><span>Vão pra premiação</span><b class="num" id="s-out">R$ 1.350</b><small>1º + 2º + 3º</small></div></div>
-  <p class="note" style="margin:12px 0 0">O campeonato só acontece com no mínimo 4 times. Com menos, a edição é cancelada e todo mundo recebe o valor de volta.</p>
+  <div class="flow"><div><span>Entram em inscrições</span><b class="num" id="s-in">R$ 1.350</b><small id="s-calc"></small></div><div><span>Vão pra premiação</span><b class="num" id="s-out">R$ 1.350</b><small>1º + 2º + 3º (77,22%, até R$ 2.900)</small></div></div>
+  <p class="note" style="margin:12px 0 0">Reservas (R$ 9,23 cada) não entram na conta do prêmio.</p>
  </div>
 </div></section>
 
@@ -1088,13 +1089,13 @@ html,body{overflow-x:clip}
 <section class="s" id="regras"><div class="wrap">
  <div class="sh" data-r><span class="k">Dúvidas</span><h2>Perguntas frequentes</h2><p>Resumo das regras. O texto completo fica na página do regulamento.</p></div>
  <div class="faq" data-r>
-  <details class="q"><summary>Como inscrevo meu time?</summary><p>Pelo site, na página de inscrição. O capitão preenche o nome do time, a line e os contatos. Depois tem 6 horas pra pagar e mandar o comprovante num ticket no Discord. A vaga é garantida quando o pagamento é confirmado.</p></details>
-  <details class="q"><summary>Quanto custa?</summary><p>R$ 15 por player no 1º lote, que vale pros 10 primeiros times (R$ 75 por time). Os 6 últimos times pagam o 2º lote: R$ 20 por player (R$ 100 por time).</p></details>
+  <details class="q"><summary>Como inscrevo meu time?</summary><p>Pelo site, na página de inscrição. O capitão preenche o time, a line, o link da página do time na FACEIT e os contatos. Depois tem 6 horas pra pagar e mandar o comprovante num ticket no Discord. A vaga é garantida quando o pagamento é confirmado.</p></details>
+  <details class="q"><summary>Quanto custa?</summary><p>O valor é por time: R$ 92,34 no 1º lote (10 primeiros times), R$ 119,47 no 2º lote (próximos 12) e R$ 139,86 no 3º lote (últimos 10). Cada reserva custa R$ 9,23, até 2 por time.</p></details>
   <details class="q"><summary>Tem reembolso?</summary><p>Não. Nem por desistência, W.O., punição ou problema técnico. A única exceção é se a organização cancelar a edição: aí todo mundo recebe de volta (Art. 2 do regulamento).</p></details>
-  <details class="q"><summary>Como funciona a premiação?</summary><p>Todo o valor das inscrições vira prêmio e é dividido entre os três primeiros. Com 16 times, são R$ 1.000, R$ 250 e R$ 100. Com menos times, os três prêmios diminuem na mesma proporção. O prêmio é pago por Pix ao capitão em até 72 horas depois da final.</p></details>
-  <details class="q"><summary>Qual é o formato?</summary><p>Mata-mata em MD1, tudo no mesmo dia, com chave definida em sorteio público no Discord. A final é em MD3. Os perdedores da semifinal disputam o 3º lugar em MD1, antes da final.</p></details>
+  <details class="q"><summary>Como funciona a premiação?</summary><p>77,22% do valor das inscrições vira prêmio, até R$ 2.900. Com 32 times, são R$ 2.000, R$ 600 e R$ 300. Com menos times, os três prêmios diminuem na mesma proporção, e o valor atualizado fica aqui no site. O prêmio é pago por Pix ao capitão em até 48 horas depois da final.</p></details>
+  <details class="q"><summary>Qual é o formato?</summary><p>Sábado tem fase suíça: 5 rodadas em MD1, das 13h às 17h, e todo time joga as 5. Do 1º ao 14º vão direto pros playoffs; do 15º ao 30º jogam a repescagem no domingo de manhã, valendo 2 vagas. Domingo à tarde tem os playoffs com 16 times: oitavas e quartas em MD1, semis, 3º lugar e final em MD3.</p></details>
   <details class="q"><summary>Pode ter reserva? Tem nível mínimo?</summary><p>Cada time tem 5 titulares e pode ter até 2 reservas. Não tem nível mínimo nem máximo na FACEIT, mas cada jogador só pode estar em um time por edição.</p></details>
-  <details class="q"><summary>Onde acontecem as partidas? Tem transmissão?</summary><p>As partidas e o check-in são na FACEIT. A transmissão oficial é na Twitch do billfumaca, sempre com delay.</p></details>
+  <details class="q"><summary>Onde acontecem as partidas? Tem transmissão?</summary><p>As partidas e o check-in são na FACEIT, com check-in a partir de 1 hora antes. A transmissão oficial é na Twitch do billfumaca, com 2 minutos de delay.</p></details>
  </div>
  <p data-r style="margin:18px 0 0"><a class="btn sec" href="#regulamento">Ler o regulamento completo</a></p>
 </div></section>
@@ -1142,7 +1143,7 @@ html,body{overflow-x:clip}
 <!-- ================= INSCRIÇÃO ================= -->
 <main class="page" id="pg-inscricao" hidden><div class="wrap">
  <a class="back" href="#inicio">‹ Voltar pro início</a>
- <div class="sh"><span class="k">Clutch Cup 3 · data a definir</span><h2>Inscrição do time</h2><p>Essa é uma prévia de como vai ser a inscrição. Só o capitão preenche, e depois de enviar o time paga e manda o comprovante num ticket no Discord. Data, vagas e valores saem em breve no #avisos.</p></div>
+ <div class="sh"><span class="k">Clutch Cup 3 · 9 e 10 de janeiro</span><h2>Inscrição do time</h2><p>Só o capitão preenche. Depois de enviar, o capitão paga o Pix em até 6 horas e manda o comprovante num ticket no Discord.</p></div>
  <div id="ins-closed"></div>
  <div class="ins" id="ins-wrap">
   <form class="card form" id="fins" name="inscricao" autocomplete="off" novalidate>
@@ -1153,6 +1154,7 @@ html,body{overflow-x:clip}
      <div class="fld"><label for="f-time">Nome do time</label><input type="text" id="f-time" name="time" maxlength="40" required autocomplete="off" placeholder="Ex.: Ganso FC"><span class="err"></span></div>
      <div class="fld"><label for="f-tag">Tag <small>(2 a 5 letras)</small></label><input type="text" id="f-tag" name="tag" maxlength="5" required autocomplete="off" placeholder="Ex.: GNS" style="text-transform:uppercase"><span class="err"></span></div>
     </div>
+    <div class="fld" style="margin-top:12px"><label for="f-fcteam">Link da página do time na FACEIT</label><input type="text" id="f-fcteam" name="faceit_time" required autocomplete="off" placeholder="https://www.faceit.com/pt/teams/..." inputmode="url"><span class="err"></span><small class="t3" style="display:block;margin-top:6px;font-size:13px">É por ela que o time recebe o convite pro torneio. Crie em faceit.com › Times › Criar time e coloque os 5 titulares e os reservas.</small></div>
     <div class="fld" style="margin-top:12px"><label>Logo do time <small>(obrigatória · PNG ou JPG até 5 MB)</small></label>
      <label class="drop" id="drop"><input type="file" name="logo" id="f-logo" accept="image/png,image/jpeg,image/webp"><span class="pv" id="lpv">+</span><span><b id="lname">Enviar a logo</b><span>Clique ou arraste a imagem aqui</span></span></label><span class="err" id="logo-err"></span></div>
    </div>
@@ -1182,14 +1184,14 @@ html,body{overflow-x:clip}
    </div>
    <div class="fs"><h3><i>4</i>Confirmação</h3><p>Leia antes de enviar.</p>
     <label class="check"><input type="checkbox" name="aceite_regulamento" value="sim" required><span>Li e aceito o <a href="#regulamento" target="_blank">regulamento</a> da Clutch Cup.</span></label>
-    <label class="check"><input type="checkbox" name="aceite_reembolso" value="sim" required><span>Entendo que a vaga só é garantida com o pagamento confirmado em até 6 horas e que <b>não existe reembolso</b>, a não ser que a organização cancele a edição.</span></label>
+    <label class="check"><input type="checkbox" name="aceite_reembolso" value="sim" required><span>Entendo que o Pix é feito pelo capitão em até 6 horas, que a vaga só é garantida com o pagamento confirmado e que <b>não existe reembolso</b>, a não ser que a organização cancele a edição.</span></label>
     <span class="err" id="ok-err" style="display:block;margin-top:8px"></span>
    </div>
    <input type="hidden" name="lote" id="f-lote"><input type="hidden" name="valor" id="f-valor">
    <div class="fend"><span class="t3" id="f-status">Confira os nicks antes de enviar.</span><button class="btn" type="submit" id="fsend">Enviar inscrição</button></div>
   </form>
   <aside class="aside">
-   <div class="card sum"><h3>Resumo</h3><dl><dt>Edição</dt><dd>Clutch Cup 3</dd><dt>Data</dt><dd>A definir</dd><dt>Vagas livres</dt><dd class="num" id="a-free">16</dd><dt>Lote atual</dt><dd id="a-lote">1º lote</dd><dt>Por player</dt><dd class="num" id="a-pp">R$ 15</dd></dl><div class="tot"><span class="t3">Valor do time</span><b class="num" id="a-tot">R$ 75</b></div></div>
+   <div class="card sum"><h3>Resumo</h3><dl><dt>Edição</dt><dd>Clutch Cup 3</dd><dt>Data</dt><dd>9 e 10/01</dd><dt>Vagas livres</dt><dd class="num" id="a-free">32</dd><dt>Lote atual</dt><dd id="a-lote">1º lote</dd><dt>Valor do time</dt><dd class="num" id="a-pp">R$ 92,34</dd><dt>Reservas</dt><dd class="num" id="a-res">R$ 0,00</dd></dl><div class="tot"><span class="t3">Total a pagar</span><b class="num" id="a-tot">R$ 92,34</b></div></div>
    <div class="card sum"><h3>Depois de enviar</h3><div class="pay" style="gap:8px"><div class="stp" style="padding:12px"><i>1</i><span>Pague em até <b style="display:inline">6 horas</b>.</span></div><div class="stp" style="padding:12px"><i>2</i><span>Abra um ticket no Discord e mande o comprovante.</span></div><div class="stp" style="padding:12px"><i>3</i><span>Confirmado o pagamento, o time aparece nas vagas do site.</span></div></div></div>
   </aside>
  </div>
@@ -1199,8 +1201,8 @@ html,body{overflow-x:clip}
 <!-- ================= REGULAMENTO ================= -->
 <main class="page" id="pg-regulamento" hidden><div class="wrap">
  <a class="back" href="#inicio">‹ Voltar pro início</a>
- <div class="sh"><span class="k">Constituição da Clutch Cup · Versão 1</span><h2>Regulamento</h2><p>Estas regras valem pra todo mundo que joga, assiste ou participa da comunidade da Clutch Cup. Cada regra vem com o porquê dela existir.</p></div>
- <div class="reg"><nav id="regnav"><a href="#art-1">Art. 1 · Inscrição</a><a href="#art-2">Art. 2 · Pagamento e reembolso</a><a href="#art-3">Art. 3 · Check-in e horários</a><a href="#art-4">Art. 4 · Formato</a><a href="#art-5">Art. 5 · Pausas</a><a href="#art-6">Art. 6 · Fair play</a><a href="#art-7">Art. 7 · Conduta</a><a href="#art-8">Art. 8 · Punições</a><a href="#art-9">Art. 9 · Transmissão e imagem</a><a href="#art-10">Art. 10 · Prêmio</a><a href="#art-11">Art. 11 · Casos omissos</a></nav><div id="regbody"><section class="card art" id="art-1"><h2><span>Art. 1</span>Inscrição</h2><p><b>1.1</b> Só entra <b>time fechado</b>: 5 titulares e até 2 reservas.</p><p><b>1.2</b> A inscrição é feita pelo <b>capitão, no site</b>. Todos os jogadores precisam ter conta na FACEIT vinculada ao cadastro.</p><p><b>1.3</b> Cada jogador só pode estar em <b>um time por edição</b>.</p><p><b>1.4</b> A line fecha no prazo divulgado na página da edição. Depois disso, só entra quem já estiver inscrito como reserva, e com aprovação da staff.</p><span class="pq"><b>Por quê:</b> inscrição solo gerava times montados na última hora, jogadores que não se conheciam e muito W.O. Time fechado é time que treinou junto e aparece no dia.</span></section><section class="card art" id="art-2"><h2><span>Art. 2</span>Pagamento e reembolso</h2><p><b>2.1</b> A vaga só é garantida depois que a organização <b>confirma o pagamento</b>.</p><p><b>2.2</b> <b>Não existe reembolso.</b> Nem por desistência, W.O., punição, queda de internet, problema no PC ou falta de jogador.</p><p><b>2.3</b> A única exceção: se a <b>organização cancelar a edição</b>, todo mundo recebe o valor de volta.</p><p><b>2.4</b> Ao se inscrever, o capitão confirma que leu e aceitou este artigo.</p><span class="pq"><b>Por quê:</b> o prêmio sai das inscrições. Quando um time desiste depois de pago, a vaga já foi tirada de outro time e o prêmio já foi anunciado. Devolver dinheiro nesse ponto prejudica quem jogou.</span></section><section class="card art" id="art-3"><h2><span>Art. 3</span>Check-in e horários</h2><p><b>3.1</b> O check-in é feito <b>na FACEIT</b>, dentro do prazo que o torneio mostra.</p><p><b>3.2</b> Time sem check-in perde a vaga, sem reembolso (Art. 2.2).</p><p><b>3.3</b> Na hora da partida, os <b>5 titulares precisam estar conectados</b> no servidor da FACEIT. Se não estiverem dentro do tempo da FACEIT, ela aplica <b>W.O. automático</b>, e a staff não reverte.</p><span class="pq"><b>Por quê:</b> o camp inteiro acontece em um dia. Um time atrasado atrasa a chave toda, a transmissão e os outros 15 times.</span></section><section class="card art" id="art-4"><h2><span>Art. 4</span>Formato</h2><p><b>4.1</b> Mata-mata em <b>MD1</b>, tudo em <b>um dia</b>. A <b>final é MD3</b>.</p><p><b>4.2</b> O veto de mapas é feito <b>na própria FACEIT</b>.</p><p><b>4.3</b> A chave é definida por <b>sorteio</b>, sem cabeça de chave e sem prioridade pra ninguém.</p><p><b>4.4</b> O sorteio é <b>público</b>: feito pelo bot no Discord, com data e hora avisadas antes.</p><p><b>4.5</b> Com número ímpar de times, quem avança direto na 1ª rodada também é definido no sorteio.</p><p><b>4.6</b> Os dois times que perderem na semifinal jogam a <b>disputa de 3º lugar</b>, em <b>MD1</b>, <b>antes da final</b>.</p><p><b>4.7</b> A edição só acontece com <b>no mínimo 4 times</b> confirmados. Com menos que isso, a organização cancela e devolve o valor de todo mundo (Art. 2.3).</p><span class="pq"><b>Por quê:</b> sorteio é o jeito mais justo. Todo time tem a mesma chance, e todo mundo vê acontecendo. Formato curto cabe num dia, e a final em MD3 garante que o campeão ganhou de verdade. A disputa de 3º lugar dá mais um jogo pra quem chegou longe.</span></section><section class="card art" id="art-5"><h2><span>Art. 5</span>Pausas</h2><p><b>5.1</b> Pausa tática é <b>direito do time</b>: cada time tem os <b>timeouts táticos da FACEIT</b> (3 por partida) pra descansar, conversar e ajustar a estratégia. Ninguém é punido por usar.</p><p><b>5.2</b> <b>Pausa técnica</b> é pra problema real (queda, crash, travamento), avisando no chat do jogo <b>antes</b> de pausar. Limite: o tempo de pausa técnica da FACEIT.</p><p><b>5.3</b> Usar a pausa técnica como tática (sem problema nenhum, só pra ganhar tempo) ou estourar o limite gera <b>advertência</b>. Na reincidência, <b>strike</b>.</p><span class="pq"><b>Por quê:</b> pausa tática faz parte do CS: é hora de respirar e pensar. O que a regra protege é a pausa técnica, que existe pra quem caiu de verdade e não pode virar timeout extra.</span></section><section class="card art" id="art-6"><h2><span>Art. 6</span>Fair play</h2><p><b>6.1</b> <b>Cheat</b>, macro ou qualquer programa que dê vantagem: <b>banimento permanente</b> do jogador e <b>eliminação do time</b>.</p><p><b>6.2</b> <b>Ghosting</b> (assistir a live ou a CSTV da própria partida, ou receber informação de alguém de fora): <b>eliminação do time</b> e <b>strike</b> pra quem participou.</p><p><b>6.3</b> Jogar com a conta de outra pessoa, ou deixar outra pessoa jogar com a sua: <b>eliminação do time</b>.</p><p><b>6.4</b> Combinar resultado: <b>banimento</b> de todos os envolvidos.</p><span class="pq"><b>Por quê:</b> o camp vale prêmio em dinheiro. Sem jogo limpo, não existe campeonato.</span></section><section class="card art" id="art-7"><h2><span>Art. 7</span>Conduta</h2><p><b>7.1</b> Racismo, homofobia, ameaça ou assédio, no jogo, no Discord, nas lives ou nas redes: <b>banimento</b> imediato.</p><p><b>7.2</b> Ofensa ou flame contra adversário, staff ou streamer: <b>advertência</b>. Na reincidência, <b>strike</b>.</p><p><b>7.3</b> Divulgação, spam ou link sem permissão no Discord: <b>advertência</b>.</p><span class="pq"><b>Por quê:</b> a Clutch é uma comunidade. Ninguém volta pro camp onde foi xingado.</span></section><section class="card art" id="art-8"><h2><span>Art. 8</span>Punições</h2><p>São quatro níveis, do mais leve ao mais grave. Cada um tem um efeito diferente e um prazo pra sumir do histórico.</p><div style="overflow-x:auto"><table><thead><tr><th>Punição</th><th>O que acontece</th><th>Some depois de</th></tr></thead><tbody><tr><td><b>Advertência</b></td><td>É só um aviso: não tira ninguém do camp. <b>2 advertências ao mesmo tempo viram 1 strike.</b></td><td>30 dias</td></tr><tr><td><b>Strike</b></td><td>Fica no histórico do jogador. Ainda pode jogar normalmente.</td><td>90 dias</td></tr><tr><td><b>3 strikes ao mesmo tempo</b></td><td><b>Suspensão da próxima edição.</b></td><td>1 edição</td></tr><tr><td><b>Banimento</b></td><td>Fora de todas as edições e da comunidade. Só pra casos graves (Art. 6 e 7.1).</td><td>Permanente</td></tr></tbody></table></div><p><b>8.1</b> Só o próprio jogador e a staff veem as punições dele. Pra consultar, use <code>/minhas_punicoes</code> no Discord.</p><p><b>8.2</b> <b>Recurso:</b> abre um ticket em até <b>24 horas</b> depois da punição. A decisão da organização depois do recurso é final.</p><p><b>8.3</b> A punição vale pro <b>jogador</b>, não pro time, exceto quando o artigo diz eliminação do time.</p><span class="pq"><b>Por quê:</b> quem errou uma vez leva só um aviso, e o aviso passa rápido. Quem repete vai acumulando até ficar uma edição de fora. Os prazos são curtos de propósito: a ideia é corrigir comportamento, não marcar ninguém pra sempre. E todo mundo tem direito de se defender.</span></section><section class="card art" id="art-9"><h2><span>Art. 9</span>Transmissão e imagem</h2><p><b>9.1</b> Ao se inscrever, o jogador autoriza o uso do <b>nick, das jogadas e das estatísticas</b> nas lives, no site e nas redes da Clutch Cup.</p><p><b>9.2</b> A transmissão oficial sempre tem <b>delay</b>.</p><span class="pq"><b>Por quê:</b> o camp é transmitido e vira conteúdo. Quem joga aparece, e isso faz parte da experiência.</span></section><section class="card art" id="art-10"><h2><span>Art. 10</span>Prêmio</h2><p><b>10.1</b> Os valores de cada colocação ficam na <b>página da edição</b> no site.</p><p><b>10.2</b> O prêmio é pago via <b>Pix ao capitão</b> do time, em até <b>72 horas</b> depois da final. A divisão entre os jogadores é responsabilidade do time.</p><p><b>10.3</b> O pagamento é divulgado nas redes da Clutch Cup.</p><span class="pq"><b>Por quê:</b> um único responsável por time evita confusão de chave Pix e de divisão.</span></section><section class="card art" id="art-11"><h2><span>Art. 11</span>Casos omissos</h2><p>O que não estiver aqui é decidido pela <b>organização</b>, sempre pensando no jogo limpo e na comunidade.</p></section></div></div>
+ <div class="sh"><span class="k">Constituição da Clutch Cup · Versão 2</span><h2>Regulamento</h2><p>Estas regras valem pra todo mundo que joga, assiste ou participa da comunidade da Clutch Cup. Cada regra vem com o porquê dela existir.</p></div>
+ <div class="reg"><nav id="regnav"><a href="#art-1">Art. 1 · Inscrição</a><a href="#art-2">Art. 2 · Pagamento e reembolso</a><a href="#art-3">Art. 3 · Check-in e horários</a><a href="#art-4">Art. 4 · Formato</a><a href="#art-5">Art. 5 · Durante a partida</a><a href="#art-6">Art. 6 · Fair play</a><a href="#art-7">Art. 7 · Conduta</a><a href="#art-8">Art. 8 · Punições</a><a href="#art-9">Art. 9 · Transmissão e imagem</a><a href="#art-10">Art. 10 · Prêmio</a><a href="#art-11">Art. 11 · Casos omissos</a></nav><div id="regbody"><section class="card art" id="art-1"><h2><span>Art. 1</span>Inscrição</h2><p><b>1.1</b> Só entra <b>time fechado</b>: 5 titulares e até 2 reservas.</p><p><b>1.2</b> A inscrição é feita pelo <b>capitão, no site</b>, com o <b>link da página do time na FACEIT</b>. Todos os jogadores precisam ter conta na FACEIT e estar na página do time.</p><p><b>1.3</b> Cada jogador só pode estar em <b>um time por edição</b>. Se um jogador aparecer em dois times, o time que se inscreveu depois troca o jogador.</p><p><b>1.4</b> Não existe limite de nível na FACEIT.</p><p><b>1.5</b> Dá pra <b>trocar jogador até 08/01</b>. Depois disso, a line está fechada.</p><p><b>1.6</b> Não podem existir dois times com o <b>mesmo nome</b>. Nome parecido pode. Se o nome ou a tag for <b>ofensivo de verdade</b> (preconceito, apologia a crime), a inscrição só é confirmada depois da troca. Zoeira leve passa.</p><p><b>1.7</b> Ninguém tem prioridade nem desconto. A vaga é de quem pagar primeiro.</p><span class="pq"><b>Por quê:</b> time fechado é time que treinou junto e aparece no dia. O link da FACEIT é o que permite convidar o time pro torneio. E a mesma regra pra todo mundo deixa a disputa por vaga justa.</span></section><section class="card art" id="art-2"><h2><span>Art. 2</span>Pagamento e reembolso</h2><p><b>2.1</b> O valor é <b>por time</b> e depende do lote:</p><div style="overflow-x:auto"><table><thead><tr><th>Lote</th><th>Vagas</th><th>Valor por time</th></tr></thead><tbody><tr><td>1º lote</td><td>10 primeiros times</td><td>R$ 92,34</td></tr><tr><td>2º lote</td><td>próximos 12 times</td><td>R$ 119,47</td></tr><tr><td>3º lote</td><td>últimos 10 times</td><td>R$ 139,86</td></tr></tbody></table></div><p>O lote muda só quando as vagas dele acabam.</p><p><b>2.2</b> Cada <b>reserva</b> custa <b>R$ 9,23</b>, até 2 por time.</p><p><b>2.3</b> O Pix é feito <b>pelo capitão</b>, em até <b>6 horas</b> depois de enviar a inscrição, com o comprovante no ticket. Se passar das 6 horas e ainda tiver vaga, o pagamento é aceito normalmente.</p><p><b>2.4</b> Se o Pix vier <b>com valor menor</b>, o time completa a diferença pra confirmar a vaga. Se vier <b>com valor maior</b>, a organização pergunta se o time quer a diferença de volta ou deixar como doação.</p><p><b>2.5</b> A vaga só é garantida depois que a organização <b>confirma o pagamento</b>.</p><p><b>2.6</b> As inscrições fecham em <b>07/01, às 23h59</b>, ou antes se as 32 vagas acabarem. <b>Não existe lista de espera.</b></p><p><b>2.7</b> <b>Não existe reembolso.</b> Nem por desistência, W.O., punição, queda de internet, problema no PC ou falta de jogador.</p><p><b>2.8</b> A única exceção: se a <b>organização cancelar a edição</b>, todo mundo recebe o valor de volta.</p><p><b>2.9</b> Ao se inscrever, o capitão confirma que leu e aceitou este artigo.</p><span class="pq"><b>Por quê:</b> o prêmio sai das inscrições. Quando um time desiste depois de pago, a vaga já foi tirada de outro time e o prêmio já foi anunciado. Devolver dinheiro nesse ponto prejudica quem jogou.</span></section><section class="card art" id="art-3"><h2><span>Art. 3</span>Check-in e horários</h2><p><b>3.1</b> O check-in é feito <b>na FACEIT</b>, a partir de <b>1 hora antes</b> da partida.</p><p><b>3.2</b> Time sem check-in leva <b>W.O.</b>, sem reembolso (Art. 2.7).</p><p><b>3.3</b> <b>Não existe tolerância de atraso.</b> Na hora da partida, os <b>5 jogadores precisam estar conectados</b> no servidor da FACEIT. Se não estiverem dentro do tempo da FACEIT, ela aplica <b>W.O. automático</b>, e a staff não reverte.</p><p><b>3.4</b> Time com 4 jogadores, sem reserva pra completar, leva <b>W.O.</b></p><p><b>3.5</b> Os horários de cada rodada são <b>o mais cedo que ela pode começar</b>. Se uma partida atrasar, a rodada seguinte começa quando todas as partidas da anterior acabarem.</p><span class="pq"><b>Por quê:</b> são 32 times em um fim de semana. Um time atrasado atrasa a rodada inteira, a transmissão e os outros 31 times.</span></section><section class="card art" id="art-4"><h2><span>Art. 4</span>Formato</h2><p><b>4.1</b> A edição tem <b>três fases</b>, cada uma num torneio da FACEIT. Todas as partidas usam o <b>pool oficial de mapas</b> e o <b>veto automático da FACEIT</b>, inclusive nas MD3 e na final. Ninguém tem vantagem no veto.</p><p><b>4.2 · Fase suíça (sábado, 09/01)</b></p><ul class="regl"><li><b>5 rodadas em MD1</b>, às 13h, 14h, 15h, 16h e 17h (Art. 3.5).</li><li>Todo time joga as 5 rodadas. A cada rodada, o adversário é um time com a mesma campanha.</li><li>Os confrontos da 1ª rodada são <b>sorteados ao vivo</b> na transmissão.</li><li>No fim, a classificação vai de 1º a 32º. Empate em vitórias é decidido pelo <b>Buchholz</b> (a soma das vitórias dos adversários que o time enfrentou).</li><li><b>1º ao 14º:</b> vão direto pros playoffs.</li><li><b>15º ao 30º:</b> vão pra repescagem.</li><li><b>31º e 32º:</b> estão fora.</li></ul><p><b>4.3 · Repescagem (domingo, 10/01, de manhã)</b></p><ul class="regl"><li>16 times em <b>mata-mata MD1</b>, às 9h, 10h e 11h.</li><li>15º e 16º do Suíço entram como <b>cabeças de chave</b>, um em cada metade da chave.</li><li>O vencedor de cada metade ganha <b>uma vaga nos playoffs</b>. São 2 vagas no total.</li></ul><p><b>4.4 · Playoffs (domingo, 10/01, à tarde)</b></p><ul class="regl"><li>16 times em mata-mata: <b>oitavas às 12h (MD1)</b>, <b>quartas às 13h (MD1)</b>, <b>semifinais às 14h (MD3)</b>.</li><li><b>Disputa de 3º lugar às 16h30, em MD3</b>, antes da final.</li><li><b>Grande final às 19h, em MD3.</b></li></ul><p><b>4.5</b> Se entrarem menos de 32 times, o Suíço acontece com quem estiver inscrito, e a organização divulga os cortes da classificação antes do sábado.</p><p><b>4.6</b> Time <b>já sem chance</b> de classificação que der W.O. no Suíço <b>perde pontos no ranking geral</b>.</p><span class="pq"><b>Por quê:</b> no mata-mata direto, metade dos times ia embora depois de um jogo só. No Suíço, todo time joga pelo menos 5 partidas e pega adversários do mesmo nível. A repescagem dá mais uma chance pra quem ficou perto da vaga, e as MD3 no fim garantem que o campeão ganhou de verdade.</span></section><section class="card art" id="art-5"><h2><span>Art. 5</span>Durante a partida</h2><p><b>5.1</b> Pausas táticas e técnicas seguem <b>só o que a FACEIT permite</b>. A staff não pausa nem mexe em partida em andamento.</p><p><b>5.2</b> Se um jogador cair e não voltar, o <b>reserva entra</b> no lugar dele, assim que a FACEIT permitir a troca.</p><p><b>5.3</b> Se o <b>servidor da FACEIT cair</b> e a partida for perdida, ela é rejogada <b>a partir do placar em que parou</b>.</p><p><b>5.4</b> Usar a pausa técnica sem problema nenhum, só pra ganhar tempo, gera <b>advertência</b>.</p><span class="pq"><b>Por quê:</b> a FACEIT controla a partida do começo ao fim, igual pra todo mundo. Assim ninguém depende de decisão da staff no meio do jogo.</span></section><section class="card art" id="art-6"><h2><span>Art. 6</span>Fair play</h2><p><b>6.1</b> Só vale como cheat o que o <b>anticheat da FACEIT</b> detectar e banir. Jogador banido por cheat: <b>o time é desclassificado</b> e <b>banido da Clutch Cup</b>.</p><p><b>6.2</b> <b>Ghosting</b> (receber informação em tempo real de alguém de fora, como pela CSTV sem delay): <b>eliminação do time</b> e <b>strike</b> pra quem participou. Assistir a live oficial pode, porque ela tem <b>2 minutos de delay</b>.</p><p><b>6.3</b> Smurf ou conta emprestada (jogar com a conta de outra pessoa, ou deixar outra pessoa jogar com a sua): se for <b>comprovado</b>, o time é <b>desclassificado</b>.</p><p><b>6.4</b> Combinar resultado: <b>banimento</b> de todos os envolvidos.</p><p><b>6.5</b> Qualquer pessoa pode estar na call do time durante a partida.</p><span class="pq"><b>Por quê:</b> o camp vale prêmio em dinheiro. Sem jogo limpo, não existe campeonato.</span></section><section class="card art" id="art-7"><h2><span>Art. 7</span>Conduta</h2><p><b>7.1</b> Racismo, homofobia ou qualquer xingamento preconceituoso, no jogo, no Discord, nas lives ou nas redes: <b>advertência</b>. Se repetir, <b>banimento</b>.</p><p><b>7.2</b> Ameaça ou assédio: <b>banimento</b> imediato.</p><p><b>7.3</b> Ofensa contra a organização, a staff ou o narrador: <b>advertência</b>. Se repetir, <b>banimento</b>.</p><p><b>7.4</b> Trash talk normal ("ez", zoeira) é liberado.</p><p><b>7.5</b> Divulgação, spam ou link sem permissão no Discord: <b>advertência</b>.</p><span class="pq"><b>Por quê:</b> a Clutch é uma comunidade. Zoeira faz parte do CS, mas ninguém volta pro camp onde foi atacado.</span></section><section class="card art" id="art-8"><h2><span>Art. 8</span>Punições</h2><p>São quatro níveis, do mais leve ao mais grave. Cada um tem um efeito diferente e um prazo pra sumir do histórico.</p><div style="overflow-x:auto"><table><thead><tr><th>Punição</th><th>O que acontece</th><th>Some depois de</th></tr></thead><tbody><tr><td><b>Advertência</b></td><td>É só um aviso: não tira ninguém do camp. <b>2 advertências ao mesmo tempo viram 1 strike.</b></td><td>30 dias</td></tr><tr><td><b>Strike</b></td><td>Fica no histórico do jogador. Ainda pode jogar normalmente.</td><td>90 dias</td></tr><tr><td><b>3 strikes ao mesmo tempo</b></td><td><b>Suspensão da próxima edição.</b></td><td>1 edição</td></tr><tr><td><b>Banimento</b></td><td>Fora de todas as edições e da comunidade.</td><td>Permanente</td></tr></tbody></table></div><p><b>8.1</b> Só o próprio jogador e a staff veem as punições dele. Pra consultar, use /minhas_punicoes no Discord.</p><p><b>8.2</b> <b>Recurso:</b> abre um ticket em até <b>24 horas</b> depois da punição. Quem decide é a organização, com <b>dois admins</b>. A decisão depois do recurso é final.</p><p><b>8.3</b> A punição vale pro <b>jogador</b>, não pro time, exceto quando o artigo diz eliminação ou desclassificação do time.</p><span class="pq"><b>Por quê:</b> quem errou uma vez leva só um aviso, e o aviso passa rápido. Quem repete vai acumulando até ficar uma edição de fora. E todo mundo tem direito de se defender.</span></section><section class="card art" id="art-9"><h2><span>Art. 9</span>Transmissão e imagem</h2><p><b>9.1</b> Ao se inscrever, o jogador autoriza o uso do <b>nick, das jogadas e das estatísticas</b> nas lives, no site e nas redes da Clutch Cup.</p><p><b>9.2</b> A transmissão oficial sempre tem <b>2 minutos de delay</b>.</p><p><b>9.3</b> Se a live cair, as partidas <b>continuam normalmente</b>.</p><span class="pq"><b>Por quê:</b> o camp é transmitido e vira conteúdo. Quem joga aparece, e isso faz parte da experiência.</span></section><section class="card art" id="art-10"><h2><span>Art. 10</span>Prêmio</h2><p><b>10.1</b> O prêmio cresce a cada time confirmado: <b>77,22% do valor das inscrições dos times</b> vira prêmio, até o limite de <b>R$ 2.900</b>. O restante cobre transmissão, servidor e artes. O valor das reservas não entra na conta.</p><p><b>10.2</b> O prêmio é dividido sempre na mesma proporção. Com 32 times, fica assim:</p><div style="overflow-x:auto"><table><thead><tr><th>Colocação</th><th>Com 32 times</th></tr></thead><tbody><tr><td>Campeão</td><td>R$ 2.000</td></tr><tr><td>Vice</td><td>R$ 600</td></tr><tr><td>3º lugar</td><td>R$ 300</td></tr></tbody></table></div><p>Com menos times, os três valores diminuem na mesma proporção. O valor atualizado fica no site.</p><p><b>10.3</b> O prêmio é pago via <b>Pix ao capitão</b> do time, em até <b>48 horas</b> depois da final. A divisão entre os jogadores é responsabilidade do time.</p><p><b>10.4</b> O pagamento é divulgado nas redes da Clutch Cup.</p><span class="pq"><b>Por quê:</b> quanto mais time entra, maior o prêmio, e todo mundo vê a conta. Um único responsável por time evita confusão de chave Pix e de divisão.</span></section><section class="card art" id="art-11"><h2><span>Art. 11</span>Casos omissos</h2><p>O que não estiver aqui é decidido pela <b>organização</b>, sempre pensando no jogo limpo e na comunidade.</p></section></div></div>
 </div></main>
 
 <!-- ================= HALL DA FAMA ================= -->
@@ -1301,11 +1303,14 @@ const sbH=()=>({apikey:SBK,Authorization:"Bearer "+SBK});
 const logoURL=pth=>/^pendentes\/[0-9a-f-]{36}\.(png|jpg|webp)$/.test(String(pth||""))?`${SBU}/storage/v1/object/public/logos/${pth}`:(/^data:image\//.test(String(pth||""))?pth:"");
 /* times pagos vêm direto do banco (o botão "Confirmar pagamento" do bot põe o time aqui) */
 try{const S=D.supabase||{};if(SBU&&SBK){const ac=new AbortController();setTimeout(()=>ac.abort(),4000);
- const r=await fetch(`${SBU}/rest/v1/site_times_pagos?edicao=eq.${D.edicao_numero||2}&order=pago_em.asc`,{headers:sbH(),signal:ac.signal,cache:"no-store"});
+ const r=await fetch(`${SBU}/rest/v1/site_times_pagos?edicao=eq.2&order=pago_em.asc`,{headers:sbH(),signal:ac.signal,cache:"no-store"});
  if(r.ok){const rows=await r.json();const E2=D.edicao2=D.edicao2||{};const man=E2.times||[];
   const doBanco=rows.map(x=>{const tit=(x.line||[]).filter(j=>!j.reserva);return {nome:x.nome,tag:x.tag,logo:logoURL(x.logo),line:tit.map(j=>j.nick),reservas:(x.line||[]).filter(j=>j.reserva).map(j=>j.nick),capitao:Math.max(0,tit.findIndex(j=>j.capitao)),niv:Object.fromEntries((x.line||[]).filter(j=>j.nivel).map(j=>[j.nick,j.nivel])),fc:Object.fromEntries((x.line||[]).filter(j=>j.nick&&!/^[?.\s-]+$/.test(j.nick)).map(j=>[j.nick,j.faceit||j.nick]))}});
   const nomes=new Set(doBanco.map(x=>String(x.nome).toLowerCase()));E2.times=[...doBanco,...man.filter(x=>!nomes.has(String(x.nome).toLowerCase()))]}}}catch(e){}
 
+/* times pagos da edição 3 (vagas, prêmio e checagem de nick repetido) */
+let ED3T=[];try{if(SBU&&SBK){const ac=new AbortController();setTimeout(()=>ac.abort(),4000);const r=await fetch(`${SBU}/rest/v1/site_times_pagos?edicao=eq.${D.edicao_numero||3}&order=pago_em.asc`,{headers:sbH(),signal:ac.signal,cache:"no-store"});
+ if(r.ok)ED3T=(await r.json()).map(x=>({n:String(x.nome||"").toUpperCase(),tag:x.tag,logo:logoURL(x.logo),p:(x.line||[]).map(j=>({nick:String(j.nick||"")}))}))}}catch(e){}
 const FOTO_PEND={};window.__fotosP=(async()=>{try{if(!(SBU&&SBK))return;const r=await fetch(`${SBU}/rest/v1/site_fotos?select=nick,path`,{headers:sbH(),cache:"no-store"});if(!r.ok)return;(await r.json()).forEach(x=>{if(/^pendentes\/[0-9a-f-]{36}\.(jpg|png|webp)$/.test(x.path))FOTO_PEND[x.nick]=`${SBU}/storage/v1/object/public/fotos/${x.path}`})}catch(e){}})();
 const DISCORD="https://discord.gg/ZVdRaVFzAh";
 const CREW=[
@@ -1357,9 +1362,12 @@ const $$=s=>document.querySelectorAll(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const brl=v=>"R$ "+Math.round(v).toLocaleString("pt-BR");
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const receita=n=>n<=10?n*75:750+(n-10)*100;
-const r5=v=>Math.round(v/5)*5;
-const premios=n=>{const p=receita(n),s=r5(p*250/1350),t=r5(p*100/1350);return [p-s-t,s,t,p]};
+/* edição 3: 3 lotes por time, prêmio = 77,22% das inscrições dos times (sem reservas), até R$ 2.900, dividido 2000:600:300 */
+const ED3={vagas:32,lotes:[[10,92.34],[12,119.47],[10,139.86]],reserva:9.23,pct:.7722,teto:2900};
+const receita=n=>{let r=0,k=0;for(const[q,v] of ED3.lotes)for(let i=0;i<q&&k<n;i++,k++)r+=v;return Math.round(r*100)/100};
+const loteDe=n=>{let k=0;for(let i=0;i<ED3.lotes.length;i++){k+=ED3.lotes[i][0];if(n<k)return i+1}return ED3.lotes.length};
+const premios=n=>{const p=Math.min(ED3.teto,receita(n)*ED3.pct),a=Math.round(p*20/29),b=Math.round(p*6/29);return [a,b,Math.round(p)-a-b,Math.round(p)]};
+const brl2=v=>"R$ "+Number(v).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
 const ini=n=>String(n).split(/\s+/).map(w=>w[0]).join("").slice(0,2);
 const played=(sa,sb)=>sa!==null&&sa!==undefined&&sb!==null&&sb!==undefined&&sa!==""&&sb!=="";
 const toast=msg=>{const t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2000)};
@@ -1484,11 +1492,11 @@ bg.onclick=()=>{const o=bg.getAttribute("aria-expanded")!=="true";bg.setAttribut
 mn.addEventListener("click",e=>{if(e.target.closest("a")){bg.setAttribute("aria-expanded","false");mn.classList.remove("open")}});
 
 /* ===== edição 2: vagas e status ===== */
-const conf=ED2.teams;const n=Math.min(16,conf.length);const [p1,p2,p3,pool]=premios(n);
+const conf=ED3T;const n=Math.min(ED3.vagas,conf.length);const [p1,p2,p3,pool]=premios(n);
 const DATA_CAMP=new Date(D.data_camp||"2026-12-19T14:00:00-03:00");
 const ABRE=D.abre?new Date(D.abre):null,FECHA=D.fecha?new Date(D.fecha):null;
 const fmtD=d=>d.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"2-digit"})+" às "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
-let STATUS=D.status||"breve";{const ag=new Date();if(STATUS==="breve"&&ABRE&&ag>=ABRE)STATUS="abertas";if(STATUS==="abertas"&&FECHA&&ag>FECHA)STATUS="fechadas";}if(n>=16)STATUS="esgotado";
+let STATUS=D.status||"breve";{const ag=new Date();if(STATUS==="breve"&&ABRE&&ag>=ABRE)STATUS="abertas";if(STATUS==="abertas"&&FECHA&&ag>FECHA)STATUS="fechadas";}if(n>=ED3.vagas)STATUS="esgotado";
 $$(".st").forEach(e=>e.textContent={breve:"Inscrições abrem em breve",abertas:"Inscrições abertas",fechadas:"Inscrições encerradas",esgotado:"Vagas esgotadas"}[STATUS]);
 
 /* contagem regressiva */
@@ -1501,19 +1509,20 @@ tick();setInterval(tick,1000);
 
 /* ===== dia de camp ===== */
 const hojeBR=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo"}).format(new Date());
-if(hojeBR===(D.dia_camp||"2026-12-19")){document.body.classList.add("campday");
+const DIAS3={"2027-01-09":[["12:00","Check-in"],["13:00","Rodada 1"],["14:00","Rodada 2"],["15:00","Rodada 3"],["16:00","Rodada 4"],["17:00","Rodada 5"]],"2027-01-10":[["09:00","Repescagem"],["12:00","Oitavas"],["13:00","Quartas"],["14:00","Semis"],["16:30","3º lugar"],["19:00","Final"]]};
+if((D.edicao_numero||2)>=3?!!DIAS3[hojeBR]:hojeBR===(D.dia_camp||"2026-12-19")){document.body.classList.add("campday");
  const hm=+new Intl.DateTimeFormat("en-GB",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date()).replace(":","");
  if(hm>=1345&&hm<=2200)D.ao_vivo=true;
- const ag=[["12:55","Check-in"],["14:00","Oitavas"],["15:00","Quartas"],["16:00","Semis"],["17:00","3º lugar"],["18:35","Final"]];
+ const ag=DIAS3[hojeBR]||[["12:55","Check-in"],["14:00","Oitavas"],["15:00","Quartas"],["16:00","Semis"],["17:00","3º lugar"],["18:35","Final"]];if(DIAS3[hojeBR]){const h0=+ag[1][0].replace(":","");if(hm>=h0-15&&hm<=2200)D.ao_vivo=true}
  const nx=ag.findIndex(([t])=>+t.replace(":","")>hm);
  const S=document.querySelector(".slide.on .copy");if(S){
   const k=S.querySelector(".kick .st");if(k)k.textContent="Hoje é dia de camp";S.querySelector(".kick").classList.add("cdk");
-  const p=S.querySelector("p");if(p)p.textContent="16 times, R$ 1.350 em prêmios e um troféu. Ao vivo às 14h com o Manoel Júnior.";
+  const p=S.querySelector("p");if(p)p.textContent=DIAS3[hojeBR]?(hojeBR==="2027-01-09"?"Fase suíça da Clutch Cup 3: 5 rodadas, das 13h às 17h. Ao vivo com o Manoel Júnior.":"Domingo de Clutch Cup 3: repescagem de manhã, playoffs à tarde e final às 19h. Ao vivo com o Manoel Júnior."):"16 times, R$ 1.350 em prêmios e um troféu. Ao vivo às 14h com o Manoel Júnior.";
   const tl=document.createElement("ol");tl.className="cdtl";tl.innerHTML=ag.map(([t,n],x)=>`<li class="${nx<0||x<nx?"ok":x===nx?"now":""}"><b>${t}</b><span>${n}</span></li>`).join("");S.insertBefore(tl,S.querySelector(".ctas"));
   const c=S.querySelector(".ctas");if(c)c.innerHTML=`<a class="btn ring" href="https://twitch.tv/billfumacatv" target="_blank" rel="noopener">Assistir ao vivo</a><a class="btn dc" href="#chave2">Ver a chave</a>`}
- const rb=document.createElement("a");rb.className="cdrib";rb.href="https://twitch.tv/billfumacatv";rb.target="_blank";rb.rel="noopener";rb.innerHTML=`<i></i><b>HOJE É DIA DE CAMP</b><span>Clutch Cup 2 · ${hm<1255?"começa às 14h · ao vivo na Twitch":hm>=2130?"fim de camp, valeu por acompanhar":"agora: "+ag[(nx<0?ag.length:nx)-1][1]+(nx>0?" · depois: "+ag[nx][1]+" às "+ag[nx][0]:"")+" · ao vivo na Twitch"}</span>`;document.body.insertBefore(rb,document.body.firstChild)}
+ const rb=document.createElement("a");rb.className="cdrib";rb.href="https://twitch.tv/billfumacatv";rb.target="_blank";rb.rel="noopener";rb.innerHTML=`<i></i><b>HOJE É DIA DE CAMP</b><span>Clutch Cup ${DIAS3[hojeBR]?3:2} · ${hm<+ag[1][0].replace(":","")-5?"começa às "+ag[1][0].replace(":00","h").replace(":","h")+" · ao vivo na Twitch":hm>=2130?"fim de camp, valeu por acompanhar":"agora: "+ag[(nx<0?ag.length:nx)-1][1]+(nx>0?" · depois: "+ag[nx][1]+" às "+ag[nx][0]:"")+" · ao vivo na Twitch"}</span>`;document.body.insertBefore(rb,document.body.firstChild)}
 /* ===== pós-camp: edição 2 encerrada ===== */
-{const fim=new Date("2026-12-19T21:30:00-03:00");if(new Date()>=fim&&!D.inscricoes_abertas){document.body.classList.add("poscamp");document.body.classList.remove("campday");
+{const fim=new Date("2026-12-19T21:30:00-03:00");if(new Date()>=fim&&(D.edicao_numero||2)<3&&!D.inscricoes_abertas){document.body.classList.add("poscamp");document.body.classList.remove("campday");
  const S=document.querySelector(".slide.on .copy");if(S){const k=S.querySelector(".kick .st");if(k)k.textContent="Edição 2 encerrada";
   const h1=S.querySelector("h1");if(h1)h1.innerHTML="Clutch Cup <span>3</span>";
   const p=S.querySelector("p");if(p)p.textContent="Valeu demais por fazer parte da edição 2! A próxima já está sendo preparada: novidades em breve no Instagram e no Discord.";
@@ -1521,6 +1530,8 @@ if(hojeBR===(D.dia_camp||"2026-12-19")){document.body.classList.add("campday");
   const c=S.querySelector(".ctas");if(c)c.innerHTML=`<a class="btn ring" href="https://instagram.com/clutchcupbr" target="_blank" rel="noopener">Seguir no Instagram</a><a class="btn dc" href="https://discord.gg/ZVdRaVFzAh" target="_blank" rel="noopener">Entrar no Discord</a>`}
  document.querySelector(".cdrib")?.remove();
  for(const id of ["participar","vagas","inscricao"]){const e=document.getElementById(id);if(e)e.hidden=true}}}
+/* ===== edição 3 anunciada, inscrições ainda fechadas ===== */
+if((D.edicao_numero||2)>=3&&STATUS==="breve"){const S=document.querySelector(".slide.on .copy");if(S){const k=S.querySelector(".kick .st");if(k)k.textContent=ABRE?"Inscrições abrem "+ABRE.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"2-digit"}):"Inscrições abrem em breve"}}
 /* ===== modo ao vivo ===== */
 if(D.ao_vivo){const L=$("aovivo");L.hidden=false;const ch=(String(D.live||"").match(/twitch\.tv\/([^/?#]+)/)||[])[1]||"billfumacatv";
  const now=ED2.M.filter(m=>/ao vivo/i.test(m[5]||"")),next=ED2.M.filter(m=>!played(m[2],m[3])&&!/ao vivo/i.test(m[5]||"")&&m[1]&&m[4]).slice(0,3);
@@ -1534,7 +1545,7 @@ const hero=document.querySelector(".hero"),slides=[...$$(".slide")],ctrl=$("ctrl
 const DUR=7000;let cur=0,elapsed=0,lastT=null,started=false,hover=false,heroVis=true;
 ctrl.innerHTML=slides.map(s=>`<button type="button" role="tab" aria-label="${s.dataset.name}"><i><b></b></i><span>${s.dataset.name}</span></button>`).join("");
 const bars=[...ctrl.children].map(b=>b.querySelector("b"));
-const enter=[()=>{$("ringp").style.strokeDashoffset=289-289*(n/16);countTo($("ringn"),n,x=>Math.round(x))},
+const enter=[()=>{$("ringp").style.strokeDashoffset=289-289*(n/32);countTo($("ringn"),n,x=>Math.round(x))},
  ()=>{countTo($("h-pool"),pool,brl);$("h-n").textContent=n+"/16";countTo($("pd1"),1000,brl,1400);countTo($("pd2"),250,brl,1400);countTo($("pd3"),100,brl,1400)},()=>{},()=>{},()=>{},()=>{}];
 /* a barra é desenhada pelo mesmo relógio que troca o slide: nunca desencontra */
 const paint=()=>bars.forEach((b,k)=>{b.style.transform=`scaleX(${k<cur?1:k===cur?Math.min(1,elapsed/DUR):0})`});
@@ -1572,20 +1583,20 @@ const tk=ED2.M.slice().reverse().map(([f,a,sa,sb,b,o])=>`<span><em>${["","Oitava
 $("ticker").innerHTML=`<span class="lbl">Clutch Cup 2 · Resultados</span>${tk}<span class="lbl">Clutch Cup 2 · Resultados</span>${tk}`;
 
 /* vagas */
-$("n").textContent=n;$("free").textContent=n>=16?"esgotado":`${16-n} livres`;$(n<10?"lt1":"lt2").classList.add("ativo");
-$("slots").innerHTML=Array.from({length:16},(_,i)=>{const t=conf[i],l2=i>=10;
- const tip=t?esc(t.n):`Vaga ${i+1} · ${l2?"2º lote, R$ 20":"1º lote, R$ 15"} por player`;
- return `<div class="slot${t?" on":""}${l2?" lot2":""}" tabindex="0" style="--i:${i}">${t?(t.logo?`<img src="${esc(t.logo)}" alt="${esc(t.n)}">`:esc(t.tag||ini(t.n))):i+1}<span class="tip">${tip}</span></div>`}).join("");
+$("n").textContent=n;$("free").textContent=n>=ED3.vagas?"esgotado":`${ED3.vagas-n} livres`;$("lt"+loteDe(n)).classList.add("ativo");
+$("slots").innerHTML=Array.from({length:ED3.vagas},(_,i)=>{const t=conf[i],lt=loteDe(i),l2=lt>1;
+ const tip=t?esc(t.n):`Vaga ${i+1} · ${lt}º lote, ${brl2(ED3.lotes[lt-1][1])} por time`;
+ return `<div class="slot${t?" on":""}${l2?" lot2":""}${lt===3?" lot3":""}" tabindex="0" style="--i:${i}">${t?(t.logo?`<img src="${esc(t.logo)}" alt="${esc(t.n)}">`:esc(t.tag||ini(t.n))):i+1}<span class="tip">${tip}</span></div>`}).join("");
 $("pz-n").textContent=n===1?"1 time":n+" times";
-$("pz-hint").textContent=n>=16?"Vagas completas: esse é o prêmio máximo.":n<4?`${4-n===1?"Falta 1 time":`Faltam ${4-n} times`} pro campeonato acontecer (mínimo de 4). Com 16 times: R$ 1.000, R$ 250 e R$ 100.`:`Com o próximo time, o prêmio total sobe pra ${brl(premios(n+1)[3])}. Com 16 times: R$ 1.000, R$ 250 e R$ 100.`;
+$("pz-hint").textContent=n>=ED3.vagas?"Vagas completas: esse é o prêmio máximo.":`Com o próximo time, o prêmio total sobe pra ${brl(premios(n+1)[3])}. Com 32 times: R$ 2.000, R$ 600 e R$ 300.`;
 const fillPrize=()=>{countTo($("pz-pool"),pool,brl);countTo($("v1"),p1,brl);countTo($("v2"),p2,brl);countTo($("v3"),p3,brl);
- $("b1").style.width=p1/1000*100+"%";$("b2").style.width=p2/1000*100+"%";$("b3").style.width=p3/1000*100+"%"};
+ $("b1").style.width=p1/2000*100+"%";$("b2").style.width=p2/2000*100+"%";$("b3").style.width=p3/2000*100+"%"};
 const sim=$("sim");
-$("ticks").innerHTML=Array.from({length:13},(_,i)=>`<button type="button" data-k="${i+4}">${i+4}</button>`).join("");
+$("ticks").innerHTML=[4,8,12,16,20,24,28,32].map(k=>`<button type="button" data-k="${k}">${k}</button>`).join("");
 const upSim=()=>{const k=+sim.value,[a,b,c,tot]=premios(k);$("sk").textContent=k;
  [["s1",a],["s2",b],["s3",c],["s-in",receita(k)],["s-out",a+b+c]].forEach(([id,v])=>{const el=$(id);if(el.textContent!==brl(v)){el.textContent=brl(v);el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")}});
- $("s-calc").textContent=k<=10?`${k} times × R$ 75`:`10 × R$ 75 + ${k-10} × R$ 100`;
- sim.style.setProperty("--p",((k-4)/12*100)+"%");$$("#ticks button").forEach(b=>b.classList.toggle("on",+b.dataset.k===k))};
+ $("s-calc").textContent=ED3.lotes.map(([q,v],i)=>{const used=Math.max(0,Math.min(q,k-ED3.lotes.slice(0,i).reduce((a,x)=>a+x[0],0)));return used?`${used} × ${brl2(v)}`:""}).filter(Boolean).join(" + ");
+ sim.style.setProperty("--p",((k-4)/28*100)+"%");$$("#ticks button").forEach(b=>b.classList.toggle("on",+b.dataset.k===k))};
 sim.oninput=upSim;$("ticks").onclick=e=>{const b=e.target.closest("button");if(b){sim.value=b.dataset.k;upSim()}};upSim();
 
 /* ===== partidas e chaves ===== */
@@ -1695,16 +1706,15 @@ $("shr").onclick=async()=>{const url="https://clutchcup.com.br",data={title:"Clu
 $$(".copy").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(DISCORD);toast("Convite copiado")}catch{toast(DISCORD)}});
 
 /* ===== INSCRIÇÃO ===== */
-const lote=n<10?1:2,pp=lote===1?15:20;
-$("a-free").textContent=Math.max(0,16-n);$("a-lote").textContent=lote+"º lote";$("a-pp").textContent="R$ "+pp;$("a-tot").textContent="R$ "+pp*5;
-$("f-lote").value=lote+"º lote";$("f-valor").value="R$ "+pp*5;
+const lote=loteDe(n),pp=ED3.lotes[lote-1][1];
+const nRes=()=>[1,2].filter(i=>(document.querySelector(`[name=reserva${i}]`)||{}).value?.trim()).length;
+const totalIns=()=>Math.round((pp+nRes()*ED3.reserva)*100)/100;
+const upTot=()=>{$("a-res").textContent=brl2(nRes()*ED3.reserva);$("a-tot").textContent=brl2(totalIns());$("f-valor").value=brl2(totalIns())};
+$("a-free").textContent=Math.max(0,ED3.vagas-n);$("a-lote").textContent=lote+"º lote";$("a-pp").textContent=brl2(pp);upTot();
+$("f-lote").value=lote+"º lote";document.addEventListener("input",e=>{if(/^reserva[12]$/.test(e.target.name||""))upTot()});
 const fm=$("fins"),send=$("fsend");
-if(STATUS!=="abertas"){const msg={breve:`As inscrições ainda não abriram${ABRE?`: abrem ${fmtD(ABRE)}`:""}. Pode ir preenchendo pra conferir os dados.`,fechadas:"As inscrições da edição 2 estão encerradas.",esgotado:"As 16 vagas já foram preenchidas."}[STATUS];
+if(STATUS!=="abertas"){const msg={breve:`As inscrições ainda não abriram${ABRE?`: abrem ${fmtD(ABRE)}`:""}. Pode ir preenchendo pra conferir os dados.`,fechadas:"As inscrições da edição 3 estão encerradas.",esgotado:"As 32 vagas já foram preenchidas."}[STATUS];
  $("ins-closed").innerHTML=`<div class="closed"><span class="live-dot" style="background:var(--gold);animation:none"></span>${esc(msg)}</div>`;send.disabled=true;send.textContent=STATUS==="breve"?"Inscrições em breve":"Inscrições encerradas"}
-/* prévia da edição 3: formulário visível, mas bloqueado */
-{const tbd="A definir";["a-free","a-lote","a-pp","a-tot"].forEach(id=>{const e=$(id);if(e)e.textContent=tbd});
- $("ins-closed").innerHTML=`<div class="closed"><span class="live-dot" style="background:var(--gold);animation:none"></span>As inscrições da edição 3 ainda não abriram. Pode preencher pra ver como funciona. Ativa as notificações do #avisos no Discord pra saber quando abrir.</div>`;
- send.disabled=true;send.textContent="Inscrições em breve";$("f-status").textContent="Pode preencher pra testar. O envio abre junto com as inscrições."}
 if(false){}else if(false&&FECHA)$("ins-closed").innerHTML=`<div class="closed" style="color:var(--green);border-color:rgba(95,212,122,.35);background:rgba(95,212,122,.08)">Inscrições abertas até ${esc(fmtD(FECHA))}.</div>`;
 /* logo */
 const lg=$("f-logo"),drop=$("drop");
@@ -1718,14 +1728,15 @@ const setErr=(el,msg)=>{el.classList.toggle("bad",!!msg);const e=el.closest(".fl
 fm.addEventListener("input",e=>{if(e.target.classList.contains("bad"))setErr(e.target,"")});
 const validate=()=>{let ok=true;const v=nm=>fm.elements[nm].value.trim();
  const tm=fm.elements.time;if(v("time").length<2){setErr(tm,"Coloque o nome do time.");ok=false}
- else if(ED2.teams.some(t=>t.n===v("time").toUpperCase())){setErr(tm,"Esse time já está inscrito.");ok=false}else setErr(tm,"");
+ else if(conf.some(t=>t.n===v("time").toUpperCase())){setErr(tm,"Já existe um time com esse nome nesta edição.");ok=false}else setErr(tm,"");
+ const ft=fm.elements.faceit_time;if(!/^https:\/\/(www\.)?faceit\.com\/[a-z-]{2,5}\/teams\/[0-9a-f-]{36}\/?$/i.test(v("faceit_time"))){setErr(ft,"Cole o link da página do time na FACEIT (faceit.com/.../teams/...).");ok=false}else setErr(ft,"");
  if(/[<>"`\\]/.test(v("time"))){setErr(tm,"Sem os caracteres < > \" ` \\ no nome.");ok=false}
  const tg=fm.elements.tag;if(v("tag").length<2){setErr(tg,"A tag precisa ter de 2 a 5 letras.");ok=false}else setErr(tg,"");
  const nicks=[1,2,3,4,5].map(i=>fm.elements["jogador"+i]),res=[1,2].map(i=>fm.elements["reserva"+i]);let le="";
  nicks.forEach(x=>{const bad=x.value.trim().length<2;x.classList.toggle("bad",bad);if(bad)le="Preencha o nick da FACEIT dos 5 titulares."});
  const all=[...nicks,...res].map(x=>x.value.trim().toLowerCase()).filter(Boolean);const dup=all.find((x,i)=>all.indexOf(x)!==i);
  if(!le&&dup){le=`O nick "${dup}" aparece duas vezes.`;[...nicks,...res].forEach(x=>{if(x.value.trim().toLowerCase()===dup)x.classList.add("bad")})}
- const taken=all.find(x=>ED2.teams.some(t=>t.p.some(p=>p.nick.toLowerCase()===x)));if(!le&&taken)le=`O jogador "${taken}" já está em outro time desta edição.`;
+ const taken=all.find(x=>conf.some(t=>t.p.some(p=>p.nick.toLowerCase()===x)));if(!le&&taken)le=`O jogador "${taken}" já está em outro time desta edição.`;
  if(!le&&all.some(x=>/[<>"`\\]/.test(x)))le="Algum nick tem caractere que não pode (< > \" ` \\).";
  $("line-err").textContent=le;if(le)ok=false;
  const dc=fm.elements.discord;if(v("discord").length<2){setErr(dc,"Coloque o Discord do capitão.");ok=false}else setErr(dc,"");
@@ -1736,7 +1747,7 @@ const validate=()=>{let ok=true;const v=nm=>fm.elements[nm].value.trim();
  if(!($("f-logo").files||[])[0]){$("logo-err").textContent="Envie a logo do time.";$("drop").classList.add("bad");ok=false}else $("drop").classList.remove("bad");
  if(typeof FOTOS_INSC!=="undefined"&&Object.keys(FOTOS_INSC).length&&!$("f-fotos-ac").checked){$("fotos-err").textContent="Marque que está de acordo pra enviar as fotos.";ok=false}else $("fotos-err").textContent="";
  return ok};
-const ERRS={TEMPO:"A conexão demorou demais. Sua inscrição pode ter chegado mesmo assim: não envie de novo. Abra um ticket de Pagamento no Discord que a staff confere e te passa o Pix.",LIMITE:"Muitas inscrições seguidas desse aparelho. Espere um pouco ou chame a staff no Discord.",FECHADA:"As inscrições desta edição não estão abertas agora.",ESGOTADO:"As 16 vagas já foram preenchidas.",
+const ERRS={TEMPO:"A conexão demorou demais. Sua inscrição pode ter chegado mesmo assim: não envie de novo. Abra um ticket de Pagamento no Discord que a staff confere e te passa o Pix.",LIMITE:"Muitas inscrições seguidas desse aparelho. Espere um pouco ou chame a staff no Discord.",FECHADA:"As inscrições desta edição não estão abertas agora.",ESGOTADO:"As 32 vagas já foram preenchidas.",FACEIT_TIME:"Coloque o link da página do time na FACEIT.",
  TIME_EXISTE:"Já existe um time com esse nome nesta edição.",NICK_EM_OUTRO_TIME:"Um dos jogadores já está em outro time desta edição.",NICK_REPETIDO:"Tem nick repetido na line.",
  NOME:"O nome do time precisa ter de 2 a 32 caracteres, sem < > \" `.",TAG:"A tag precisa ter de 2 a 5 letras ou números.",NICK:"Algum nick tem caractere que não pode.",LINE:"Preencha os 5 titulares.",
  DISCORD:"Confira o Discord do capitão.",DISCORD_JOGADOR:"Coloque o Discord de cada titular.",LOGO:"Envie a logo do time.",WHATSAPP:"Confira o WhatsApp do capitão, com DDD.",ACEITE:"Marque as duas confirmações pra continuar.",ESTADO:"Escolha o estado do time.",CAPITAO:"Escolha quem é o capitão.",RESERVA:"No máximo 2 reservas.",
@@ -1746,11 +1757,11 @@ const subirLogo=async f0=>{if(!f0||!f0.size)return null;if(!{"image/png":1,"imag
  const uid=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,10));const nome=`pendentes/${uid}.${ext}`;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),20000);try{const r=await fetch(`${SBU}/storage/v1/object/logos/${nome}`,{method:"POST",headers:{...sbH(),"Content-Type":f.type},body:f,signal:ac.signal});return r.ok?nome:null}catch{return null}finally{clearTimeout(tm)}};
 const showDone=(info)=>{$("ins-wrap").hidden=true;$("ins-closed").hidden=true;const box=$("ins-done");box.hidden=false;const P=D.pagamento||{};
  const dl=new Date(info.ts+(D.prazo_pagamento_horas||6)*36e5);
- const amt=parseInt(String(info.valor).replace(/\D/g,""))||0,code=pixCode(amt,"CC2"+(info.tag||info.time||""));
+ const amt=Number(info.valorNum)||0,code=pixCode(amt,"CC3"+(info.tag||info.time||""));
  const payStep=code?pixBox(code,info.valor):P.link?`<a class="btn" href="${esc(P.link)}" target="_blank" rel="noopener" style="margin-top:10px">Pagar ${esc(info.valor)}</a>`:`<span style="display:block;margin-top:6px">A staff te manda o Pix no ticket do Discord.</span>`;
  box.innerHTML=`<div class="ok">✓</div><h2>Inscrição recebida!</h2><p>O <b>${esc(info.time)}</b> está na fila. Agora falta o pagamento pra garantir a vaga.</p>
  <div class="deadline num">Pague até ${dl.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</div>
- <div class="pay"><div class="stp"><i>1</i><div><b>Pague ${esc(info.valor)}</b><span>${esc(info.lote)} · 5 players.</span>${payStep}</div></div>
+ <div class="pay"><div class="stp"><i>1</i><div><b>Pague ${esc(info.valor)}</b><span>${esc(info.lote)}${info.res?` + ${info.res} reserva${info.res>1?"s":""}`:""}. O Pix tem que sair da conta do capitão.</span>${payStep}</div></div>
  <div class="stp"><i>2</i><div><b>Mande o comprovante</b><span>Abra um ticket de <b style="display:inline">Pagamento</b> no Discord e envie o print do comprovante com o nome do time${info.codigo?` e o código <b style="display:inline">${esc(info.codigo)}</b>`:""}.</span><a class="btn dc sm" href="${DISCORD}" target="_blank" rel="noopener" style="margin-top:10px"><svg><use href="#dc"/></svg>Abrir o Discord</a></div></div>
  <div class="warnbox"><b>Comprovante só vale no ticket.</b> Não mande no privado de ninguém da staff: quem confere os pagamentos é o ticket de Pagamento no Discord.</div>
  <div class="stp"><i>3</i><div><b>Pronto</b><span>Com o pagamento confirmado, o time aparece nas vagas do site. Se passar do prazo, a vaga é liberada.</span></div></div></div>
@@ -1766,13 +1777,13 @@ fm.addEventListener("submit",async e=>{e.preventDefault();if(send.disabled)retur
   const f=fm.elements.logo&&fm.elements.logo.files&&fm.elements.logo.files[0];
   const logo=await subirLogo(f);
   const v=nm=>fm.elements[nm].value.trim();
-  const body={p:{edicao:D.edicao_numero||2,time:v("time"),tag:v("tag"),line:[1,2,3,4,5].map(i=>v("jogador"+i)),reservas:[1,2].map(i=>v("reserva"+i)).filter(Boolean),discords:[1,2,3,4,5].map(i=>v("dc"+i)).concat([1,2].filter(i=>v("reserva"+i)).map(i=>v("dcr"+i))),estado:v("estado"),
+  const body={p:{edicao:D.edicao_numero||3,time:v("time"),tag:v("tag"),faceit_time:v("faceit_time"),line:[1,2,3,4,5].map(i=>v("jogador"+i)),reservas:[1,2].map(i=>v("reserva"+i)).filter(Boolean),discords:[1,2,3,4,5].map(i=>v("dc"+i)).concat([1,2].filter(i=>v("reserva"+i)).map(i=>v("dcr"+i))),estado:v("estado"),
    capitao:+(fm.elements.capitao&&fm.elements.capitao.value||1),discord:v("discord"),whatsapp:v("whatsapp"),aceite_regulamento:fm.elements.aceite_regulamento.checked,aceite_reembolso:fm.elements.aceite_reembolso.checked,logo}};
   const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),25000);let r;
   try{r=await fetch(`${SBU}/rest/v1/rpc/inscrever_time_v2`,{method:"POST",headers:{...sbH(),"Content-Type":"application/json"},body:JSON.stringify(body),signal:ac.signal})}catch(e){throw new Error(e&&e.name==="AbortError"?"TEMPO":"REDE")}finally{clearTimeout(tm)}
   const js=await r.json().catch(()=>({}));
   if(!r.ok)throw new Error(String(js.message||"ERRO").trim());
-  const info={time:v("time"),tag:v("tag"),ts:Date.now(),valor:"R$ "+(js.valor||pp*5),lote:(+js.valor===100?2:1)+"º lote",codigo:js.codigo||""};try{localStorage.setItem("cc_insc",JSON.stringify(info))}catch{}
+  const vl=Number(js.valor)||totalIns();const info={time:v("time"),tag:v("tag"),ts:Date.now(),valor:brl2(vl),valorNum:vl,lote:(js.lote?js.lote+"º lote":lote+"º lote"),res:nRes(),codigo:js.codigo||""};try{localStorage.setItem("cc_insc",JSON.stringify(info))}catch{}
   if(Object.keys(FOTOS_INSC).length){const nk={};["jogador1","jogador2","jogador3","jogador4","jogador5","reserva1","reserva2"].forEach(k=>nk[k]=v(k));try{await enviarFotosInsc(nk)}catch(e){}}
   showDone(info);scrollTo({top:0,behavior:"smooth"})}
  catch(err){send.disabled=false;send.textContent="Enviar inscrição";const m=ERRS[err.message]||"Não foi possível enviar agora. Tente de novo em alguns minutos ou chame a staff no Discord.";$("f-status").textContent=m;toast(m.length<48?m:"Não deu pra enviar")}});
