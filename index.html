@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-6hbbJBUiS/vSWE64IP5ojznwGdhLBq45/RE/ARtUUzg=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-Xo3KL7sh19kgFc5QfMr0fUDvT5RJCudmb2gl/IahUPI=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clutch Cup · Campeonato de CS2</title>
@@ -479,6 +479,11 @@ details.q[open] p{animation:fade .4s var(--ease)}
 .ag .go{position:absolute;right:16px;bottom:20px;font-size:13px;font-weight:600;color:var(--tx3);transition:color .2s,transform .3s var(--ease)}
 .ag:hover .go{color:var(--tx);transform:translateX(4px)}
 .ag.guest{border-style:dashed}
+/* ===== depoimentos ===== */
+.dep-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:900px){.dep-g{grid-template-columns:minmax(0,1fr)}}
+.dep{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:grid;gap:10px}
+.dep q{quotes:none;font-size:16px;line-height:1.55;color:var(--tx)}.dep q::before,.dep q::after{content:none}
+.dep footer{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--tx3)}.dep footer b{font-size:20px}.dep footer span.cat{padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--tx2)}
 /* ===== feedback ===== */
 #fbd{width:min(560px,calc(100% - 24px))}
 #fbd form{padding:24px;display:grid;gap:16px}
@@ -1116,6 +1121,11 @@ html,body{overflow-x:clip}
  <p data-r style="margin:18px 0 0"><a class="btn sec" href="#regulamento">Ler o regulamento completo</a></p>
 </div></section>
 
+<section class="s" id="depoimentos" hidden><div class="wrap">
+ <div class="sh" data-r><span class="k">Feedback</span><h2>O que a galera tá dizendo</h2><p>Opiniões de quem joga e acompanha a Clutch Cup, mandadas pelo formulário de feedback.</p></div>
+ <div class="dep-g" id="dep-g"></div>
+ <p style="margin:16px 0 0"><button type="button" class="btn sec sm" data-fb>Dar meu feedback</button></p>
+</div></section>
 <section class="s" id="staff"><div class="wrap">
  <div class="sh" data-r><span class="k">Staff</span><h2>Quem faz a Clutch Cup</h2><p>Clique num card pra saber o que cada um faz e como falar com ele.</p></div>
  <div class="crew" id="crew" data-r></div>
@@ -1527,6 +1537,11 @@ if(new Date()<new Date("2027-01-04T00:00:00-03:00")){const hd=document.querySele
   let buf="";addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input,textarea,select,[contenteditable]"))return;buf=(buf+(e.key||"")).slice(-6);if(buf.endsWith("2027")){buf="";for(let k=0;k<6;k++)setTimeout(()=>launch(null,true),k*260)}});
  }
 }
+/* ===== DEPOIMENTOS ===== */
+(async()=>{try{if(!SBU||!SBK)return;const r=await fetch(`${SBU}/rest/v1/site_feedback?select=nota,categoria,mensagem,criado_em&limit=9`,{headers:sbH(),cache:"no-store"});if(!r.ok)return;const L=await r.json();if(!L.length)return;
+ const EM=["","😡","🙁","😐","🙂","🤩"],CAT={camp:"Campeonato",inscricao:"Inscrição",live:"Live",site:"Site",sugestao:"Sugestão",outro:"Outro"};
+ $("dep-g").innerHTML=L.map(x=>`<article class="dep"><q>${esc(x.mensagem)}</q><footer><b>${EM[x.nota]||""}</b><span class="cat">${esc(CAT[x.categoria]||x.categoria)}</span><span>${new Date(x.criado_em).toLocaleDateString("pt-BR",{day:"2-digit",month:"short"})}</span></footer></article>`).join("");
+ $("depoimentos").hidden=false}catch(e){}})();
 /* ===== FEEDBACK ===== */
 {const D_=$("fbd"),F=$("fb-f"),st=$("fb-st"),go=$("fb-go"),msg=$("fb-msg");let t0=0;
  const ERR={NOTA:"Escolhe uma nota de 1 a 5.",CATEGORIA:"Escolhe sobre o que é o feedback.",MENSAGEM:"Escreve pelo menos 10 caracteres.",LINKS:"Manda no máximo 2 links.",CONTATO:"O contato pode ter até 80 caracteres.",LIMITE:"Você já mandou vários feedbacks agora. Tenta de novo mais tarde.",REDE:"Sem conexão. Confere a internet e tenta de novo.",TEMPO:"Demorou demais pra responder. Tenta de novo."};
