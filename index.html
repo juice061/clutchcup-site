@@ -1171,7 +1171,8 @@ html,body{overflow-x:clip}
      <div class="fld"><label for="f-tag">Tag <small>(2 a 5 letras)</small></label><input type="text" id="f-tag" name="tag" maxlength="5" required autocomplete="off" placeholder="Ex.: GNS" style="text-transform:uppercase"><span class="err"></span></div>
     </div>
     <div class="fld" style="margin-top:12px"><label for="f-fcteam">Link da página do time na FACEIT</label><input type="text" id="f-fcteam" name="faceit_time" required autocomplete="off" placeholder="https://www.faceit.com/pt/teams/..." inputmode="url"><span class="err"></span><small class="t3" style="display:block;margin-top:6px;font-size:13px">É por ela que o time recebe o convite pro torneio. Crie em faceit.com › Times › Criar time e coloque os 5 titulares e os reservas.</small></div>
-    <div class="fld" style="margin-top:12px"><label>Logo do time <small>(obrigatória · PNG ou JPG até 5 MB)</small></label>
+    <div class="fld" style="margin-top:12px"><label for="f-uf">Estado do time <small>(aparece no mapa do site)</small></label><select id="f-uf" name="estado" required><option value="">Escolha o estado</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select><span class="err"></span></div>
+    <div class="fld" style="margin-top:12px"><label>Logo do time <small>(PNG ou JPG até 5 MB)</small></label>
      <label class="drop" id="drop"><input type="file" name="logo" id="f-logo" accept="image/png,image/jpeg,image/webp"><span class="pv" id="lpv">+</span><span><b id="lname">Enviar a logo</b><span>Clique ou arraste a imagem aqui</span></span></label><span class="err" id="logo-err"></span></div>
    </div>
    <div class="fs"><h3><i>2</i>Line</h3><p>O nick da FACEIT e o Discord de cada jogador. Marque quem é o capitão.</p>
@@ -1188,12 +1189,11 @@ html,body{overflow-x:clip}
      <div class="pf" style="grid-template-columns:34px minmax(0,1fr) auto"><span class="k">R2</span><span class="pin"><input type="text" name="reserva2" placeholder="Nick FACEIT do reserva 2" autocomplete="off"><input type="text" name="dcr2" placeholder="Discord do reserva 2" autocomplete="off"></span><label class="fbtn" title="Foto do jogador (opcional)"><input type="file" accept="image/png" data-fk="reserva2" hidden><b>📸</b><span>Foto</span></label></div>
     </div>
     <span class="err" id="line-err" style="display:block;margin-top:8px"></span>
-    <label class="fnote ck"><input type="checkbox" name="aceite_fotos" id="f-fotos-ac"><span>📸 <b>Foto é opcional.</b> Estou de acordo: fotos em PNG com fundo transparente, do peito pra cima, de frente, na pose de jogador, sem selfie nem corpo inteiro (dá pra tirar o fundo de graça no <a href="https://www.remove.bg/pt-br" target="_blank" rel="noopener">remove.bg</a>). Como capitão, confirmo que os jogadores autorizaram o uso das fotos no site e nas lives.</span></label>
-    <span class="err" id="fotos-err" style="display:block"></span>
+
    </div>
-   <div class="fs"><h3><i>3</i>Contato do capitão</h3><p>Usado só pela staff, pra falar sobre pagamento e horários. Não aparece no site.</p>
+   <div class="fs"><h3><i>3</i>Contato do capitão</h3><p>Só a staff vê, pra falar sobre pagamento e horários.</p>
     <div class="grid2">
-     <div class="fld"><label for="f-uf">Estado do time</label><select id="f-uf" name="estado" required><option value="">Escolha o estado</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select><span class="err"></span></div>
+     
      <div class="fld"><label for="f-dc">Discord</label><input type="text" id="f-dc" name="discord" required autocomplete="off" placeholder="Ex.: juice"><span class="err"></span></div>
      <div class="fld"><label for="f-wa">WhatsApp</label><input type="tel" id="f-wa" name="whatsapp" required autocomplete="tel" placeholder="(00) 00000-0000" inputmode="tel"><span class="err"></span></div>
     </div>
@@ -1201,6 +1201,8 @@ html,body{overflow-x:clip}
    <div class="fs"><h3><i>4</i>Confirmação</h3><p>Leia antes de enviar.</p>
     <label class="check"><input type="checkbox" name="aceite_regulamento" value="sim" required><span>Li e aceito o <a href="#regulamento" target="_blank">regulamento</a> da Clutch Cup.</span></label>
     <label class="check"><input type="checkbox" name="aceite_reembolso" value="sim" required><span>Entendo que o Pix é feito pelo capitão em até 6 horas, que a vaga só é garantida com o pagamento confirmado e que <b>não existe reembolso</b>, a não ser que a organização cancele a edição.</span></label>
+    <label class="check"><input type="checkbox" name="aceite_fotos" id="f-fotos-ac"><span>📸 <b>Foto é opcional.</b> Estou de acordo: fotos em PNG com fundo transparente, do peito pra cima, de frente, na pose de jogador, sem selfie nem corpo inteiro (dá pra tirar o fundo de graça no <a href="https://www.remove.bg/pt-br" target="_blank" rel="noopener">remove.bg</a>). Como capitão, confirmo que os jogadores autorizaram o uso das fotos no site e nas lives.</span></label>
+    <span class="err" id="fotos-err" style="display:block"></span>
     <span class="err" id="ok-err" style="display:block;margin-top:8px"></span>
    </div>
    <input type="hidden" name="lote" id="f-lote"><input type="hidden" name="valor" id="f-valor">
