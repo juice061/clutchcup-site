@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-mtiQqA5OfByyAYm0AmKvx6TI0fygu23n7u2yWIO/MSc=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-v2UG4Dx5L+7gp//jjrsA/yqMbCtR20y+/1K1ULuojA4=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clutch Cup · Campeonato de CS2</title>
@@ -324,6 +324,14 @@ section.s{padding:clamp(60px,8vw,96px) 0;border-bottom:1px solid var(--line);pos
 .slot:hover{border-color:var(--or);color:var(--tx);transform:translateY(-3px) scale(1.04)}
 .slot.on{border-color:rgba(255,90,31,.6);background:rgba(255,90,31,.08)}
 .slot.on{cursor:pointer}
+.nap{color:var(--gold)!important;font-weight:700}.nfb{color:var(--or2)!important;font-weight:700}
+.fbfab{position:fixed;left:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;border:1px solid rgba(255,90,31,.55);background:rgba(20,18,26,.92);color:var(--tx);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.4);backdrop-filter:blur(8px);transition:transform .2s,border-color .2s}
+.fbfab:hover{transform:translateY(-2px);border-color:var(--or)}.fbfab b{font-weight:700}
+@media(max-width:560px){.fbfab{left:12px;bottom:12px;padding:10px 13px}.fbfab b{display:none}}
+.hbands{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:28px}.hbands h3{margin:6px 0 6px;font-size:22px}.hbands p{margin:0 0 14px}
+@media(max-width:760px){.hbands{grid-template-columns:1fr}}
+#ted{margin:0 0 18px}
+
 .slot.on img{width:64%;height:64%;object-fit:cover;border-radius:50%;background:#fff}
 .slot .tip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%,4px);white-space:nowrap;background:#fff;color:#111;font-size:12px;font-weight:600;padding:5px 9px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .15s,transform .2s;z-index:5}
 .slot .tip::after{content:"";position:absolute;top:100%;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:#fff}
@@ -937,14 +945,14 @@ html,body{overflow-x:clip}
 <header><div class="wrap hd">
  <a class="brand" href="#inicio"><svg class="logo" viewBox="0 0 100 100" width="30" height="30" aria-hidden="true"><path d="M50 6l38 22v44L50 94 12 72V28z" fill="none" stroke="#ff5a1f" stroke-width="7" stroke-linejoin="round"/><g stroke="#ff7d47" stroke-width="6" stroke-linecap="round"><path d="M50 22v12M50 66v12M22 50h12M66 50h12"/></g><g fill="none" stroke="#eef1f7" stroke-width="5" stroke-linecap="round"><path d="M58 33a19 19 0 0 1 9 17"/><path d="M42 67a19 19 0 0 1-9-17"/></g><circle cx="50" cy="50" r="4.5" fill="#ff7d47"/></svg>Clutch Cup</a>
  <nav class="menu" aria-label="Páginas">
-  <a href="#inscricao" data-route>Inscrição</a><a href="#resultados">Resultados</a><a href="#jogadores" data-route>Ranking</a><a href="#hall" data-route>Hall da fama</a><a href="#entrevistas" data-route>Entrevistas</a><a href="#mapa" data-route>Mapa</a><a href="#regulamento" data-route>Regulamento</a><a href="#sobre" data-route>Sobre</a>
+  <a href="#inscricao" data-route>Inscrição</a><a href="#resultados">Resultados</a><a href="#jogadores" data-route>Ranking</a><a href="#times" data-route>Times</a><a href="#hall" data-route>Hall da fama</a><a href="#entrevistas" data-route>Entrevistas</a><a href="#mapa" data-route>Mapa</a><a href="#regulamento" data-route>Regulamento</a><a href="#sobre" data-route>Sobre</a><a href="#apoie" class="nap">Apoie</a>
  </nav>
  <button class="shr" type="button" id="shr" aria-label="Compartilhar o site" title="Compartilhar o site"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Compartilhar</span></button>
  <a class="btn dc sm" href="https://discord.gg/ZVdRaVFzAh" target="_blank" rel="noopener"><svg><use href="#dc"/></svg>Entrar no Discord</a>
  <button class="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
 </div></header>
 <nav class="mnav" id="mnav" aria-label="Menu">
- <a href="#inscricao">Inscrição</a><a href="#resultados">Resultados</a><a href="#jogadores">Ranking</a><a href="#hall">Hall da fama</a><a href="#entrevistas">Entrevistas</a><a href="#mapa">Mapa</a><a href="#regulamento">Regulamento</a><a href="#times">Times</a><a href="#patrocinio">Patrocínio</a><a href="#apoie">Apoie</a><a href="#sobre">Quem somos</a><a href="#feedback" data-fb>Feedback</a>
+ <a href="#inscricao">Inscrição</a><a href="#resultados">Resultados</a><a href="#jogadores">Ranking</a><a href="#hall">Hall da fama</a><a href="#entrevistas">Entrevistas</a><a href="#mapa">Mapa</a><a href="#regulamento">Regulamento</a><a href="#times">Times</a><a href="#patrocinio">Patrocínio</a><a href="#sobre">Quem somos</a><a href="#apoie" class="nap">💛 Apoie</a><a href="#feedback" data-fb class="nfb">💬 Dar feedback</a>
  <a class="btn dc" href="https://discord.gg/ZVdRaVFzAh" target="_blank" rel="noopener"><svg><use href="#dc"/></svg>Entrar no Discord</a>
 </nav>
 
@@ -1149,6 +1157,10 @@ html,body{overflow-x:clip}
  <div class="sponcta" data-r><a class="btn" href="https://discord.gg/ZVdRaVFzAh" target="_blank" rel="noopener"><svg><use href="#dc"/></svg>Abrir ticket no Discord</a><a class="btn sec" href="https://ig.me/m/clutchcupbr" target="_blank" rel="noopener"><svg><use href="#ig"/></svg>Mandar mensagem no Instagram</a></div>
 </div></section>
 
+<section class="s" id="ajude"><div class="wrap"><div class="card hbands">
+ <div><span class="k">Tua opinião</span><h3>Como foi tua experiência na Clutch Cup?</h3><p class="t3">Elogio, crítica ou ideia: a organização lê tudo e muda o que precisar.</p><button type="button" class="btn ring" data-fb>Dar meu feedback</button></div>
+ <div><span class="k">Apoie</span><h3>Ajude o campeonato a crescer</h3><p class="t3">Qualquer valor ajuda a manter o site, o bot e a live, e teu nome entra no mural de apoiadores.</p><a class="btn sec" href="#apoie">Quero apoiar</a></div>
+</div></div></section>
 <section class="s" id="apoie"><div class="wrap don">
  <div data-r="l">
   <span class="heart"><svg><use href="#hz"/></svg></span>
@@ -1273,8 +1285,9 @@ html,body{overflow-x:clip}
  <a class="back" href="#inicio">‹ Voltar pro início</a>
  <div class="sh"><span class="k">Todas as edições</span><h2>Times</h2></div>
  <div class="search"><input type="search" id="q" placeholder="Buscar time ou jogador" aria-label="Buscar time ou jogador"></div>
+ <div class="tp-ed" id="ted" role="tablist"></div>
  <div id="tl2"></div>
- <div class="teams" id="tl"></div>
+ <div class="teams" id="tl" hidden></div>
 </div></main>
 
 <!-- ================= SOBRE ================= -->
@@ -1309,6 +1322,7 @@ html,body{overflow-x:clip}
  </div>
 </div></main>
 
+<button type="button" class="fbfab" data-fb aria-label="Dar feedback"><span>💬</span><b>Feedback</b></button>
 <dialog id="fbd" aria-labelledby="fb-t"><button type="button" class="fb-x" data-fbx aria-label="Fechar">×</button>
 <form id="fb-f" novalidate>
  <h3 id="fb-t">Como está sendo a Clutch Cup pra você?</h3>
@@ -1943,10 +1957,12 @@ const playerPage=k=>{const p=PL[k];if(!p)return `<a class="back" href="#jogadore
 $("jogador").addEventListener("click",e=>{const b=e.target.closest(".hrow");if(b)openTeam(EDS[+b.dataset.e-1],b.dataset.team)});
 
 /* ===== TIMES ===== */
-const drawTeams=q=>{q=(q||"").trim().toLowerCase();const m=t=>!q||t.n.toLowerCase().includes(q)||t.p.some(p=>p.nick.toLowerCase().includes(q));
- const l2=ED2.teams.filter(m),l1=ED1.R.filter(m);
- $("tl2").innerHTML=l2.length?`<h3 style="font-size:19px;margin:0 0 10px">Edição 2 · confirmados</h3><div class="teams" style="margin-bottom:24px">${l2.map((t,i)=>`<button class="tc" type="button" data-t="${esc(t.n)}" data-e="2" style="animation-delay:${i*25}ms">${bdg(t.logo,t.n)}<span><b>${esc(t.n)}</b><small>${esc(t.tag||"")} · ${t.p.filter(p=>!p.res).length} titulares</small></span></button>`).join("")}</div><h3 style="font-size:19px;margin:0 0 10px">Edição 1</h3>`:"";
- $("tl").innerHTML=l1.length?l1.map((t,i)=>`<button class="tc" type="button" data-t="${esc(t.n)}" data-e="1" style="animation-delay:${i*25}ms">${bdg(t.logo,t.n)}<span><b>${esc(t.n)}</b><small>${t.rank}º lugar · ${campLabel(t)}</small></span></button>`).join(""):(l2.length?"":`<p class="empty">Nenhum time ou jogador com "${esc(q)}".</p>`)};
+let TED=0;const drawTeams=q=>{q=(q||$("q").value||"").trim().toLowerCase();const m=t=>!q||t.n.toLowerCase().includes(q)||t.p.some(p=>p.nick.toLowerCase().includes(q));
+ const L=[[3,ED3E.teams.filter(m),t=>`${esc(t.tag||"")}${t.tag?" · ":""}inscrito`],[2,ED2.R.filter(m),t=>`${t.rank}º lugar · ${campLabel(t)}`],[1,ED1.R.filter(m),t=>`${t.rank}º lugar · ${campLabel(t)}`]];
+ $("ted").innerHTML=[0,3,2,1].map(n=>`<button type="button" data-ted="${n}" class="${n===TED?"on":""}">${n?"Edição "+n:"Todas as edições"}</button>`).join("");
+ const sec=L.filter(([n,l])=>(!TED||TED===n)&&l.length);
+ $("tl2").innerHTML=sec.length?sec.map(([n,l,sub])=>`<h3 style="font-size:19px;margin:0 0 10px">Edição ${n}${n===3?" · inscritos":""}</h3><div class="teams" style="margin-bottom:24px">${l.map((t,i)=>`<button class="tc" type="button" data-t="${esc(t.n)}" data-e="${n}" style="animation-delay:${i*25}ms">${bdg(t.logo,t.n)}<span><b>${esc(t.n)}</b><small>${sub(t)}</small></span></button>`).join("")}</div>`).join(""):`<p class="empty">${q?`Nenhum time ou jogador com "${esc(q)}".`:"Nenhum time nesta edição ainda."}</p>`};
+$("ted").addEventListener("click",e=>{const b=e.target.closest("[data-ted]");if(b){TED=+b.dataset.ted;drawTeams()}});
 $("q").oninput=e=>drawTeams(e.target.value);drawTeams();
 ["tl","tl2"].forEach(id=>$(id).onclick=e=>{const a=e.target.closest("[data-t]");if(a)openTeam(EDS[+a.dataset.e-1],a.dataset.t)});
 
