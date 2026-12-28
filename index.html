@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-Xo3KL7sh19kgFc5QfMr0fUDvT5RJCudmb2gl/IahUPI=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-foHgEOTE42i6oRGFUJOye4030oYaqsDsfnjjLxi8IsM=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clutch Cup · Campeonato de CS2</title>
@@ -323,6 +323,19 @@ section.s{padding:clamp(60px,8vw,96px) 0;border-bottom:1px solid var(--line);pos
 .slot.lot2{border-style:dashed}.slot.lot3{border-style:dotted}
 .slot:hover{border-color:var(--or);color:var(--tx);transform:translateY(-3px) scale(1.04)}
 .slot.on{border-color:rgba(255,90,31,.6);background:rgba(255,90,31,.08)}
+.tconf{margin-top:22px}.tconf h3{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 12px;font-size:18px}.tconf h3 small{color:var(--tx3);font-weight:600;font-size:13px}
+.tcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.tcc{border:1px solid var(--line);border-radius:16px;background:var(--bg2);padding:16px;scroll-margin-top:90px;transition:border-color .2s}
+.tcc.hl{border-color:var(--or)}
+.tch{display:flex;align-items:center;gap:12px;margin-bottom:12px}.tcl{width:46px;height:46px;border-radius:50%;background:#fff;object-fit:cover;flex:none}
+.tcl.ph{display:grid;place-items:center;background:rgba(255,90,31,.15);color:var(--or);font-weight:800;font-size:15px}
+.tch b{display:block;font-size:16px;line-height:1.2}.tch span{font-size:12px;color:var(--tx3)}
+.tcp{list-style:none;margin:0;padding:0;display:grid;gap:6px}.tcp li{display:flex;align-items:center;gap:8px;font-size:14px}
+.tcp a{color:var(--tx);text-decoration:none}.tcp a:hover{color:var(--or)}
+.lvb{min-width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;color:#111;background:#ccc;flex:none}
+.lvb.l10{background:#fe1f00;color:#fff}.lvb.l8{background:#ff6309}.lvb.l4{background:#ffc800}.lvb.l2{background:#1ce400}.lvb.l1{background:#eee}.lvb.nx{background:transparent;border:1px solid var(--line2);color:var(--tx3)}
+.tcp .cap{font-size:11px;color:var(--gold);font-weight:700}.tcp .rs{font-size:11px;color:var(--tx3)}
+.slot.on{cursor:pointer}
 .slot.on img{width:64%;height:64%;object-fit:cover;border-radius:50%;background:#fff}
 .slot .tip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%,4px);white-space:nowrap;background:#fff;color:#111;font-size:12px;font-weight:600;padding:5px 9px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .15s,transform .2s;z-index:5}
 .slot .tip::after{content:"";position:absolute;top:100%;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:#fff}
@@ -1058,6 +1071,7 @@ html,body{overflow-x:clip}
   <div class="flow"><div><span>Entram em inscrições</span><b class="num" id="s-in">R$ 1.350</b><small id="s-calc"></small></div><div><span>Vão pra premiação</span><b class="num" id="s-out">R$ 1.350</b><small>1º + 2º + 3º (77,23%, até R$ 2.900)</small></div></div>
   <p class="note" style="margin:12px 0 0">Reservas (R$ 9,23 cada) não entram na conta do prêmio.</p>
  </div>
+<div class="tconf" id="tconf" hidden><h3><span>Times confirmados</span><small id="tc-n"></small></h3><div class="tcg" id="tcg"></div></div>
 </div></section>
 
 <section class="s" id="resultados"><div class="wrap">
@@ -1367,7 +1381,7 @@ try{const S=D.supabase||{};if(SBU&&SBK){const ac=new AbortController();setTimeou
 
 /* times pagos da edição 3 (vagas, prêmio e checagem de nick repetido) */
 let ED3T=[];try{if(SBU&&SBK){const ac=new AbortController();setTimeout(()=>ac.abort(),4000);const r=await fetch(`${SBU}/rest/v1/site_times_pagos?edicao=eq.${D.edicao_numero||3}&order=pago_em.asc`,{headers:sbH(),signal:ac.signal,cache:"no-store"});
- if(r.ok)ED3T=(await r.json()).map(x=>({n:String(x.nome||"").toUpperCase(),tag:x.tag,logo:logoURL(x.logo),p:(x.line||[]).map(j=>({nick:String(j.nick||"")}))}))}}catch(e){}
+ if(r.ok)ED3T=(await r.json()).map(x=>({n:String(x.nome||"").toUpperCase(),tag:x.tag,logo:logoURL(x.logo),p:(x.line||[]).map(j=>({nick:String(j.nick||""),cap:!!j.capitao,res:!!j.reserva,lv:j.nivel,fc:j.faceit||""}))}))}}catch(e){}
 const FOTO_PEND={};window.__fotosP=(async()=>{try{if(!(SBU&&SBK))return;const r=await fetch(`${SBU}/rest/v1/site_fotos?select=nick,path`,{headers:sbH(),cache:"no-store"});if(!r.ok)return;(await r.json()).forEach(x=>{if(/^pendentes\/[0-9a-f-]{36}\.(jpg|png|webp)$/.test(x.path))FOTO_PEND[x.nick]=`${SBU}/storage/v1/object/public/fotos/${x.path}`})}catch(e){}})();
 const DISCORD="https://discord.gg/ZVdRaVFzAh";
 const CREW=[
@@ -1683,7 +1697,12 @@ $("n").textContent=n;$("free").textContent=n>=ED3.vagas?"esgotado":`${ED3.vagas-
 $("slots").innerHTML=Array.from({length:ED3.vagas},(_,i)=>{const t=conf[i],lt=loteDe(i),l2=lt>1;
  const tip=t?esc(t.n):`Vaga ${i+1} · ${lt}º lote, ${brl2(ED3.lotes[lt-1][1]/5)} por player`;
  return `<div class="slot${t?" on":""}${l2?" lot2":""}${lt===3?" lot3":""}" tabindex="0" style="--i:${i}">${t?(t.logo?`<img src="${esc(t.logo)}" alt="${esc(t.n)}">`:esc(t.tag||ini(t.n))):i+1}<span class="tip">${tip}</span></div>`}).join("");
-$("pz-n").textContent=n===1?"1 time":n+" times";
+$("pz-n").textContent=n===1?"1 time":n+" times";{const tc=$("tconf");if(conf.length){tc.hidden=false;$("tc-n").textContent=conf.length===1?"1 time":conf.length+" times";
+ const fcu=f=>`https://www.faceit.com/pt/players/${encodeURIComponent(f)}`;
+ $("tcg").innerHTML=conf.map((t,i)=>`<div class="tcc" id="tc-${i}"><div class="tch">${t.logo?`<img class="tcl" src="${esc(t.logo)}" alt="">`:`<i class="tcl ph">${esc(t.tag||ini(t.n))}</i>`}<div><b>${esc(t.n)}</b><span>${t.tag?esc(t.tag)+" · ":""}${i+1}º inscrito</span></div></div>
+ <ul class="tcp">${t.p.slice().sort((a,b)=>(a.res-b.res)||(b.cap-a.cap)).map(p=>`<li><span class="lvb ${p.lv?(p.lv>=10?"l10":p.lv>=8?"l8":p.lv>=4?"l4":p.lv>=2?"l2":"l1"):"nx"}">${p.lv||"–"}</span>${p.fc?`<a href="${fcu(p.fc)}" target="_blank" rel="noopener">${esc(p.nick)}</a>`:`<span>${esc(p.nick)}</span>`}${p.cap?`<span class="cap">CAPITÃO</span>`:""}${p.res?`<span class="rs">reserva</span>`:""}</li>`).join("")}</ul></div>`).join("");
+ $("slots").addEventListener("click",e=>{const sl=e.target.closest(".slot.on");if(!sl)return;const i=[...$("slots").children].indexOf(sl);const c=$("tc-"+i);if(c){c.scrollIntoView({behavior:"smooth",block:"center"});c.classList.add("hl");setTimeout(()=>c.classList.remove("hl"),1600)}})}}
+
 $("pz-hint").textContent=n>=ED3.vagas?"Vagas completas: esse é o prêmio máximo.":`Com o próximo time, o prêmio total sobe pra ${brl(premios(n+1)[3])}. Com 32 times: R$ 2.000, R$ 600 e R$ 300.`;
 const fillPrize=()=>{countTo($("pz-pool"),pool,brl);countTo($("v1"),p1,brl);countTo($("v2"),p2,brl);countTo($("v3"),p3,brl);
  $("b1").style.width=p1/2000*100+"%";$("b2").style.width=p2/2000*100+"%";$("b3").style.width=p3/2000*100+"%"};
