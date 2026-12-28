@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-v2UG4Dx5L+7gp//jjrsA/yqMbCtR20y+/1K1ULuojA4=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-3wIgqXpIe7Fcx+cLSXdKpjXFGj8egg/g6SYfCPNLVXQ=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clutch Cup · Campeonato de CS2</title>
@@ -1382,7 +1382,7 @@ try{const S=D.supabase||{};if(SBU&&SBK){const ac=new AbortController();setTimeou
 
 /* times pagos da edição 3 (vagas, prêmio e checagem de nick repetido) */
 let ED3T=[];try{if(SBU&&SBK){const ac=new AbortController();setTimeout(()=>ac.abort(),4000);const r=await fetch(`${SBU}/rest/v1/site_times_pagos?edicao=eq.${D.edicao_numero||3}&order=pago_em.asc`,{headers:sbH(),signal:ac.signal,cache:"no-store"});
- if(r.ok)ED3T=(await r.json()).map(x=>({n:String(x.nome||"").toUpperCase(),tag:x.tag,logo:logoURL(x.logo),p:(x.line||[]).map(j=>({nick:String(j.nick||""),cap:!!j.capitao,res:!!j.reserva,lv:j.nivel,fc:j.faceit||""}))}))}}catch(e){}
+ if(r.ok)ED3T=(await r.json()).map(x=>({n:String(x.nome||"").toUpperCase(),tag:x.tag,logo:logoURL(x.logo),p:(x.line||[]).filter(j=>j&&j.nick&&!/^(n[aã]o\s*tem|nenhum|sem\s*reserva|-+|\.+|x+)\W*$/i.test(String(j.nick).trim())).map(j=>({nick:String(j.nick||""),cap:!!j.capitao,res:!!j.reserva,lv:j.nivel,fc:j.faceit||""}))}))}}catch(e){}
 const FOTO_PEND={};window.__fotosP=(async()=>{try{if(!(SBU&&SBK))return;const r=await fetch(`${SBU}/rest/v1/site_fotos?select=nick,path`,{headers:sbH(),cache:"no-store"});if(!r.ok)return;(await r.json()).forEach(x=>{if(/^pendentes\/[0-9a-f-]{36}\.(jpg|png|webp)$/.test(x.path))FOTO_PEND[x.nick]=`${SBU}/storage/v1/object/public/fotos/${x.path}`})}catch(e){}})();
 const DISCORD="https://discord.gg/ZVdRaVFzAh";
 const CREW=[
@@ -1421,8 +1421,9 @@ M:[
 ]};
 /* ===== EDIÇÃO 2 (vem do dados.json) ===== */
 const E2=D.edicao2||{};
+const FAKE=n=>/^(n[aã]o\s*tem|nenhum|sem\s*reserva|-+|\.+|x+)\W*$/i.test(String(n||"").trim());
 const LT=Object.fromEntries("ADA CAOS ERRC GANSO KH LH LNS MPN NB OLD PNGRS PRT RL SUB TD7 TMT".split(" ").map(k=>[k,"logos/"+k+".png"]));
-const ED2={num:2,data:"19/12/2026",vod:"https://www.twitch.tv/videos/2963153632",premio:"R$ 1.350 em prêmios",mvp:E2.mvp||null,teams:(E2.times||[]).map(t=>({n:String(t.nome).toUpperCase(),tag:t.tag,logo:LT[t.tag]||t.logo||LOGOS[String(t.nome).toUpperCase()],p:[...(t.line||[]).map((x,i)=>({nick:x,lv:(t.niv||{})[x]||null,fc:(t.fc||{})[x]||null,cap:i===(t.capitao??0),res:false})),...(t.reservas||[]).filter(Boolean).map(x=>({nick:x,lv:(t.niv||{})[x]||null,fc:(t.fc||{})[x]||null,cap:false,res:true}))]})),
+const ED2={num:2,data:"19/12/2026",vod:"https://www.twitch.tv/videos/2963153632",premio:"R$ 1.350 em prêmios",mvp:E2.mvp||null,teams:(E2.times||[]).map(t=>({n:String(t.nome).toUpperCase(),tag:t.tag,logo:LT[t.tag]||t.logo||LOGOS[String(t.nome).toUpperCase()],p:[...(t.line||[]).map((x,i)=>({nick:x,lv:(t.niv||{})[x]||null,fc:(t.fc||{})[x]||null,cap:i===(t.capitao??0),res:false})),...(t.reservas||[]).filter(x=>x&&!FAKE(x)).map(x=>({nick:x,lv:(t.niv||{})[x]||null,fc:(t.fc||{})[x]||null,cap:false,res:true}))]})),
  M:(E2.partidas||[]).map(m=>[m[0],String(m[1]||"").toUpperCase(),m[2],m[3],String(m[4]||"").toUpperCase(),m[5]||"",m[6]||null])};
 const ED3E={num:3,data:"09 e 10/01/2027",premio:"Prêmio em disputa",mvp:null,teams:ED3T.map(t=>({n:t.n,tag:t.tag,logo:t.logo,p:t.p.map(x=>({nick:x.nick,lv:x.lv,cap:x.cap,res:x.res}))})),M:[]};
 const EDS=[ED1,ED2,ED3E];
