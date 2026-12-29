@@ -45,12 +45,13 @@ O lote muda só quando as vagas dele acabam.
 
 ## Art. 3 · Check-in e horários
 
-**3.1** O check-in é feito **na FACEIT**, a partir de **1 hora antes** da partida.
+**3.1** O check-in é feito **na FACEIT** e abre **1 hora antes do primeiro jogo de cada dia**: sábado às **12h** e domingo às **13h**.
 **3.2** Time sem check-in leva **W.O.**, sem reembolso (Art. 2.7).
 **3.3** **Não existe tolerância de atraso.** Na hora da partida, os **5 jogadores precisam estar conectados** no servidor da FACEIT. Se não estiverem dentro do tempo da FACEIT, ela aplica **W.O. automático**, e a staff não reverte.
 **3.4** Time com 4 jogadores, sem reserva pra completar, leva **W.O.**
-**3.5** **Fase suíça:** os horários são **o mais cedo que cada rodada pode começar**. Como os confrontos dependem dos resultados, a rodada seguinte só começa quando todas as partidas da anterior acabarem.
-**3.6** **Mata-mata:** as oitavas começam a partir das **17h30 de sábado**. Do domingo em diante, cada partida começa **assim que os dois times estiverem definidos**, sem esperar o resto da fase. A disputa de 3º lugar e a final mantêm o horário marcado (16h30 e 17h45).
+**3.5** **Todo jogo tem horário cravado** (Art. 4) e **nunca começa antes dele**.
+**3.6** **Fase suíça:** se alguma partida atrasar, a rodada seguinte espera ela acabar, porque a FACEIT só monta os confrontos com todos os resultados da rodada.
+**3.7** **Mata-mata:** se uma partida atrasar, **só o próximo jogo desses dois times espera** ela acabar. Todos os outros começam no horário cravado.
 
 > **Por quê:** são 32 times em um fim de semana. Um time atrasado atrasa a rodada inteira, a transmissão e os outros 31 times.
 
@@ -65,7 +66,6 @@ O lote muda só quando as vagas dele acabam.
 **4.5** **Oitavas (sábado, 17h30, MD1):** cada time 2-0 enfrenta um time 2-1, em confrontos sorteados.
 **4.6** **Domingo (10/01):** **quartas às 14h** e **semifinais às 15h15**, em **MD1**. A **disputa de 3º lugar** é às **16h30, em MD1**. A **grande final** é às **17h45, em MD3**.
 **4.7** Se entrarem menos de 32 times, o Suíço acontece com quem estiver inscrito, e a organização divulga quantos times avançam antes do sábado.
-**4.8** Time **já sem chance** de classificação que der W.O. no Suíço **perde pontos no ranking geral**.
 
 > **Por quê:** no mata-mata direto, metade dos times ia embora depois de um jogo só. Aqui todo time tem **2 partidas garantidas** contra adversários do mesmo nível. E ouvimos os times: no máximo 4 partidas no sábado e 3 no domingo, com só a final em MD3, o fim de semana fica leve pra quem trabalha, estuda ou tem compromisso.
 
