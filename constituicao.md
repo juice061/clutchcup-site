@@ -50,7 +50,7 @@ O lote muda só quando as vagas dele acabam.
 **3.3** **Não existe tolerância de atraso.** Na hora da partida, os **5 jogadores precisam estar conectados** no servidor da FACEIT. Se não estiverem dentro do tempo da FACEIT, ela aplica **W.O. automático**, e a staff não reverte.
 **3.4** Time com 4 jogadores, sem reserva pra completar, leva **W.O.**
 **3.5** **Fase suíça:** os horários são **o mais cedo que cada rodada pode começar**. Como os confrontos dependem dos resultados, a rodada seguinte só começa quando todas as partidas da anterior acabarem.
-**3.6** **Mata-mata (repescagem e playoffs):** cada partida começa **assim que os dois times estiverem definidos**, sem esperar o resto da fase. Os horários da tabela são previsões. A disputa de 3º lugar e a final mantêm o horário marcado (16h30 e 19h).
+**3.6** **Mata-mata:** as oitavas começam a partir das **17h30 de sábado**. Do domingo em diante, cada partida começa **assim que os dois times estiverem definidos**, sem esperar o resto da fase. A disputa de 3º lugar e a final mantêm o horário marcado (16h30 e 17h45).
 
 > **Por quê:** são 32 times em um fim de semana. Um time atrasado atrasa a rodada inteira, a transmissão e os outros 31 times.
 
@@ -58,31 +58,16 @@ O lote muda só quando as vagas dele acabam.
 
 ## Art. 4 · Formato
 
-**4.1** A edição tem **três fases**, cada uma num torneio da FACEIT. Todas as partidas usam o **pool oficial de mapas** e o **veto automático da FACEIT**, inclusive nas MD3 e na final. Ninguém tem vantagem no veto.
+**4.1** A edição tem **duas fases**: o Suíço e o mata-mata, cada uma num torneio da FACEIT. Todas as partidas usam o **pool oficial de mapas** e o **veto automático da FACEIT**. Ninguém tem vantagem no veto.
+**4.2** **Fase suíça (sábado, 09/01):** todas as partidas são **MD1**, às **13h, 14h15 e 15h30** (Art. 3.5). Os confrontos da 1ª rodada são **sorteados ao vivo** na transmissão. A cada rodada, o adversário é um time com a mesma campanha.
+**4.3** **2 vitórias classificam e 2 derrotas eliminam.** Quem fizer 2-0 ou 0-2 já está decidido e não joga a 3ª rodada. Só os times com 1-1 jogam a 3ª rodada. Todo time joga **no mínimo 2 e no máximo 3 partidas**.
+**4.4** Com 32 times, **16 se classificam**: 8 com 2-0 e 8 com 2-1.
+**4.5** **Oitavas (sábado, 17h30, MD1):** cada time 2-0 enfrenta um time 2-1, em confrontos sorteados.
+**4.6** **Domingo (10/01):** **quartas às 14h** e **semifinais às 15h15**, em **MD1**. A **disputa de 3º lugar** é às **16h30, em MD1**. A **grande final** é às **17h45, em MD3**.
+**4.7** Se entrarem menos de 32 times, o Suíço acontece com quem estiver inscrito, e a organização divulga quantos times avançam antes do sábado.
+**4.8** Time **já sem chance** de classificação que der W.O. no Suíço **perde pontos no ranking geral**.
 
-**4.2 · Fase suíça (sábado, 09/01)**
-- **5 rodadas em MD1**, às 13h, 14h, 15h, 16h e 17h (Art. 3.5).
-- Todo time joga as 5 rodadas. A cada rodada, o adversário é um time com a mesma campanha.
-- Os confrontos da 1ª rodada são **sorteados ao vivo** na transmissão.
-- No fim, a classificação vai de 1º a 32º. Empate em vitórias é decidido pelo **Buchholz** (a soma das vitórias dos adversários que o time enfrentou).
-- **1º ao 14º:** vão direto pros playoffs.
-- **15º ao 30º:** vão pra repescagem.
-- **31º e 32º:** estão fora.
-
-**4.3 · Repescagem (domingo, 10/01, de manhã)**
-- 16 times em **mata-mata MD1**, em três rodadas previstas pras 9h, 10h e 11h: 8 jogos, depois 4, depois 2.
-- 15º e 16º do Suíço entram como **cabeças de chave**, um em cada metade da chave.
-- Os 2 times que vencerem a terceira rodada, um de cada metade, ganham **as vagas nos playoffs**. Não tem final da repescagem.
-
-**4.4 · Playoffs (domingo, 10/01, à tarde)**
-- 16 times em mata-mata: **oitavas às 12h (MD1)**, **quartas às 13h (MD1)**, **semifinais às 14h (MD3)**.
-- **Disputa de 3º lugar às 16h30, em MD3**, antes da final.
-- **Grande final às 19h, em MD3.**
-
-**4.5** Se entrarem menos de 32 times, o Suíço acontece com quem estiver inscrito, e a organização divulga os cortes da classificação antes do sábado.
-**4.6** Time **já sem chance** de classificação que der W.O. no Suíço **perde pontos no ranking geral**.
-
-> **Por quê:** no mata-mata direto, metade dos times ia embora depois de um jogo só. No Suíço, todo time joga pelo menos 5 partidas e pega adversários do mesmo nível. A repescagem dá mais uma chance pra quem ficou perto da vaga, e as MD3 no fim garantem que o campeão ganhou de verdade.
+> **Por quê:** no mata-mata direto, metade dos times ia embora depois de um jogo só. Aqui todo time tem **2 partidas garantidas** contra adversários do mesmo nível. E ouvimos os times: no máximo 4 partidas no sábado e 3 no domingo, com só a final em MD3, o fim de semana fica leve pra quem trabalha, estuda ou tem compromisso.
 
 ---
 
