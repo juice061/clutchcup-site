@@ -49,9 +49,8 @@ O lote muda só quando as vagas dele acabam.
 **3.2** Time sem check-in leva **W.O.**, sem reembolso (Art. 2.7).
 **3.3** **Não existe tolerância de atraso.** Na hora da partida, os **5 jogadores precisam estar conectados** no servidor da FACEIT. Se não estiverem dentro do tempo da FACEIT, ela aplica **W.O. automático**, e a staff não reverte.
 **3.4** Time com 4 jogadores, sem reserva pra completar, leva **W.O.**
-**3.5** **Todo jogo tem horário cravado** (Art. 4) e **nunca começa antes dele**.
-**3.6** **Fase suíça:** se alguma partida atrasar, a rodada seguinte espera ela acabar, porque a FACEIT só monta os confrontos com todos os resultados da rodada.
-**3.7** **Mata-mata:** se uma partida atrasar, **só o próximo jogo desses dois times espera** ela acabar. Todos os outros começam no horário cravado.
+**3.5** **Mata-mata: horário cravado.** Nenhum jogo começa antes do horário marcado. Se um jogo atrasar, **só o próximo jogo desses dois times espera** ele acabar. Todos os outros começam na hora.
+**3.6** **Fase suíça:** a 1ª rodada começa **às 13h cravado**. A 2ª e a 3ª **nunca começam antes de 14h15 e 15h30**, mas se alguma partida atrasar, a rodada seguinte espera ela acabar, porque a FACEIT só monta os confrontos com todos os resultados da rodada.
 
 > **Por quê:** são 32 times em um fim de semana. Um time atrasado atrasa a rodada inteira, a transmissão e os outros 31 times.
 
