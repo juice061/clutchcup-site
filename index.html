@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-lrqGgrJPKcVjXCHDeOGP76xX2hvlPcjjYUE3XqYMhO4=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7A9TpWXf8uN6DbkEQrSPcb+LzIMVoxJH0nl8BgvnG4E=' 'sha256-E0ldLwUEmEgTgR/8LPMqX3d3v90soEKEBAni5fh/B4s=' 'sha256-jnEFm0WxGXcf+C2hV5ZVPxn7pO0nfHSl5s0tYQFePeM=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ywjsbbznvlwaebqswexe.supabase.co; connect-src 'self' https://ywjsbbznvlwaebqswexe.supabase.co https://cloudflareinsights.com; frame-src https://player.twitch.tv; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clutch Cup · Campeonato de CS2</title>
@@ -930,7 +930,7 @@ html,body{overflow-x:clip}
 .edp>.card.champ{margin-bottom:16px}
 .br .bn{display:flex;align-items:center;gap:8px;min-width:0}.bdg.xs{width:22px;height:22px;min-width:22px;border-radius:6px;font-size:9px}
 .wallhow{display:flex;flex-direction:column;gap:4px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--tx2)}.wallhow b{color:var(--tx);font-size:14px}
-</style>
+.tp-uf{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:14px;font-weight:600;color:var(--or2)}</style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -2015,6 +2015,12 @@ const entPage=id=>{const e=ENT.find(x=>x.id===id);if(!e)return `<a class="back" 
  ${outras.length?`<div class="more"><h3>Mais entrevistas</h3><div class="egrid">${outras.map(entCard).join("")}</div></div>`:""}</article>`};
 /* página do time (todas as edições) */
 let TP_ED=0;
+const UFN={AC:"Acre",AL:"Alagoas",AP:"Amapá",AM:"Amazonas",BA:"Bahia",CE:"Ceará",DF:"Distrito Federal",ES:"Espírito Santo",GO:"Goiás",MA:"Maranhão",MT:"Mato Grosso",MS:"Mato Grosso do Sul",MG:"Minas Gerais",PA:"Pará",PB:"Paraíba",PR:"Paraná",PE:"Pernambuco",PI:"Piauí",RJ:"Rio de Janeiro",RN:"Rio Grande do Norte",RS:"Rio Grande do Sul",RO:"Rondônia",RR:"Roraima",SC:"Santa Catarina",SP:"São Paulo",SE:"Sergipe",TO:"Tocantins"};
+const UFT={};
+const ufTag=n=>{const uf=UFT[String(n).toLowerCase()];return uf&&UFN[uf]?`<span class="tp-uf"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Representando ${esc(UFN[uf])}</span>`:""};
+(async()=>{try{Object.entries(D.estados_times||{}).forEach(([n,uf])=>{UFT[n.toLowerCase()]=String(uf).toUpperCase()});
+ if(SBU&&SBK){const r=await fetch(`${SBU}/rest/v1/site_mapa?select=nome,estado`,{headers:sbH(),cache:"no-store"});if(r.ok)(await r.json()).forEach(x=>{if(x.estado)UFT[String(x.nome).toLowerCase()]=String(x.estado).toUpperCase()})}
+ if(location.hash.startsWith("#time/"))$("time").innerHTML=teamPage(decodeURIComponent(location.hash.slice(6)).toLowerCase())}catch(e){}})();
 const teamPage=k=>{const T=Object.values(TM).find(x=>x.n.toLowerCase()===k);if(!T)return `<a class="back" href="#times">‹ Voltar pros times</a><div class="card" style="padding:30px;text-align:center"><h2>Time não encontrado</h2></div>`;
  const eds=EDS.filter(E=>E.T(T.n));if(TP_ED&&!eds.some(E=>E.num===TP_ED))TP_ED=0;const sel=TP_ED?eds.filter(E=>E.num===TP_ED):eds;
  const st={w:0,ls:0,rw:0,rl:0};const games=[];
@@ -2028,7 +2034,7 @@ const teamPage=k=>{const T=Object.values(TM).find(x=>x.n.toLowerCase()===k);if(!
   return `<div class="gm"><span class="d"><b>${esc(g.E.data.slice(0,5))}</b>${FASE[g.f]}</span><button class="op" type="button" data-t="${esc(g.op)}">${g.op==="BYE"?"":bdg(ot&&ot.logo,g.op)}<span>${g.op==="BYE"?"Folga (W.O.)":esc(g.op)}</span></button><span class="sc">${g.ok&&g.op!=="BYE"?`${g.ms}–${g.os}`:""}${res}</span></div>`};
  const ents=ENT.filter(e=>String(e.time||"").toUpperCase()===T.n);
  return `<a class="back" href="#times">‹ Voltar pros times</a>
- <header class="card tp-hero"><div class="tp-id"><span class="tp-logo">${T.logo?`<img src="${esc(T.logo)}" alt="">`:esc(ini(T.n).toUpperCase())}</span><div><span class="tp-rk">${T.rank}º no ranking geral${lt.tag?` <i>${esc(lt.tag)}</i>`:""}</span><h1>${esc(T.n)}</h1>${brc(T.n)}</div></div>
+ <header class="card tp-hero"><div class="tp-id"><span class="tp-logo">${T.logo?`<img src="${esc(T.logo)}" alt="">`:esc(ini(T.n).toUpperCase())}</span><div><span class="tp-rk">${T.rank}º no ranking geral${lt.tag?` <i>${esc(lt.tag)}</i>`:""}</span><h1>${esc(T.n)}</h1>${ufTag(T.n)}${brc(T.n)}</div></div>
  <div class="tp-stats">${[[pts,"pontos"],[`${st.w}–${st.ls}`,"vitórias e derrotas"],[st.w+st.ls?Math.round(st.w/(st.w+st.ls)*100)+"%":"—","aproveitamento"],[st.rw||st.rl?(st.rw-st.rl>0?"+":"")+(st.rw-st.rl):"—","saldo de rounds"],[tits,tits===1?"título":"títulos"],[zb,zb===1?"zebra":"zebras"]].map(([v,l])=>`<div><b class="num">${v}</b><span>${l}</span></div>`).join("")}</div></header>
  ${eds.length>1?`<div class="tp-ed" role="tablist">${[0,...eds.map(E=>E.num)].map(n=>`<button type="button" data-ed="${n}" class="${n===TP_ED?"on":""}">${n?"Edição "+n:"Todas as edições"}</button>`).join("")}</div>`:""}
  <div class="tp-grid"><div>
